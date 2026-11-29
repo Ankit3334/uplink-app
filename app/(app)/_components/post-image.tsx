@@ -60,16 +60,16 @@ export function PostImage({
             role="dialog"
             aria-modal="true"
             aria-label="Image preview"
-            className="relative z-[70] max-h-[85vh] w-full max-w-4xl overflow-y-auto border-2 border-retro-border bg-retro-card text-retro-text shadow-2xl"
+            className="relative z-[70] max-h-[85vh] w-full max-w-4xl overflow-y-auto border-2 border-black dark:border-white bg-white dark:bg-black text-black dark:text-white shadow-2xl"
           >
             {/* Drag Handle */}
-            <div className="sticky top-0 z-10 flex justify-center border-b border-retro-border/30 bg-retro-bg pt-3 pb-2">
-              <div className="h-1.5 w-12 rounded-full bg-retro-card" />
+            <div className="sticky top-0 z-10 flex justify-center border-b border-black/30 dark:border-white/30 bg-white dark:bg-black pt-3 pb-2">
+              <div className="h-1.5 w-12 rounded-full bg-white dark:bg-black" />
             </div>
 
             {/* Actual Content: solid surface, never transparent */}
-            <div className="bg-retro-bg p-6">
-              <div className="flex justify-center bg-retro-bg">
+            <div className="bg-white dark:bg-black p-6">
+              <div className="flex justify-center bg-white dark:bg-black">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={src}

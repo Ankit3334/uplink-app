@@ -13,7 +13,7 @@ import {
 import { triggerHaptic } from "@/src/lib/utils";
 
 const baseButton =
-  "inline-flex min-w-[132px] items-center justify-center gap-2 rounded-none px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-70";
+  "inline-flex min-w-[132px] items-center justify-center gap-2 rounded-none px-5 py-2.5 text-xl font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-70";
 
 export function ConnectButton({
   addresseeId,
@@ -61,7 +61,7 @@ export function ConnectButton({
         <button
           type="button"
           disabled
-          className={`${baseButton} border-2 border-retro-primary/50 bg-retro-primary/10 text-retro-primary`}
+          className={`${baseButton} border-2 border-black/50 dark:border-white/50 bg-black/10 dark:bg-white/10 text-black dark:text-white`}
         >
           <Check size={15} strokeWidth={2.2} />
           Connected
@@ -78,7 +78,7 @@ export function ConnectButton({
             type="button"
             disabled={pending}
             onClick={() => run(() => acceptConnectionRequest(connectionId))}
-            className={`${baseButton} border-2 border-retro-border bg-retro-primary text-retro-bg hover:bg-retro-primary`}
+            className={`${baseButton} border-2 border-black dark:border-white bg-black dark:bg-white text-white dark:text-black hover:bg-black dark:hover:bg-white`}
           >
             {pending ? <Loader2 size={14} className="animate-spin" /> : null}
             Accept
@@ -87,12 +87,12 @@ export function ConnectButton({
             type="button"
             disabled={pending}
             onClick={() => run(() => ignoreConnectionRequest(connectionId))}
-            className="rounded-none border-2 border-retro-border px-4 py-2.5 text-sm font-medium text-retro-text/90 transition-colors hover:bg-retro-card"
+            className="rounded-none border-2 border-black dark:border-white px-4 py-2.5 text-xl font-medium text-black/90 dark:text-white/90 transition-colors hover:bg-white dark:hover:bg-black"
           >
             Ignore
           </button>
         </div>
-        {error ? <p className="text-xs text-red-400">{error}</p> : null}
+        {error ? <p className="text-xl text-red-700 dark:text-red-700 dark:text-red-300">{error}</p> : null}
       </div>
     );
   }
@@ -103,7 +103,7 @@ export function ConnectButton({
         <button
           type="button"
           disabled
-          className={`${baseButton} border-2 border-retro-border bg-transparent text-retro-text/90`}
+          className={`${baseButton} border-2 border-black dark:border-white bg-transparent text-black/90 dark:text-white/90`}
         >
           {pending ? <Loader2 size={14} className="animate-spin" /> : null}
           Pending
@@ -113,12 +113,12 @@ export function ConnectButton({
             type="button"
             disabled={pending}
             onClick={() => run(() => withdrawConnectionRequest(connectionId))}
-            className="text-xs text-retro-text/60 underline-offset-2 transition-colors hover:text-retro-text/90 hover:underline"
+            className="text-xl text-black/60 dark:text-white/60 underline-offset-2 transition-colors hover:text-black/90 dark:hover:text-white/90 hover:underline"
           >
             Cancel request
           </button>
         ) : null}
-        {error ? <p className="text-xs text-red-400">{error}</p> : null}
+        {error ? <p className="text-xl text-red-700 dark:text-red-700 dark:text-red-300">{error}</p> : null}
       </div>
     );
   }
@@ -129,12 +129,12 @@ export function ConnectButton({
         type="button"
         disabled={pending}
         onClick={() => run(() => sendConnectionRequest(addresseeId))}
-        className={`${baseButton} border-2 border-retro-border bg-retro-primary text-retro-bg hover:bg-retro-primary`}
+        className={`${baseButton} border-2 border-black dark:border-white bg-black dark:bg-white text-white dark:text-black hover:bg-black dark:hover:bg-white`}
       >
         {pending ? <Loader2 size={14} className="animate-spin" /> : null}
         Connect
       </button>
-      {error ? <p className="text-xs text-red-400">{error}</p> : null}
+      {error ? <p className="text-xl text-red-700 dark:text-red-700 dark:text-red-300">{error}</p> : null}
     </div>
   );
 }

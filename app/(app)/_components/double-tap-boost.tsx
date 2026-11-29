@@ -80,7 +80,7 @@ export function DoubleTapBoost({
         <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <Heart
             size={72}
-            className="text-retro-text drop-shadow-[0_0_12px_rgba(255,255,255,0.25)] animate-heart-pop"
+            className="text-black dark:text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.25)] animate-heart-pop"
             fill="currentColor"
             strokeWidth={0}
           />

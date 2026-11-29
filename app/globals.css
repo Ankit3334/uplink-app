@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Class-driven dark mode so the toggle can flip .dark on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Retro Game typography: VT323 for reading, Press Start 2P for pixel UI. */
   --font-sans: var(--font-vt323), ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -16,13 +19,29 @@
 }
 
 :root {
-  --bg-color: #1a0b2e;
-  --card-bg: #2d1b4e;
-  --accent-primary: #f472b6;
-  --accent-green: #4ade80;
-  --text-main: #e2e8f0;
-  --border-retro: #ffffff;
+  /* Light mode is the default: white canvas, black ink and borders. */
+  --bg-color: #ffffff;
+  --card-bg: #ffffff;
+  --accent-primary: #000000;
+  --accent-green: #000000;
+  --text-main: #000000;
+  --border-retro: #000000;
+  --shadow-color: rgb(0 0 0 / 0.65);
+  --scanline-color: rgb(0 0 0 / 0.12);
   --keyboard-inset: 0px;
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark mode is the exact inverse. */
+  --bg-color: #000000;
+  --card-bg: #000000;
+  --accent-primary: #ffffff;
+  --accent-green: #ffffff;
+  --text-main: #ffffff;
+  --border-retro: #ffffff;
+  --shadow-color: rgb(255 255 255 / 0.55);
+  --scanline-color: rgb(255 255 255 / 0.12);
   color-scheme: dark;
 }
 
@@ -35,8 +54,8 @@ body::after {
   pointer-events: none;
   background: repeating-linear-gradient(
     to bottom,
-    rgb(0 0 0 / 0.16) 0px,
-    rgb(0 0 0 / 0.16) 1px,
+    var(--scanline-color) 0px,
+    var(--scanline-color) 1px,
     transparent 1px,
     transparent 4px
   );
@@ -52,23 +71,23 @@ body::after {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Comfortable reading size for unstyled copy; pixel fonts need more room. */
+/* Chunky, readable VT323 body copy. */
 body {
   background: var(--bg-color);
   color: var(--text-main);
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.5;
 }
 
 ::selection {
-  background-color: rgb(244 114 182 / 0.3);
-  color: #ffffff;
+  background-color: var(--text-main);
+  color: var(--bg-color);
 }
 
 ::placeholder {
-  color: rgb(226 232 240 / 0.55) !important;
-  opacity: 1;
+  color: var(--text-main) !important;
+  opacity: 0.55;
 }
 
 html {
@@ -114,19 +133,19 @@ html {
 }
 
 @layer components {
-  /* Shared retro surfaces: chunky white borders, hard pixel shadows. */
+  /* Shared retro surfaces: thick high-contrast borders and hard pixel shadows. */
   .u-panel {
     @apply border-2 border-retro-border bg-retro-card;
-    box-shadow: 4px 4px 0 0 rgb(0 0 0 / 0.6);
+    box-shadow: 4px 4px 0 0 var(--shadow-color);
   }
 
   .u-card {
     @apply border-2 border-retro-border bg-retro-card transition-colors;
-    box-shadow: 3px 3px 0 0 rgb(0 0 0 / 0.5);
+    box-shadow: 3px 3px 0 0 var(--shadow-color);
   }
 
   .u-input {
-    @apply w-full border-2 border-retro-border bg-retro-bg px-3 py-2 text-retro-text outline-none transition-colors placeholder:text-retro-text/50 focus:border-retro-primary;
+    @apply w-full border-2 border-retro-border bg-retro-bg px-3 py-2 text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary;
   }
 
   .u-input-sm {
@@ -134,23 +153,23 @@ html {
   }
 
   .u-btn {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-retro-border bg-retro-card px-3 py-2 text-retro-text transition-colors hover:border-retro-primary hover:text-retro-primary;
+    @apply inline-flex items-center justify-center gap-2 border-2 border-retro-border bg-retro-card px-3 py-2 text-retro-text transition-colors hover:border-retro-primary hover:bg-retro-primary hover:text-retro-bg;
   }
 
   .u-btn-accent {
-    @apply border-retro-primary bg-retro-primary text-retro-bg hover:bg-retro-primary/80 hover:text-retro-bg;
+    @apply border-retro-primary bg-retro-primary text-retro-bg transition-colors hover:border-retro-border hover:bg-retro-card hover:text-retro-text;
   }
 
   .u-icon-btn {
-    @apply inline-flex h-9 w-9 items-center justify-center border-2 border-retro-border bg-retro-bg text-retro-text transition-colors hover:border-retro-primary hover:text-retro-primary;
+    @apply inline-flex h-9 w-9 items-center justify-center border-2 border-retro-border bg-retro-bg text-retro-text transition-colors hover:border-retro-primary hover:bg-retro-primary hover:text-retro-bg;
   }
 
   .u-label {
-    @apply font-mono text-xs uppercase tracking-[0.14em] text-retro-text/60;
+    @apply font-mono text-xl uppercase tracking-[0.12em] text-retro-text;
   }
 
   .u-divider {
-    @apply border-retro-border/40;
+    @apply border-retro-border;
   }
 
   .u-empty {
@@ -158,7 +177,7 @@ html {
   }
 
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.14em] text-retro-text/60;
+    @apply font-mono text-xl uppercase tracking-[0.12em] text-retro-text;
   }
 
   .page-title {
@@ -166,22 +185,27 @@ html {
   }
 
   .page-subtitle {
-    @apply mt-1 text-base leading-relaxed text-retro-text/70;
+    @apply mt-1 text-xl leading-relaxed text-retro-text;
   }
 
   .u-empty-title {
-    @apply font-retro text-sm text-retro-text;
+    @apply font-retro text-xl text-retro-text;
   }
 
   .u-empty-copy {
-    @apply mt-2 max-w-xs text-base leading-relaxed text-retro-text/70;
+    @apply mt-2 max-w-xs text-xl leading-relaxed text-retro-text;
   }
 }
 
-/* Fixed composers sit above the on-screen keyboard (--keyboard-inset is
-   driven by visualViewport). */
+/* Mobile keeps composers above the fixed bottom nav; desktop has no bottom bar. */
 .composer-bottom {
-  bottom: calc(1rem + var(--keyboard-inset, 0px));
+  bottom: calc(4rem + env(safe-area-inset-bottom, 0px) + var(--keyboard-inset, 0px));
+}
+
+@media (min-width: 768px) {
+  .composer-bottom {
+    bottom: calc(1rem + var(--keyboard-inset, 0px));
+  }
 }
 
 @keyframes fade-in-up {

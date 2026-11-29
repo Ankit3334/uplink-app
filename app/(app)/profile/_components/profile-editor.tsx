@@ -16,7 +16,7 @@ function SaveConfigButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 rounded-none bg-retro-primary px-4 py-3 text-sm font-semibold text-retro-bg transition-colors hover:bg-retro-primary disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex w-full items-center justify-center gap-2 rounded-none bg-black dark:bg-white px-4 py-3 text-xl font-semibold text-white dark:text-black transition-colors hover:bg-black dark:hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
@@ -55,11 +55,11 @@ export function ProfileEditor({
   }
 
   return (
-    <div className="rounded-none border-2 border-retro-border/50 bg-retro-bg p-5">
+    <div className="rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-semibold text-retro-text">Edit profile</p>
-          <p className="mt-1 text-lg leading-relaxed text-retro-text/60">
+          <p className="text-xl font-semibold text-black dark:text-white">Edit profile</p>
+          <p className="mt-1 text-xl leading-relaxed text-black/60 dark:text-white/60">
             Update the name, location, and about text on your profile.
           </p>
         </div>
@@ -69,7 +69,7 @@ export function ProfileEditor({
             triggerHaptic();
             setIsOpen(true);
           }}
-          className="rounded-none border-2 border-retro-border bg-retro-card px-3.5 py-1.5 text-xs font-medium text-retro-text transition-colors hover:bg-retro-card"
+          className="rounded-none border-2 border-black dark:border-white bg-white dark:bg-black px-3.5 py-1.5 text-xl font-medium text-black dark:text-white transition-colors hover:bg-white dark:hover:bg-black"
         >
           Edit details
         </button>
@@ -82,7 +82,7 @@ export function ProfileEditor({
       >
         <form action={formAction} className="space-y-4 p-4">
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
+            <span className="mb-1.5 block text-xl font-medium text-black/90 dark:text-white/90">
               Name
             </span>
             <input
@@ -91,13 +91,13 @@ export function ProfileEditor({
               required
               defaultValue={initialDisplayName}
               maxLength={64}
-              className="w-full rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-2.5 text-sm text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary"
+              className="w-full rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-3 py-2.5 text-xl text-black dark:text-white outline-none transition-colors placeholder:text-black/60 dark:placeholder:text-white/60 focus:border-black dark:focus:border-white"
               placeholder="Your name"
             />
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
+            <span className="mb-1.5 block text-xl font-medium text-black/90 dark:text-white/90">
               Location
             </span>
             <input
@@ -105,13 +105,13 @@ export function ProfileEditor({
               name="location"
               defaultValue={initialLocation}
               maxLength={120}
-              className="w-full rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-2.5 text-sm text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary"
+              className="w-full rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-3 py-2.5 text-xl text-black dark:text-white outline-none transition-colors placeholder:text-black/60 dark:placeholder:text-white/60 focus:border-black dark:focus:border-white"
               placeholder="San Francisco, CA"
             />
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
+            <span className="mb-1.5 block text-xl font-medium text-black/90 dark:text-white/90">
               About
             </span>
             <textarea
@@ -119,17 +119,17 @@ export function ProfileEditor({
               rows={4}
               defaultValue={initialBio}
               maxLength={280}
-              className="w-full resize-y rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-2.5 text-lg leading-relaxed text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary"
+              className="w-full resize-y rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-3 py-2.5 text-xl leading-relaxed text-black dark:text-white outline-none transition-colors placeholder:text-black/60 dark:placeholder:text-white/60 focus:border-black dark:focus:border-white"
               placeholder="A short introduction..."
             />
           </label>
 
-          <label className="flex items-center justify-between gap-3 rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-3">
+          <label className="flex items-center justify-between gap-3 rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-3 py-3">
             <span>
-              <span className="block text-sm font-medium text-retro-text">
+              <span className="block text-xl font-medium text-black dark:text-white">
                 Show &ldquo;Open to Work&rdquo; badge
               </span>
-              <span className="mt-0.5 block text-xs text-retro-text/60">
+              <span className="mt-0.5 block text-xl text-black/60 dark:text-white/60">
                 Appears beside your name on your profile and in the feed.
               </span>
             </span>
@@ -137,21 +137,21 @@ export function ProfileEditor({
               type="checkbox"
               name="open_to_work"
               defaultChecked={initialOpenToWork}
-              className="h-4 w-4 flex-shrink-0 rounded border-retro-border bg-retro-card accent-retro-primary"
+              className="h-4 w-4 flex-shrink-0 rounded border-black dark:border-white bg-white dark:bg-black accent-black dark:accent-white"
             />
           </label>
 
           {state?.error ? (
             <p
               role="alert"
-              className="rounded-none border-2 border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300"
+              className="rounded-none border-2 border-red-700 dark:border-red-300 bg-red-100 dark:bg-red-950 px-3 py-2 text-xl text-red-700 dark:text-red-300"
             >
               {state.error}
             </p>
           ) : null}
 
           {state?.success ? (
-            <p role="status" className="rounded-none border-2 border-retro-primary/50 bg-retro-primary/10 px-3 py-2 text-sm text-retro-primary">
+            <p role="status" className="rounded-none border-2 border-black/50 dark:border-white/50 bg-black/10 dark:bg-white/10 px-3 py-2 text-xl text-black dark:text-white">
               Profile updated.
             </p>
           ) : null}

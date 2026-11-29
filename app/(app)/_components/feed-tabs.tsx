@@ -28,7 +28,7 @@ export function FeedTabs({ active }: { active: FeedTabValue }) {
   return (
     <div
       aria-busy={pending}
-      className="flex gap-2 overflow-x-auto border-b border-retro-border/50 py-2.5"
+      className="flex gap-2 overflow-x-auto border-b border-black/50 dark:border-white/50 py-2.5"
     >
       {FEED_TABS.map((tab) => {
         const isActive = selected === tab.value;
@@ -38,10 +38,10 @@ export function FeedTabs({ active }: { active: FeedTabValue }) {
             type="button"
             onClick={() => select(tab.value)}
             aria-pressed={isActive}
-            className={`flex-shrink-0 rounded-none border px-3.5 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-retro-primary/50 ${
+            className={`flex-shrink-0 rounded-none border px-3.5 py-2 text-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black/50 dark:focus-visible:ring-white/50 ${
               isActive
-                ? "border-retro-border/50 bg-retro-card text-retro-text"
-                : "border-transparent text-retro-text/60 hover:bg-retro-card hover:text-retro-text"
+                ? "border-black/50 dark:border-white/50 bg-white dark:bg-black text-black dark:text-white"
+                : "border-transparent text-black/60 dark:text-white/60 hover:bg-white dark:hover:bg-black hover:text-black dark:hover:text-white"
             }`}
           >
             {tab.label}

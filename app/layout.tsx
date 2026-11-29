@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Press_Start_2P, VT323 } from "next/font/google";
+import { ThemeToggle } from "@/src/components/theme-toggle";
 import "./globals.css";
 
 // Retro Game typography: VT323 for reading copy, Press Start 2P for UI/headings.
@@ -42,8 +43,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1a0b2e",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
   // Required for env(safe-area-inset-*) to resolve on iOS.
   viewportFit: "cover",
 };
@@ -56,9 +57,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${vt323.variable} ${pressStart2P.variable} h-full bg-retro-bg antialiased`}
+      suppressHydrationWarning
+      className={`${vt323.variable} ${pressStart2P.variable} h-full bg-white antialiased dark:bg-black`}
     >
-      <body className="safe-area-top min-h-full bg-retro-bg font-sans text-retro-text">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{if(localStorage.getItem("uplink-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}})()',
+          }}
+        />
+      </head>
+      <body className="safe-area-top min-h-full bg-white font-sans text-black dark:bg-black dark:text-white">
+        <ThemeToggle />
         {children}
       </body>
     </html>

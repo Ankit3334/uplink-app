@@ -26,7 +26,7 @@ async function AuthGate() {
     <div className="flex min-h-[100dvh] items-center justify-center px-4 py-12 animate-fade-in-up">
       <div className="w-full max-w-md">
         <div className="mb-5 text-center">
-          <p className="font-mono text-sm uppercase tracking-[0.3em] text-retro-text/60">
+          <p className="font-mono text-xl uppercase tracking-[0.3em] text-black/60 dark:text-white/60">
             UPLINK // Restricted Access Node
           </p>
         </div>
@@ -41,7 +41,7 @@ export default function AuthPage() {
     <Suspense
       fallback={
         <div className="flex min-h-[100dvh] items-center justify-center px-4 animate-fade-in">
-          <p className="border-2 border-retro-border/50 bg-retro-bg px-5 py-4 text-xs uppercase tracking-[0.2em] text-retro-text/75 animate-pulse">
+          <p className="border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-5 py-4 text-xl uppercase tracking-[0.2em] text-black/75 dark:text-white/75 animate-pulse">
             Initializing Auth Terminal...
           </p>
         </div>

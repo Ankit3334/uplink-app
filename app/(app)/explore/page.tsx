@@ -22,7 +22,7 @@ export default async function ExplorePage() {
 
   return (
     <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-8 animate-fade-in-up">
-      <header className="border-2 border-retro-border/50 bg-retro-bg p-4">
+      <header className="border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-4">
         <p className="eyebrow">
           Channel // Explore
         </p>
@@ -34,20 +34,20 @@ export default async function ExplorePage() {
         </p>
       </header>
 
-      <div className="flex flex-col gap-4 border-t border-retro-border/50 pt-4">
-        <div className="border-2 border-retro-border/50 bg-retro-bg p-4">
-          <p className="mb-3 font-mono text-sm uppercase tracking-[0.2em] text-retro-text/60">
+      <div className="flex flex-col gap-4 border-t border-black/50 dark:border-white/50 pt-4">
+        <div className="border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-4">
+          <p className="mb-3 font-mono text-xl uppercase tracking-[0.2em] text-black/60 dark:text-white/60">
             Node Search
           </p>
           <UserSearch />
         </div>
 
         <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between border-b border-retro-border/50 pb-3">
-            <h2 className="font-retro text-sm text-retro-text">
+          <div className="flex items-center justify-between border-b border-black/50 dark:border-white/50 pb-3">
+            <h2 className="font-retro text-xl text-black dark:text-white">
               Explore Grid
             </h2>
-            <span className="font-mono text-sm uppercase tracking-[0.15em] text-retro-text/60">
+            <span className="font-mono text-xl uppercase tracking-[0.15em] text-black/60 dark:text-white/60">
               Top Signals
             </span>
           </div>
