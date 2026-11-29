@@ -37,12 +37,12 @@ type StoryRow = {
 
 function StoriesSkeleton() {
   return (
-    <div className="border-b border-black/50 dark:border-white/50 px-4 py-3">
+    <div className="border-b border-wood/50 px-4 py-3">
       <div className="flex gap-4 overflow-hidden">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="flex w-14 flex-shrink-0 flex-col items-center gap-1.5">
-            <div className="h-14 w-14 animate-pulse rounded-full bg-white dark:bg-black" />
-            <div className="h-2 w-10 animate-pulse rounded-none bg-white dark:bg-black" />
+            <div className="h-14 w-14 animate-pulse rounded-full bg-parchment" />
+            <div className="h-2 w-10 animate-pulse rounded-none bg-parchment" />
           </div>
         ))}
       </div>
@@ -56,21 +56,21 @@ function FeedSkeleton() {
       {Array.from({ length: 3 }).map((_, i) => (
         <article
           key={i}
-          className="flex h-full flex-col gap-4 border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-4"
+          className="flex h-full flex-col gap-4 border-2 border-wood/50 bg-parchment p-4"
         >
           <div className="flex items-center gap-3 px-4">
-            <div className="h-8 w-8 flex-shrink-0 animate-pulse rounded-full bg-white dark:bg-black" />
-            <div className="h-3 w-24 animate-pulse rounded-none bg-white dark:bg-black" />
-            <div className="ml-auto h-3 w-20 animate-pulse rounded-none bg-white dark:bg-black" />
+            <div className="h-8 w-8 flex-shrink-0 animate-pulse rounded-full bg-parchment" />
+            <div className="h-3 w-24 animate-pulse rounded-none bg-parchment" />
+            <div className="ml-auto h-3 w-20 animate-pulse rounded-none bg-parchment" />
           </div>
-          <div className="h-5 w-20 animate-pulse rounded-none bg-white dark:bg-black" />
-          <div className="aspect-square w-full animate-pulse bg-white dark:bg-black" />
+          <div className="h-5 w-20 animate-pulse rounded-none bg-parchment" />
+          <div className="aspect-square w-full animate-pulse bg-parchment" />
           <div className="flex flex-col gap-2 px-4">
-            <div className="h-3 w-20 animate-pulse rounded-none bg-white dark:bg-black" />
-            <div className="h-4 w-full animate-pulse rounded-none bg-white dark:bg-black" />
-            <div className="h-4 w-2/3 animate-pulse rounded-none bg-white dark:bg-black" />
+            <div className="h-3 w-20 animate-pulse rounded-none bg-parchment" />
+            <div className="h-4 w-full animate-pulse rounded-none bg-parchment" />
+            <div className="h-4 w-2/3 animate-pulse rounded-none bg-parchment" />
           </div>
-          <div className="h-10 w-36 animate-pulse rounded-full bg-white dark:bg-black" />
+          <div className="h-10 w-36 animate-pulse rounded-full bg-parchment" />
         </article>
       ))}
     </div>
@@ -159,7 +159,7 @@ async function FeedContent({ activeTab }: { activeTab: FeedTabValue }) {
     <>
       {items.length === 0 ? (
         <div className="u-empty">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black text-black/75 dark:text-white/75">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-wood/50 bg-parchment text-ink/75">
             <Search size={20} strokeWidth={1.8} />
           </div>
           <p className="u-empty-title mt-4">Your feed is quiet</p>
@@ -198,16 +198,16 @@ export default async function FeedPage({
 
   return (
     <section className="native-scroll mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pt-6 pb-8 animate-fade-in-up">
-      <header className="border-b border-black/50 dark:border-white/50 pb-4">
+      <header className="border-b border-wood/50 pb-4">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="font-mono text-xl uppercase tracking-[0.2em] text-black/60 dark:text-white/60">
+            <p className="font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
               Channel // 01
             </p>
-            <h1 className="mt-1 font-retro text-xl md:text-2xl text-black dark:text-white">
+            <h1 className="mt-1 font-retro text-xl md:text-2xl text-ink">
               Feed
             </h1>
-            <p className="mt-1 text-xl leading-relaxed text-black/75 dark:text-white/75">
+            <p className="mt-1 text-xl leading-relaxed text-ink/75">
               Live data stream. Incoming transmissions decoded below.
             </p>
           </div>

@@ -123,7 +123,7 @@ export default async function MessagesPage() {
 
   return (
     <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-8 animate-fade-in-up">
-      <header className="border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-4">
+      <header className="border-2 border-wood/50 bg-parchment p-4">
         <p className="eyebrow">
           Channel // Direct
         </p>
@@ -135,7 +135,7 @@ export default async function MessagesPage() {
         </p>
       </header>
 
-      <div className="border-t border-black/50 dark:border-white/50 pt-4">
+      <div className="border-t border-wood/50 pt-4">
         {items.length === 0 ? (
           <div className="u-panel u-empty">
             <p className="u-label">{"// NO CONNECTIONS FOUND"}</p>
@@ -144,7 +144,7 @@ export default async function MessagesPage() {
             </p>
           </div>
         ) : (
-          <div className="flex flex-col border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black">
+          <div className="flex flex-col border-2 border-wood/50 bg-parchment">
             {items.map(({ otherId, profile, room }, idx) => {
               const username = profile?.username ?? "unknown_node";
               const displayName = profile?.display_name ?? username;
@@ -155,10 +155,10 @@ export default async function MessagesPage() {
               const timestamp = room
                 ? formatTimestamp(room.last_message_at)
                 : "NEW CHANNEL";
-              const rowClass = `flex items-center gap-3 p-4 transition-colors ${idx > 0 ? "border-t border-black/50 dark:border-white/50" : ""}`;
+              const rowClass = `flex items-center gap-3 p-4 transition-colors ${idx > 0 ? "border-t border-wood/50" : ""}`;
 
               const avatar = (
-                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black text-black/75 dark:text-white/75">
+                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center border-2 border-wood/50 bg-parchment text-ink/75">
                   {avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -175,17 +175,17 @@ export default async function MessagesPage() {
               const info = (
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="truncate text-xl font-semibold uppercase tracking-[0.08em] text-black dark:text-white">
+                    <p className="truncate text-xl font-semibold uppercase tracking-[0.08em] text-ink">
                       @{username}
                     </p>
-                    <span className="flex-shrink-0 font-mono text-xl uppercase tracking-[0.12em] text-black/60 dark:text-white/60">
+                    <span className="flex-shrink-0 font-retro text-xl uppercase tracking-[0.12em] text-ink/60">
                       {timestamp}
                     </span>
                   </div>
-                  <p className="mt-0.5 truncate font-mono text-xl uppercase tracking-[0.08em] text-black/60 dark:text-white/60">
+                  <p className="mt-0.5 truncate font-retro text-xl uppercase tracking-[0.08em] text-ink/60">
                     {displayName}
                   </p>
-                  <p className="mt-1 truncate text-xl text-black/75 dark:text-white/75">{preview}</p>
+                  <p className="mt-1 truncate text-xl text-ink/75">{preview}</p>
                 </div>
               );
 
@@ -193,11 +193,11 @@ export default async function MessagesPage() {
                 <Link
                   key={otherId}
                   href={`/messages/${room.id}`}
-                  className={`${rowClass} hover:bg-white dark:hover:bg-black`}
+                  className={`${rowClass} hover:bg-parchment`}
                 >
                   {avatar}
                   {info}
-                  <MessageSquare size={16} className="flex-shrink-0 text-black/60 dark:text-white/60" />
+                  <MessageSquare size={16} className="flex-shrink-0 text-ink/60" />
                 </Link>
               ) : (
                 <div key={otherId} className={rowClass}>

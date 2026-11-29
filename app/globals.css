@@ -1,69 +1,55 @@
 @import "tailwindcss";
 
-/* Class-driven dark mode so the toggle can flip .dark on <html>. */
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  /* Retro Game typography: VT323 for reading, Press Start 2P for pixel UI. */
-  --font-sans: var(--font-vt323), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-mono: var(--font-vt323), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-retro: var(--font-press-start-2p), ui-monospace, monospace;
+  /* Medieval typography: Cinzel for UI/headings, Cormorant Garamond for reading. */
+  --font-sans: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-retro: var(--font-cinzel), Georgia, "Times New Roman", serif;
 
-  /* Tailwind utilities backed by the retro palette in :root. */
-  --color-retro-bg: var(--bg-color);
-  --color-retro-card: var(--card-bg);
-  --color-retro-primary: var(--accent-primary);
-  --color-retro-green: var(--accent-green);
-  --color-retro-text: var(--text-main);
-  --color-retro-border: var(--border-retro);
+  /* Old Medieval Fantasy palette. */
+  --color-parchment: var(--bg-parchment);
+  --color-wood: var(--bg-dark-wood);
+  --color-ink: var(--text-ink);
+  --color-gold: var(--accent-gold);
+  --color-forest: var(--accent-forest);
+
+  /* Compatibility aliases so existing shared surfaces inherit the new theme. */
+  --color-retro-bg: var(--bg-parchment);
+  --color-retro-card: var(--bg-parchment);
+  --color-retro-primary: var(--accent-gold);
+  --color-retro-green: var(--accent-forest);
+  --color-retro-text: var(--text-ink);
+  --color-retro-border: var(--bg-dark-wood);
 }
 
 :root {
-  /* Light mode is the default: white canvas, black ink and borders. */
-  --bg-color: #ffffff;
-  --card-bg: #ffffff;
-  --accent-primary: #000000;
-  --accent-green: #000000;
-  --text-main: #000000;
-  --border-retro: #000000;
-  --shadow-color: rgb(0 0 0 / 0.65);
-  --scanline-color: rgb(0 0 0 / 0.12);
+  --bg-parchment: #f4ecd8;
+  --bg-dark-wood: #2c1e12;
+  --text-ink: #1a1a1a;
+  --accent-gold: #c5a059;
+  --accent-forest: #2d4a3e;
+  --shadow-color: rgb(44 30 18 / 0.22);
   --keyboard-inset: 0px;
   color-scheme: light;
 }
 
-.dark {
-  /* Dark mode is the exact inverse. */
-  --bg-color: #000000;
-  --card-bg: #000000;
-  --accent-primary: #ffffff;
-  --accent-green: #ffffff;
-  --text-main: #ffffff;
-  --border-retro: #ffffff;
-  --shadow-color: rgb(255 255 255 / 0.55);
-  --scanline-color: rgb(255 255 255 / 0.12);
-  color-scheme: dark;
-}
-
-/* Fixed CRT scanline overlay. Sits above every layer but never intercepts input. */
+/* Soft parchment vignette replaces the old CRT scanlines. */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--scanline-color) 0px,
-    var(--scanline-color) 1px,
-    transparent 1px,
-    transparent 4px
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgb(197 160 89 / 0.08),
+    transparent 65%
   );
 }
 
 /* One consistent focus language across every interactive surface. */
 :where(a, button, input, textarea, select, [role="button"]):focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--accent-gold);
   outline-offset: 2px;
 }
 
@@ -71,28 +57,26 @@ body::after {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Chunky, readable VT323 body copy. */
 body {
-  background: var(--bg-color);
-  color: var(--text-main);
+  background: var(--bg-parchment);
+  color: var(--text-ink);
   font-family: var(--font-sans);
-  font-size: 20px;
-  line-height: 1.5;
+  font-size: 18px;
+  line-height: 1.55;
 }
 
 ::selection {
-  background-color: var(--text-main);
-  color: var(--bg-color);
+  background-color: var(--accent-gold);
+  color: var(--bg-dark-wood);
 }
 
 ::placeholder {
-  color: var(--text-main) !important;
+  color: var(--text-ink) !important;
   opacity: 0.55;
 }
 
 html {
-  background: var(--bg-color);
-  /* Locked, app-like scrolling instead of document rubber-banding. */
+  background: var(--bg-parchment);
   overscroll-behavior-y: contain;
   -webkit-text-size-adjust: 100%;
 }
@@ -111,7 +95,7 @@ html {
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: var(--border-retro) transparent;
+  scrollbar-color: var(--accent-gold) transparent;
 }
 
 .native-scroll::-webkit-scrollbar {
@@ -125,23 +109,23 @@ html {
 
 .native-scroll::-webkit-scrollbar-thumb {
   border-radius: 0;
-  background: var(--border-retro);
+  background: var(--accent-gold);
 }
 
 .native-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
+  background: var(--accent-forest);
 }
 
 @layer components {
-  /* Shared retro surfaces: thick high-contrast borders and hard pixel shadows. */
+  /* Parchment panels with dark-wood borders and soft raised shadows. */
   .u-panel {
     @apply border-2 border-retro-border bg-retro-card;
-    box-shadow: 4px 4px 0 0 var(--shadow-color);
+    box-shadow: 2px 3px 0 0 var(--shadow-color);
   }
 
   .u-card {
     @apply border-2 border-retro-border bg-retro-card transition-colors;
-    box-shadow: 3px 3px 0 0 var(--shadow-color);
+    box-shadow: 2px 2px 0 0 var(--shadow-color);
   }
 
   .u-input {
@@ -153,23 +137,23 @@ html {
   }
 
   .u-btn {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-retro-border bg-retro-card px-3 py-2 text-retro-text transition-colors hover:border-retro-primary hover:bg-retro-primary hover:text-retro-bg;
+    @apply inline-flex items-center justify-center gap-2 border-2 border-retro-border bg-retro-card px-3 py-2 text-retro-text transition-colors hover:border-retro-primary hover:bg-retro-primary hover:text-wood;
   }
 
   .u-btn-accent {
-    @apply border-retro-primary bg-retro-primary text-retro-bg transition-colors hover:border-retro-border hover:bg-retro-card hover:text-retro-text;
+    @apply border-retro-primary bg-retro-primary text-wood transition-colors hover:border-retro-border hover:bg-retro-card hover:text-retro-text;
   }
 
   .u-icon-btn {
-    @apply inline-flex h-9 w-9 items-center justify-center border-2 border-retro-border bg-retro-bg text-retro-text transition-colors hover:border-retro-primary hover:bg-retro-primary hover:text-retro-bg;
+    @apply inline-flex h-9 w-9 items-center justify-center border-2 border-retro-border bg-retro-bg text-retro-text transition-colors hover:border-retro-primary hover:bg-retro-primary hover:text-wood;
   }
 
   .u-label {
-    @apply font-mono text-xl uppercase tracking-[0.12em] text-retro-text;
+    @apply font-retro text-sm uppercase tracking-[0.12em] text-retro-text/80;
   }
 
   .u-divider {
-    @apply border-retro-border;
+    @apply border-retro-border/60;
   }
 
   .u-empty {
@@ -177,7 +161,7 @@ html {
   }
 
   .eyebrow {
-    @apply font-mono text-xl uppercase tracking-[0.12em] text-retro-text;
+    @apply font-retro text-sm uppercase tracking-[0.14em] text-forest;
   }
 
   .page-title {
@@ -185,15 +169,15 @@ html {
   }
 
   .page-subtitle {
-    @apply mt-1 text-xl leading-relaxed text-retro-text;
+    @apply mt-1 text-lg leading-relaxed text-retro-text/80;
   }
 
   .u-empty-title {
-    @apply font-retro text-xl text-retro-text;
+    @apply font-retro text-lg text-retro-text;
   }
 
   .u-empty-copy {
-    @apply mt-2 max-w-xs text-xl leading-relaxed text-retro-text;
+    @apply mt-2 max-w-xs text-lg leading-relaxed text-retro-text/80;
   }
 }
 

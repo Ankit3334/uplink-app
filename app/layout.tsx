@@ -1,21 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Press_Start_2P, VT323 } from "next/font/google";
-import { ThemeToggle } from "@/src/components/theme-toggle";
+import { Cinzel, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
-// Retro Game typography: VT323 for reading copy, Press Start 2P for UI/headings.
-const vt323 = VT323({
-  variable: "--font-vt323",
+// Medieval typography: Cormorant Garamond for reading, Cinzel for headings/UI.
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   preload: true,
 });
 
-const pressStart2P = Press_Start_2P({
-  variable: "--font-press-start-2p",
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   preload: true,
 });
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f4ecd8",
   colorScheme: "light",
   // Required for env(safe-area-inset-*) to resolve on iOS.
   viewportFit: "cover",
@@ -57,19 +56,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${vt323.variable} ${pressStart2P.variable} h-full bg-white antialiased dark:bg-black`}
+      className={`${cormorant.variable} ${cinzel.variable} h-full bg-parchment text-ink antialiased`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              '(function(){try{if(localStorage.getItem("uplink-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}})()',
-          }}
-        />
-      </head>
-      <body className="safe-area-top min-h-full bg-white font-sans text-black dark:bg-black dark:text-white">
-        <ThemeToggle />
+      <body className="safe-area-top min-h-full bg-parchment font-sans text-ink">
         {children}
       </body>
     </html>

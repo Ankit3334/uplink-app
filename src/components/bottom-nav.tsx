@@ -22,10 +22,7 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
       : pathname === href || pathname.startsWith(`${href}/`);
   }
 
-  function renderItem(
-    item: (typeof navItems)[number],
-    mobile: boolean,
-  ) {
+  function renderItem(item: (typeof navItems)[number], mobile: boolean) {
     const Icon = item.icon;
     const active = isActive(item.href);
     const showBadge = item.href === "/notifications" && unreadCount > 0;
@@ -37,24 +34,17 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
           onClick={triggerHaptic}
           aria-current={active ? "page" : undefined}
           className={cn(
-            "relative flex items-center border-2 border-transparent transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white",
-            mobile ? "h-12 justify-center gap-1 px-2" : "h-14 gap-3 px-4",
+            "relative flex items-center border-2 border-transparent font-retro uppercase leading-none transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+            mobile ? "h-12 justify-center gap-1 px-1 text-sm" : "h-14 gap-3 px-4 text-lg",
             active
-              ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
-              : "text-black/75 hover:border-black hover:bg-black hover:text-white dark:text-white/75 dark:hover:border-white dark:hover:bg-white dark:hover:text-black",
+              ? "border-gold bg-gold text-[#2c1e12]"
+              : "text-parchment/80 hover:border-gold hover:bg-gold hover:text-[#2c1e12]",
           )}
         >
-          <Icon size={mobile ? 20 : 22} strokeWidth={2} />
-          <span
-            className={cn(
-              "font-mono uppercase leading-none tracking-[0.1em]",
-              mobile ? "text-xl" : "text-xl tracking-[0.12em]",
-            )}
-          >
-            {item.label}
-          </span>
+          <Icon size={mobile ? 18 : 20} strokeWidth={2} />
+          <span className="truncate tracking-[0.08em]">{item.label}</span>
           {showBadge ? (
-            <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center border-2 border-white bg-white px-0.5 font-mono text-lg font-bold leading-none text-black dark:border-black dark:bg-black dark:text-white">
+            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center border-2 border-[#2c1e12] bg-gold px-0.5 font-sans text-sm font-bold leading-none text-[#2c1e12]">
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           ) : null}
@@ -65,15 +55,15 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
 
   return (
     <>
-      {/* Desktop dashboard sidebar */}
-      <aside className="fixed left-0 top-0 z-50 hidden h-screen w-64 flex-col justify-between border-r-2 border-black bg-white p-6 text-black dark:border-white dark:bg-black dark:text-white md:flex">
+      {/* Desktop medieval sidebar */}
+      <aside className="fixed left-0 top-0 z-50 hidden h-screen w-64 flex-col justify-between border-r-2 border-gold/50 bg-[#2c1e12] p-6 text-parchment md:flex">
         <div className="flex flex-col gap-8">
-          <div className="border-b-2 border-black pb-4 dark:border-white">
-            <p className="font-retro text-xl uppercase text-black dark:text-white">
+          <div className="border-b-2 border-gold/50 pb-4">
+            <p className="font-retro text-xl uppercase tracking-[0.12em] text-gold">
               UPLINK
             </p>
-            <p className="mt-2 font-mono text-xl uppercase tracking-[0.15em] text-black/70 dark:text-white/70">
-              {"// Control Deck"}
+            <p className="mt-2 font-sans text-lg italic text-parchment/75">
+              {"// The Chronicle"}
             </p>
           </div>
           <nav aria-label="Primary sidebar">
@@ -82,9 +72,9 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
             </ul>
           </nav>
         </div>
-        <div className="border-t-2 border-black pt-4 dark:border-white">
-          <p className="font-mono text-xl uppercase tracking-[0.12em] text-black/70 dark:text-white/70">
-            Status // Online
+        <div className="border-t-2 border-gold/50 pt-4">
+          <p className="font-sans text-lg italic text-parchment/70">
+            Status // Court in session
           </p>
         </div>
       </aside>
@@ -92,7 +82,7 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
       {/* Mobile bottom nav */}
       <nav
         aria-label="Primary mobile"
-        className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-black bg-white p-2 text-black dark:border-white dark:bg-black dark:text-white md:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-gold/50 bg-[#2c1e12] p-2 text-parchment md:hidden"
       >
         <ul className="mx-auto flex max-w-md items-stretch justify-around gap-1">
           {navItems.map((item) => renderItem(item, true))}

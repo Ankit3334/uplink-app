@@ -1,7 +1,7 @@
 export default function BroadcastsPage() {
   return (
     <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-8 animate-fade-in-up">
-      <header className="border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-4">
+      <header className="border-2 border-wood/50 bg-parchment p-4">
         <p className="eyebrow">
           Channel // 02
         </p>
@@ -13,7 +13,7 @@ export default function BroadcastsPage() {
         </p>
       </header>
 
-      <div className="border-t border-black/50 dark:border-white/50 pt-4">
+      <div className="border-t border-wood/50 pt-4">
         <div className="u-panel u-empty py-10">
           <p className="u-empty-title">No active broadcasts</p>
           <p className="u-empty-copy">

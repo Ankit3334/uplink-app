@@ -17,7 +17,7 @@ export function parseRichText(text: string): ReactNode[] {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-black dark:text-white underline underline-offset-2 transition-colors duration-200 ease-out hover:text-black dark:hover:text-white"
+            className="text-ink underline underline-offset-2 transition-colors duration-200 ease-out hover:text-ink"
           >
             {href}
           </a>
@@ -32,7 +32,7 @@ export function parseRichText(text: string): ReactNode[] {
         <Link
           key={i}
           href={`/u/${username}`}
-          className="text-black dark:text-white transition-colors duration-200 ease-out hover:underline"
+          className="text-ink transition-colors duration-200 ease-out hover:underline"
         >
           {part}
         </Link>
@@ -45,7 +45,7 @@ export function parseRichText(text: string): ReactNode[] {
         <Link
           key={i}
           href={`/explore?tag=${encodeURIComponent(tag)}`}
-          className="text-black dark:text-white transition-colors duration-200 ease-out hover:underline"
+          className="text-ink transition-colors duration-200 ease-out hover:underline"
         >
           {part}
         </Link>

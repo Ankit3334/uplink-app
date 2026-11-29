@@ -25,15 +25,15 @@ function SubmitButton({ mode }: { mode: Mode }) {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-none border-2 border-black dark:border-white bg-white dark:bg-black px-4 py-3.5 text-xl font-bold uppercase tracking-[0.2em] transition-all duration-200 ease-out hover:border-black dark:hover:border-white hover:bg-white dark:hover:bg-black focus-visible:border-black dark:focus-visible:border-white focus-visible:outline-none active:border-black dark:active:border-white disabled:cursor-not-allowed disabled:opacity-60"
+      className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-none border-2 border-wood bg-parchment px-4 py-3.5 text-xl font-bold uppercase tracking-[0.2em] transition-all duration-200 ease-out hover:border-wood hover:bg-parchment focus-visible:border-wood focus-visible:outline-none active:border-wood disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
-          <Loader2 size={16} className="animate-spin text-black dark:text-white" />
-          <span className="text-black dark:text-white">Transmitting...</span>
+          <Loader2 size={16} className="animate-spin text-ink" />
+          <span className="text-ink">Transmitting...</span>
         </>
       ) : (
-        <span className="text-black dark:text-white">{label}</span>
+        <span className="text-ink">{label}</span>
       )}
     </button>
   );
@@ -51,7 +51,7 @@ function ModeToggle({
     { key: "image", label: "[ IMAGE ]" },
   ];
   return (
-    <div className="grid grid-cols-2 rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-1">
+    <div className="grid grid-cols-2 rounded-none border-2 border-wood/50 bg-parchment p-1">
       {tabs.map((tab) => {
         const active = mode === tab.key;
         return (
@@ -61,8 +61,8 @@ function ModeToggle({
             onClick={() => onChange(tab.key)}
             className={
               active
-                ? "rounded-none bg-white dark:bg-black px-3 py-2.5 font-mono text-xl font-bold uppercase tracking-[0.2em] text-black dark:text-white transition-all duration-200 ease-out"
-                : "rounded-none px-3 py-2.5 font-mono text-xl uppercase tracking-[0.2em] text-black/60 dark:text-white/60 transition-all duration-200 ease-out hover:text-black dark:hover:text-white"
+                ? "rounded-none bg-parchment px-3 py-2.5 font-retro text-xl font-bold uppercase tracking-[0.2em] text-ink transition-all duration-200 ease-out"
+                : "rounded-none px-3 py-2.5 font-retro text-xl uppercase tracking-[0.2em] text-ink/60 transition-all duration-200 ease-out hover:text-ink"
             }
           >
             {tab.label}
@@ -110,12 +110,12 @@ function ImageUploadForm() {
   }
 
   return (
-    <div className="rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-4">
-      <div className="mb-4 border-b border-black/50 dark:border-white/50 pb-3">
-        <p className="font-mono text-xl uppercase tracking-[0.2em] text-black/60 dark:text-white/60">
+    <div className="rounded-none border-2 border-wood/50 bg-parchment p-4">
+      <div className="mb-4 border-b border-wood/50 pb-3">
+        <p className="font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
           System Transmission // Image Payload
         </p>
-        <p className="mt-2 text-xl leading-relaxed text-black/75 dark:text-white/75">
+        <p className="mt-2 text-xl leading-relaxed text-ink/75">
           Select image asset and attach data payload for uplink.
         </p>
       </div>
@@ -123,14 +123,14 @@ function ImageUploadForm() {
       <form action={formAction} className="space-y-4">
         <input type="hidden" name="mode" value="image" />
         <div>
-          <p className="mb-2 font-mono text-xl uppercase tracking-[0.2em] text-black/75 dark:text-white/75">
+          <p className="mb-2 font-retro text-xl uppercase tracking-[0.2em] text-ink/75">
             &gt; Image_Payload
           </p>
           <label
             htmlFor="image"
             onDrop={onDrop}
             onDragOver={(e) => e.preventDefault()}
-            className="group relative flex min-h-60 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-none border-2 border-dashed border-black dark:border-white bg-white dark:bg-black p-4 text-center transition-all duration-200 ease-out hover:border-black dark:hover:border-white hover:bg-white dark:hover:bg-black"
+            className="group relative flex min-h-60 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-none border-2 border-dashed border-wood bg-parchment p-4 text-center transition-all duration-200 ease-out hover:border-wood hover:bg-parchment"
           >
             {previewUrl ? (
               <>
@@ -138,31 +138,31 @@ function ImageUploadForm() {
                 <img
                   src={previewUrl}
                   alt="Selected transmission preview"
-                  className="max-h-72 w-full border-2 border-black/50 dark:border-white/50 object-contain"
+                  className="max-h-72 w-full border-2 border-wood/50 object-contain"
                 />
-                <span className="mt-3 block w-full truncate font-mono text-xl uppercase tracking-[0.15em] text-black/90 dark:text-white/90">
+                <span className="mt-3 block w-full truncate font-retro text-xl uppercase tracking-[0.15em] text-ink/90">
                   Loaded: {fileName}
                 </span>
-                <span className="mt-1 block font-mono text-xl uppercase tracking-[0.15em] text-black/60 dark:text-white/60">
+                <span className="mt-1 block font-retro text-xl uppercase tracking-[0.15em] text-ink/60">
                   Click or drop to replace
                 </span>
               </>
             ) : (
-              <div className="flex flex-col items-center gap-3 py-8 text-black/75 dark:text-white/75">
+              <div className="flex flex-col items-center gap-3 py-8 text-ink/75">
                 <ImagePlus
                   size={32}
                   strokeWidth={1.6}
-                  className="text-black/60 dark:text-white/60 transition-colors duration-200 ease-out group-hover:text-black/90 dark:group-hover:text-white/90"
+                  className="text-ink/60 transition-colors duration-200 ease-out group-hover:text-ink/90"
                 />
                 <div>
-                  <p className="text-xl uppercase tracking-[0.2em] text-black/90 dark:text-white/90">
+                  <p className="text-xl uppercase tracking-[0.2em] text-ink/90">
                     Drop Image Signal
                   </p>
-                  <p className="mt-1 font-mono text-xl uppercase tracking-[0.15em] text-black/60 dark:text-white/60">
+                  <p className="mt-1 font-retro text-xl uppercase tracking-[0.15em] text-ink/60">
                     or click to select payload
                   </p>
                 </div>
-                <p className="font-mono text-xl text-black/60 dark:text-white/60">
+                <p className="font-retro text-xl text-ink/60">
                   ACCEPTED: image/* // target bucket: uplink-posts
                 </p>
               </div>
@@ -181,21 +181,21 @@ function ImageUploadForm() {
         </div>
 
         <label className="block">
-          <span className="mb-2 block font-mono text-xl uppercase tracking-[0.2em] text-black/75 dark:text-white/75">
+          <span className="mb-2 block font-retro text-xl uppercase tracking-[0.2em] text-ink/75">
             &gt; Caption/Data Payload
           </span>
           <textarea
             name="caption"
             rows={4}
             placeholder="ENTER TRANSMISSION TEXT..."
-            className="u-input resize-y font-mono leading-relaxed"
+            className="u-input resize-y font-retro leading-relaxed"
           />
         </label>
 
         {state?.error ? (
           <div
             role="alert"
-            className="rounded-none border-2 border-red-700 dark:border-red-300 bg-red-50 dark:bg-red-950 px-3 py-3 font-mono text-xl text-red-700 dark:text-red-300"
+            className="rounded-none border-2 border-red-700 bg-red-50 px-3 py-3 font-retro text-xl text-red-700"
           >
             {state.error}
           </div>
@@ -307,12 +307,12 @@ function TextUploadForm() {
   };
 
   return (
-    <div className="rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-4">
-      <div className="mb-4 border-b border-black/50 dark:border-white/50 pb-3">
-        <p className="font-mono text-xl uppercase tracking-[0.2em] text-black/60 dark:text-white/60">
+    <div className="rounded-none border-2 border-wood/50 bg-parchment p-4">
+      <div className="mb-4 border-b border-wood/50 pb-3">
+        <p className="font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
           System Transmission // Text Payload
         </p>
-        <p className="mt-2 text-xl leading-relaxed text-black/75 dark:text-white/75">
+        <p className="mt-2 text-xl leading-relaxed text-ink/75">
           Broadcast a text signal or a code snippet to the grid.
         </p>
       </div>
@@ -332,7 +332,7 @@ function TextUploadForm() {
         <input type="hidden" name="category" value={category} />
 
         <div>
-          <p className="mb-2 text-xl font-medium text-black/90 dark:text-white/90">Category</p>
+          <p className="mb-2 text-xl font-medium text-ink/90">Category</p>
           <div className="flex flex-wrap gap-2">
             {POST_CATEGORIES.map((option) => {
               const active = category === option.value;
@@ -348,8 +348,8 @@ function TextUploadForm() {
                   className={cn(
                     "rounded-none border px-3 py-1.5 text-xl font-medium transition-colors",
                     active
-                      ? "border-black/60 dark:border-white/60 bg-black/10 dark:bg-white/10 text-black dark:text-white"
-                      : "border-black/50 dark:border-white/50 bg-white dark:bg-black text-black/75 dark:text-white/75 hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white",
+                      ? "border-wood/60 bg-gold/10 text-ink"
+                      : "border-wood/50 bg-parchment text-ink/75 hover:border-wood hover:text-ink",
                   )}
                 >
                   {option.label}
@@ -361,21 +361,21 @@ function TextUploadForm() {
 
         <div className="block">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-2 font-mono text-xl uppercase tracking-[0.2em] text-black/75 dark:text-white/75">
+            <span className="flex items-center gap-2 font-retro text-xl uppercase tracking-[0.2em] text-ink/75">
               <Type size={12} /> &gt; Text_Payload
             </span>
             <div className="flex flex-wrap items-center justify-end gap-2">
-              <span className="flex items-center gap-1 rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-1">
+              <span className="flex items-center gap-1 rounded-none border-2 border-wood/50 bg-parchment p-1">
                 <button
                   type="button"
                   onClick={enableCodeBlock}
                   aria-pressed={isCodeBlock}
                   title="Wrap selection in a code block"
                   className={cn(
-                    "rounded-none px-2 py-1 font-mono text-xl transition-colors",
+                    "rounded-none px-2 py-1 font-retro text-xl transition-colors",
                     isCodeBlock
-                      ? "bg-black dark:bg-white text-white dark:text-black"
-                      : "text-black/90 dark:text-white/90 hover:bg-white dark:hover:bg-black",
+                      ? "bg-gold text-parchment"
+                      : "text-ink/90 hover:bg-parchment",
                   )}
                 >
                   &lt;/&gt;
@@ -386,7 +386,7 @@ function TextUploadForm() {
                       aria-label="Code language"
                       value={language}
                       onChange={(event) => changeLanguage(event.target.value)}
-                      className="rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-1.5 py-1 font-mono text-xl text-black/90 dark:text-white/90 outline-none focus:border-black dark:focus:border-white"
+                      className="rounded-none border-2 border-wood/50 bg-parchment px-1.5 py-1 font-retro text-xl text-ink/90 outline-none focus:border-wood"
                     >
                       {CODE_LANGUAGES.map((lang) => (
                         <option key={lang} value={lang}>
@@ -397,7 +397,7 @@ function TextUploadForm() {
                     <button
                       type="button"
                       onClick={disableCodeBlock}
-                      className="rounded-none px-2 py-1 font-mono text-xl uppercase tracking-[0.1em] text-black/75 dark:text-white/75 transition-colors hover:text-black dark:hover:text-white"
+                      className="rounded-none px-2 py-1 font-retro text-xl uppercase tracking-[0.1em] text-ink/75 transition-colors hover:text-ink"
                     >
                       Plain
                     </button>
@@ -410,10 +410,10 @@ function TextUploadForm() {
                 aria-pressed={pollEnabled}
                 title="Add a poll"
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-none border px-2 py-1.5 font-mono text-xl uppercase tracking-[0.15em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black/50 dark:focus-visible:ring-white/50",
+                  "inline-flex items-center gap-1.5 rounded-none border px-2 py-1.5 font-retro text-xl uppercase tracking-[0.15em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/50",
                   pollEnabled
-                    ? "border-black/60 dark:border-white/60 bg-black/10 dark:bg-white/10 text-black dark:text-white"
-                    : "border-black/50 dark:border-white/50 bg-white dark:bg-black text-black/75 dark:text-white/75 hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white",
+                    ? "border-wood/60 bg-gold/10 text-ink"
+                    : "border-wood/50 bg-parchment text-ink/75 hover:border-wood hover:text-ink",
                 )}
               >
                 <BarChart2 size={14} strokeWidth={1.8} />
@@ -433,24 +433,24 @@ function TextUploadForm() {
               isCodeBlock ? "Paste or write your snippet..." : "What's happening in the grid?"
             }
             className={cn(
-              "w-full resize-y border-0 bg-transparent px-0 py-2 text-xl leading-relaxed text-black dark:text-white outline-none transition-all duration-200 ease-out placeholder:text-black/60 dark:placeholder:text-white/60 focus:ring-0",
+              "w-full resize-y border-0 bg-transparent px-0 py-2 text-xl leading-relaxed text-ink outline-none transition-all duration-200 ease-out placeholder:text-ink/60 focus:ring-0",
               isCodeBlock &&
-                "rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-3 py-3 font-mono text-xl",
+                "rounded-none border-2 border-wood/50 bg-parchment px-3 py-3 font-retro text-xl",
             )}
           />
         </div>
 
         {pollEnabled ? (
-          <div className="space-y-2 rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-3">
+          <div className="space-y-2 rounded-none border-2 border-wood/50 bg-parchment p-3">
             <input type="hidden" name="poll_enabled" value="true" />
             <div className="mb-2 flex items-center justify-between gap-2">
-              <span className="font-mono text-xl uppercase tracking-[0.2em] text-black dark:text-white">
+              <span className="font-retro text-xl uppercase tracking-[0.2em] text-ink">
                 Poll options // {pollOptions.length}/4
               </span>
               <button
                 type="button"
                 onClick={togglePoll}
-                className="font-mono text-xl uppercase tracking-[0.1em] text-black/60 dark:text-white/60 transition-colors hover:text-black dark:hover:text-white"
+                className="font-retro text-xl uppercase tracking-[0.1em] text-ink/60 transition-colors hover:text-ink"
               >
                 Remove poll
               </button>
@@ -458,7 +458,7 @@ function TextUploadForm() {
 
             {pollOptions.map((option, index) => (
               <div key={index} className="flex items-center gap-2">
-                <span className="w-5 flex-shrink-0 font-mono text-xl text-black/60 dark:text-white/60">
+                <span className="w-5 flex-shrink-0 font-retro text-xl text-ink/60">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <input
@@ -474,7 +474,7 @@ function TextUploadForm() {
                   <button
                     type="button"
                     onClick={() => removePollOption(index)}
-                    className="flex-shrink-0 rounded-none border-2 border-black/50 dark:border-white/50 px-2 py-1 text-xl text-black/60 dark:text-white/60 transition-colors hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white"
+                    className="flex-shrink-0 rounded-none border-2 border-wood/50 px-2 py-1 text-xl text-ink/60 transition-colors hover:border-wood hover:text-ink"
                   >
                     Remove
                   </button>
@@ -486,7 +486,7 @@ function TextUploadForm() {
               <button
                 type="button"
                 onClick={addPollOption}
-                className="rounded-none border-2 border-dashed border-black/50 dark:border-white/50 px-3 py-1.5 text-xl text-black/75 dark:text-white/75 transition-colors hover:border-black/50 dark:hover:border-white/50 hover:text-black dark:hover:text-white"
+                className="rounded-none border-2 border-dashed border-wood/50 px-3 py-1.5 text-xl text-ink/75 transition-colors hover:border-wood/50 hover:text-ink"
               >
                 + Add option
               </button>
@@ -495,15 +495,15 @@ function TextUploadForm() {
         ) : null}
 
         {!isCodeBlock ? (
-          <label className="block border-t border-black/50 dark:border-white/50 pt-4">
-            <span className="mb-2 block font-mono text-xl uppercase tracking-[0.2em] text-black/60 dark:text-white/60">
+          <label className="block border-t border-wood/50 pt-4">
+            <span className="mb-2 block font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
               &gt; Attach Link (optional)
             </span>
             <input
               name="link"
               type="url"
               placeholder="https://..."
-              className="u-input font-mono"
+              className="u-input font-retro"
             />
           </label>
         ) : null}
@@ -511,7 +511,7 @@ function TextUploadForm() {
         {state?.error ? (
           <div
             role="alert"
-            className="rounded-none border-2 border-red-700 dark:border-red-300 bg-red-50 dark:bg-red-950 px-3 py-3 font-mono text-xl text-red-700 dark:text-red-300"
+            className="rounded-none border-2 border-red-700 bg-red-50 px-3 py-3 font-retro text-xl text-red-700"
           >
             {state.error}
           </div>
@@ -536,7 +536,7 @@ export function UploadClient() {
   return (
     <div className="space-y-4 animate-fade-in-up">
       <div className="flex items-center justify-between gap-3">
-        <p className="font-mono text-xl uppercase tracking-[0.2em] text-black/60 dark:text-white/60">
+        <p className="font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
           Select payload
         </p>
         <button
@@ -545,7 +545,7 @@ export function UploadClient() {
             triggerHaptic();
             setOptionsOpen(true);
           }}
-          className="border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-3 py-2 font-mono text-xl uppercase tracking-[0.15em] text-black/90 dark:text-white/90 transition-colors hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white"
+          className="border-2 border-wood/50 bg-parchment px-3 py-2 font-retro text-xl uppercase tracking-[0.15em] text-ink/90 transition-colors hover:border-wood hover:text-ink"
         >
           Upload options
         </button>
@@ -569,8 +569,8 @@ export function UploadClient() {
                 key={option.key}
                 type="button"
                 onClick={() => chooseMode(option.key)}
-                className={`flex items-center gap-3 border-b border-black/50 dark:border-white/50 px-3 py-4 text-left transition-colors last:border-b-0 ${
-                  active ? "text-black dark:text-white" : "text-black dark:text-white hover:text-black dark:hover:text-white"
+                className={`flex items-center gap-3 border-b border-wood/50 px-3 py-4 text-left transition-colors last:border-b-0 ${
+                  active ? "text-ink" : "text-ink hover:text-ink"
                 }`}
               >
                 <Icon size={18} strokeWidth={1.8} />
@@ -578,7 +578,7 @@ export function UploadClient() {
                   <span className="block text-xl uppercase tracking-[0.12em]">
                     {option.label}
                   </span>
-                  <span className="mt-0.5 block font-mono text-xl text-black/60 dark:text-white/60">
+                  <span className="mt-0.5 block font-retro text-xl text-ink/60">
                     {option.hint}
                   </span>
                 </span>

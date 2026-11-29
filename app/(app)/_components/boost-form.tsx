@@ -13,18 +13,18 @@ function BoostSubmitButton({ count }: { count: number }) {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="group flex items-center gap-2 border-2 border-black/50 dark:border-white/50 bg-transparent px-3 py-2 text-xl uppercase tracking-[0.15em] text-black/75 dark:text-white/75 transition-colors hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white focus-visible:border-black dark:focus-visible:border-white focus-visible:text-black dark:focus-visible:text-white focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+      className="group flex items-center gap-2 border-2 border-wood/50 bg-transparent px-3 py-2 text-xl uppercase tracking-[0.15em] text-ink/75 transition-colors hover:border-wood hover:text-ink focus-visible:border-wood focus-visible:text-ink focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
-        <Loader2 size={15} className="animate-spin text-black dark:text-white" />
+        <Loader2 size={15} className="animate-spin text-ink" />
       ) : (
         <Zap
           size={15}
-          className="transition-colors duration-200 ease-in-out group-hover:text-black dark:group-hover:text-white group-focus-visible:text-black dark:group-focus-visible:text-white"
+          className="transition-colors duration-200 ease-in-out group-hover:text-ink group-focus-visible:text-ink"
         />
       )}
       <span>{pending ? "Boosting" : "Boost"}</span>
-      <span className="font-mono text-black/60 dark:text-white/60 group-hover:text-black/90 dark:group-hover:text-white/90 group-focus-visible:text-black dark:group-focus-visible:text-white">
+      <span className="font-retro text-ink/60 group-hover:text-ink/90 group-focus-visible:text-ink">
         [{count}]
       </span>
     </button>

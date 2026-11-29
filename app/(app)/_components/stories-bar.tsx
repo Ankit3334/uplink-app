@@ -32,12 +32,12 @@ function UploadButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 border-2 border-black dark:border-white bg-white dark:bg-black px-4 py-3 text-xl font-bold uppercase tracking-[0.2em] text-black dark:text-white transition-colors hover:border-black dark:hover:border-white hover:bg-white dark:hover:bg-black focus-visible:border-black dark:focus-visible:border-white focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex w-full items-center justify-center gap-2 border-2 border-wood bg-parchment px-4 py-3 text-xl font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:border-wood hover:bg-parchment focus-visible:border-wood focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
           <Loader2 size={14} className="animate-spin" />
-          <span className="text-black dark:text-white">Uploading...</span>
+          <span className="text-ink">Uploading...</span>
         </>
       ) : (
         "UPLOAD BROADCAST"
@@ -69,7 +69,7 @@ function StoryUploadModal({
       onClose={onClose}
       title="Broadcast // Story Upload"
     >
-      <p className="px-4 pt-3 font-mono text-xl uppercase tracking-[0.12em] text-black/60 dark:text-white/60">
+      <p className="px-4 pt-3 font-retro text-xl uppercase tracking-[0.12em] text-ink/60">
         Ephemeral Signal (24h)
       </p>
       <StoryUploadFormInner formAction={formAction} state={state} />
@@ -98,14 +98,14 @@ function StoryUploadFormInner({
     <form action={formAction} className="space-y-4 p-4">
       <label
         htmlFor="story-media"
-        className="flex min-h-52 w-full cursor-pointer flex-col items-center justify-center border-2 border-dashed border-black dark:border-white bg-white dark:bg-black p-4 text-center transition-colors hover:border-black dark:hover:border-white hover:bg-white dark:hover:bg-black"
+        className="flex min-h-52 w-full cursor-pointer flex-col items-center justify-center border-2 border-dashed border-wood bg-parchment p-4 text-center transition-colors hover:border-wood hover:bg-parchment"
       >
         {previewUrl ? (
           <>
             {previewType === "video" ? (
               <video
                 src={previewUrl}
-                className="max-h-64 w-full border-2 border-black/50 dark:border-white/50 bg-black object-contain"
+                className="max-h-64 w-full border-2 border-wood/50 bg-gold object-contain"
                 muted
                 playsInline
                 autoPlay
@@ -116,22 +116,22 @@ function StoryUploadFormInner({
               <img
                 src={previewUrl}
                 alt="Story preview"
-                className="max-h-64 w-full border-2 border-black/50 dark:border-white/50 object-contain"
+                className="max-h-64 w-full border-2 border-wood/50 object-contain"
               />
             )}
-            <span className="mt-3 block w-full truncate font-mono text-xl uppercase tracking-[0.15em] text-black/90 dark:text-white/90">
+            <span className="mt-3 block w-full truncate font-retro text-xl uppercase tracking-[0.15em] text-ink/90">
               Loaded: {fileName}
             </span>
-            <span className="mt-1 block font-mono text-xl uppercase tracking-[0.15em] text-black/60 dark:text-white/60">
+            <span className="mt-1 block font-retro text-xl uppercase tracking-[0.15em] text-ink/60">
               Click to replace
             </span>
           </>
         ) : (
           <div className="py-8">
-            <p className="text-xl uppercase tracking-[0.2em] text-black/90 dark:text-white/90">
+            <p className="text-xl uppercase tracking-[0.2em] text-ink/90">
               Select Image or Video
             </p>
-            <p className="mt-2 font-mono text-xl uppercase tracking-[0.15em] text-black/60 dark:text-white/60">
+            <p className="mt-2 font-retro text-xl uppercase tracking-[0.15em] text-ink/60">
               Target bucket: story-media
             </p>
           </div>
@@ -158,7 +158,7 @@ function StoryUploadFormInner({
       {state?.error ? (
         <div
           role="alert"
-          className="border-2 border-black dark:border-white bg-white dark:bg-black px-3 py-2 font-mono text-xl uppercase tracking-[0.08em] text-black/90 dark:text-white/90"
+          className="border-2 border-wood bg-parchment px-3 py-2 font-retro text-xl uppercase tracking-[0.08em] text-ink/90"
         >
           {state.error}
         </div>
@@ -210,13 +210,13 @@ function StorySlide({
   if (!story) return null;
 
   return (
-    <div className="safe-area-top fixed inset-0 z-[80] bg-white dark:bg-black">
+    <div className="safe-area-top fixed inset-0 z-[80] bg-parchment">
       <div className="mx-auto flex h-full w-full max-w-6xl flex-col">
         <div className="flex gap-1 px-3 pt-3">
           {group.stories.map((s, i) => (
-            <div key={s.id} className="h-1 flex-1 bg-white dark:bg-black">
+            <div key={s.id} className="h-1 flex-1 bg-parchment">
               <div
-                className="h-full bg-black dark:bg-white"
+                className="h-full bg-gold"
                 style={{
                   width:
                     i < storyIndex
@@ -232,7 +232,7 @@ function StorySlide({
 
         <div className="flex items-center justify-between px-3 py-3">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center overflow-hidden border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black text-black/75 dark:text-white/75">
+            <div className="flex h-8 w-8 items-center justify-center overflow-hidden border-2 border-wood/50 bg-parchment text-ink/75">
               {group.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -244,7 +244,7 @@ function StorySlide({
                 <Terminal size={14} strokeWidth={1.8} />
               )}
             </div>
-            <p className="font-mono text-xl uppercase tracking-[0.12em] text-black dark:text-white">
+            <p className="font-retro text-xl uppercase tracking-[0.12em] text-ink">
               @{group.username}
             </p>
           </div>
@@ -252,7 +252,7 @@ function StorySlide({
             <button
               type="button"
               onClick={() => setPaused((value) => !value)}
-              className="border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-2 text-black/75 dark:text-white/75 transition-colors hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white"
+              className="border-2 border-wood/50 bg-parchment p-2 text-ink/75 transition-colors hover:border-wood hover:text-ink"
               aria-label={paused ? "Play story" : "Pause story"}
             >
               {paused ? <Play size={16} /> : <Pause size={16} />}
@@ -260,7 +260,7 @@ function StorySlide({
             <button
               type="button"
               onClick={onClose}
-              className="border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-2 text-black/90 dark:text-white/90 transition-colors hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white"
+              className="border-2 border-wood/50 bg-parchment p-2 text-ink/90 transition-colors hover:border-wood hover:text-ink"
               aria-label="Close story"
             >
               <X size={16} />
@@ -273,7 +273,7 @@ function StorySlide({
             <video
               key={story.id}
               src={story.media_url}
-              className="h-full w-full object-contain bg-black"
+              className="h-full w-full object-contain bg-gold"
               autoPlay
               muted
               playsInline
@@ -284,20 +284,20 @@ function StorySlide({
               key={story.id}
               src={story.media_url}
               alt="Story"
-              className="h-full w-full object-contain bg-black"
+              className="h-full w-full object-contain bg-gold"
             />
           )}
 
           <button
             type="button"
             aria-label={`Previous story, ${storyIndex + 1} of ${group.stories.length}`}
-            className="absolute inset-y-0 left-0 w-1/3 focus-visible:bg-black/5 dark:focus-visible:bg-white/5"
+            className="absolute inset-y-0 left-0 w-1/3 focus-visible:bg-gold/5"
             onClick={onPrev}
           />
           <button
             type="button"
             aria-label={`Next story, ${storyIndex + 1} of ${group.stories.length}`}
-            className="absolute inset-y-0 right-0 w-1/3 focus-visible:bg-black/5 dark:focus-visible:bg-white/5"
+            className="absolute inset-y-0 right-0 w-1/3 focus-visible:bg-gold/5"
             onClick={onNext}
           />
         </div>
@@ -375,12 +375,12 @@ export function StoriesBar({
 
   return (
     <>
-      <div className="border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-3">
+      <div className="border-2 border-wood/50 bg-parchment p-3">
         <div className="mb-2 flex items-center justify-between">
-          <p className="font-mono text-xl uppercase tracking-[0.2em] text-black/60 dark:text-white/60">
+          <p className="font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
             Broadcasts // Stories
           </p>
-          <p className="font-mono text-xl uppercase tracking-[0.12em] text-black/60 dark:text-white/60">
+          <p className="font-retro text-xl uppercase tracking-[0.12em] text-ink/60">
             24h Signal
           </p>
         </div>
@@ -394,7 +394,7 @@ export function StoriesBar({
             }}
             className="flex w-[72px] flex-shrink-0 flex-col items-center gap-2 text-left"
           >
-            <div className="relative flex h-14 w-14 items-center justify-center border-2 border-black dark:border-white bg-white dark:bg-black text-black/90 dark:text-white/90">
+            <div className="relative flex h-14 w-14 items-center justify-center border-2 border-wood bg-parchment text-ink/90">
               {currentUser.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -405,11 +405,11 @@ export function StoriesBar({
               ) : (
                 <Terminal size={20} strokeWidth={1.6} />
               )}
-              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center border-2 border-white dark:border-black bg-black dark:bg-white text-white dark:text-black">
+              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center border-2 border-parchment bg-gold text-parchment">
                 <Plus size={12} strokeWidth={2.4} />
               </span>
             </div>
-            <span className="w-full truncate text-center font-mono text-xl uppercase tracking-[0.12em] text-black/75 dark:text-white/75">
+            <span className="w-full truncate text-center font-retro text-xl uppercase tracking-[0.12em] text-ink/75">
               You
             </span>
           </button>
@@ -424,8 +424,8 @@ export function StoriesBar({
               }}
               className="flex w-[72px] flex-shrink-0 flex-col items-center gap-2"
             >
-              <div className="border-2 border-black dark:border-white p-[2px]">
-                <div className="flex h-12 w-12 items-center justify-center border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black text-black/90 dark:text-white/90">
+              <div className="border-2 border-wood p-[2px]">
+                <div className="flex h-12 w-12 items-center justify-center border-2 border-wood/50 bg-parchment text-ink/90">
                   {group.avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -438,7 +438,7 @@ export function StoriesBar({
                   )}
                 </div>
               </div>
-              <span className="w-full truncate text-center font-mono text-xl uppercase tracking-[0.12em] text-black/90 dark:text-white/90">
+              <span className="w-full truncate text-center font-retro text-xl uppercase tracking-[0.12em] text-ink/90">
                 @{group.username}
               </span>
             </button>

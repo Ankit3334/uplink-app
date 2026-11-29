@@ -17,7 +17,7 @@ function PostButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="inline-flex h-10 flex-shrink-0 items-center justify-center rounded-none border-2 border-black/30 dark:border-white/30 bg-black/10 dark:bg-white/10 px-4 text-xl font-semibold text-black dark:text-white transition-colors hover:border-black/50 dark:hover:border-white/50 hover:bg-black/20 dark:hover:bg-white/20 hover:text-black dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+      className="inline-flex h-10 flex-shrink-0 items-center justify-center rounded-none border-2 border-wood/30 bg-gold/10 px-4 text-xl font-semibold text-ink transition-colors hover:border-wood/50 hover:bg-gold/20 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
     >
       {pending ? "Posting" : "Post"}
     </button>
@@ -58,14 +58,14 @@ export function ThreadComposer({ postId }: { postId: string }) {
   };
 
   return (
-    <div className="composer-bottom fixed inset-x-0 z-40 border-t border-black/50 dark:border-white/50 bg-white dark:bg-black">
+    <div className="composer-bottom fixed inset-x-0 z-40 border-t border-wood/50 bg-parchment">
       <div className="mx-auto w-full max-w-6xl px-4 py-2">
         {replyTarget ? (
-          <div className="mb-1.5 flex items-center gap-2 border-l-2 border-black dark:border-white pl-2 text-xl text-black/75 dark:text-white/75">
-            <CornerDownRight size={12} className="flex-shrink-0 text-black dark:text-white" />
+          <div className="mb-1.5 flex items-center gap-2 border-l-2 border-wood pl-2 text-xl text-ink/75">
+            <CornerDownRight size={12} className="flex-shrink-0 text-ink" />
             <span className="min-w-0 truncate">
               Replying to{" "}
-              <span className="font-semibold text-black dark:text-white">
+              <span className="font-semibold text-ink">
                 @{replyTarget.username}
               </span>
             </span>
@@ -73,7 +73,7 @@ export function ThreadComposer({ postId }: { postId: string }) {
               type="button"
               onClick={cancelReply}
               aria-label="Cancel reply"
-              className="ml-auto inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-none text-black/60 dark:text-white/60 transition-colors hover:bg-white dark:hover:bg-black hover:text-black dark:hover:text-white"
+              className="ml-auto inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-none text-ink/60 transition-colors hover:bg-parchment hover:text-ink"
             >
               <X size={12} />
             </button>
@@ -97,12 +97,12 @@ export function ThreadComposer({ postId }: { postId: string }) {
             placeholder={
               replyTarget ? `Reply to @${replyTarget.username}...` : "Add a thread..."
             }
-            className="h-10 min-w-0 flex-1 bg-transparent text-xl text-black dark:text-white outline-none transition-all duration-200 ease-out placeholder:text-black/60 dark:placeholder:text-white/60"
+            className="h-10 min-w-0 flex-1 bg-transparent text-xl text-ink outline-none transition-all duration-200 ease-out placeholder:text-ink/60"
           />
           <PostButton />
         </form>
         {state?.error ? (
-          <p role="alert" className="pb-1 font-mono text-xl text-red-700 dark:text-red-300">
+          <p role="alert" className="pb-1 font-retro text-xl text-red-700">
             {state.error}
           </p>
         ) : null}

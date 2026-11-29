@@ -36,7 +36,7 @@ function SendButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex h-10 w-10 items-center justify-center border-2 border-black dark:border-white bg-white dark:bg-black text-black dark:text-white transition-colors hover:border-black dark:hover:border-white hover:bg-white dark:hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex h-10 w-10 items-center justify-center border-2 border-wood bg-parchment text-ink transition-colors hover:border-wood hover:bg-parchment disabled:cursor-not-allowed disabled:opacity-60"
       aria-label="Send message"
     >
       {pending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
@@ -117,7 +117,7 @@ export function ChatRoom({
         }}
       >
         {sortedMessages.length === 0 ? (
-          <div className="border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-4 font-mono text-xl uppercase tracking-[0.12em] text-black/75 dark:text-white/75">
+          <div className="border-2 border-wood/50 bg-parchment p-4 font-retro text-xl uppercase tracking-[0.12em] text-ink/75">
             No transmissions in this channel. Send the first signal.
           </div>
         ) : (
@@ -132,8 +132,8 @@ export function ChatRoom({
                   <div
                     className={`max-w-[82%] rounded-none border px-3 py-2 ${
                       mine
-                        ? "border-black/60 dark:border-white/60 bg-white dark:bg-black text-black dark:text-white"
-                        : "border-black/50 dark:border-white/50 bg-white dark:bg-black text-black dark:text-white"
+                        ? "border-wood/60 bg-parchment text-ink"
+                        : "border-wood/50 bg-parchment text-ink"
                     }`}
                   >
                     {msg.content ? (
@@ -142,13 +142,13 @@ export function ChatRoom({
                       </p>
                     ) : null}
                     {msg.media_url ? (
-                      <p className="mt-1 break-all font-mono text-xl text-black/75 dark:text-white/75">
+                      <p className="mt-1 break-all font-retro text-xl text-ink/75">
                         {msg.media_url}
                       </p>
                     ) : null}
                     <p
                       className={`mt-1 text-xl ${
-                        mine ? "text-black/80 dark:text-white/80" : "text-black/60 dark:text-white/60"
+                        mine ? "text-ink/80" : "text-ink/60"
                       }`}
                     >
                       {formatTime(msg.created_at)}
@@ -166,7 +166,7 @@ export function ChatRoom({
         <form
           ref={formRef}
           action={formAction}
-          className="border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-2"
+          className="border-2 border-wood/50 bg-parchment p-2"
         >
           <input type="hidden" name="roomId" value={roomId} />
           <div className="flex items-center gap-2">
@@ -176,12 +176,12 @@ export function ChatRoom({
               autoComplete="off"
               enterKeyHint="send"
               placeholder="ENTER MESSAGE..."
-              className="h-10 min-w-0 flex-1 bg-transparent px-2 font-mono text-xl text-black dark:text-white outline-none transition-colors placeholder:text-black/60 dark:placeholder:text-white/60"
+              className="h-10 min-w-0 flex-1 bg-transparent px-2 font-retro text-xl text-ink outline-none transition-colors placeholder:text-ink/60"
             />
             <SendButton />
           </div>
           {state?.error ? (
-            <p className="mt-2 border-2 border-black dark:border-white bg-white dark:bg-black px-2 py-1.5 font-mono text-xl uppercase tracking-[0.08em] text-black/90 dark:text-white/90">
+            <p className="mt-2 border-2 border-wood bg-parchment px-2 py-1.5 font-retro text-xl uppercase tracking-[0.08em] text-ink/90">
               {state.error}
             </p>
           ) : null}

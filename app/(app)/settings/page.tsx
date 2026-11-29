@@ -28,19 +28,19 @@ function SettingsRow({
 }) {
   const inner = (
     <>
-      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black text-black/75 dark:text-white/75">
+      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-none border-2 border-wood/50 bg-parchment text-ink/75">
         <Icon size={16} strokeWidth={1.8} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-xl font-medium text-black dark:text-white">{label}</span>
-        <span className="mt-0.5 block text-xl text-black/75 dark:text-white/75">{description}</span>
+        <span className="block text-xl font-medium text-ink">{label}</span>
+        <span className="mt-0.5 block text-xl text-ink/75">{description}</span>
       </span>
       {badge ? (
-        <span className="flex-shrink-0 rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-2 py-0.5 text-xl font-medium uppercase tracking-wider text-black/60 dark:text-white/60">
+        <span className="flex-shrink-0 rounded-none border-2 border-wood/50 bg-parchment px-2 py-0.5 text-xl font-medium uppercase tracking-wider text-ink/60">
           {badge}
         </span>
       ) : (
-        <ChevronRight size={15} className="flex-shrink-0 text-black/60 dark:text-white/60" />
+        <ChevronRight size={15} className="flex-shrink-0 text-ink/60" />
       )}
     </>
   );
@@ -50,7 +50,7 @@ function SettingsRow({
 
   if (href) {
     return (
-      <Link href={href} className={`${className} hover:bg-white dark:hover:bg-black`}>
+      <Link href={href} className={`${className} hover:bg-parchment`}>
         {inner}
       </Link>
     );
@@ -81,7 +81,7 @@ export default async function SettingsPage() {
 
       <div>
         <p className="eyebrow mb-2 px-1">Account</p>
-        <div className="divide-y divide-black/50 dark:divide-white/50 overflow-hidden rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black">
+        <div className="divide-y divide-wood/50 overflow-hidden rounded-none border-2 border-wood/50 bg-parchment">
           <SettingsRow
             icon={UserRound}
             label="Edit Profile"
@@ -117,14 +117,14 @@ export default async function SettingsPage() {
 
       <div>
         <p className="eyebrow mb-2 px-1">Session</p>
-        <div className="divide-y divide-black/50 dark:divide-white/50 overflow-hidden rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black">
+        <div className="divide-y divide-wood/50 overflow-hidden rounded-none border-2 border-wood/50 bg-parchment">
           <form action={signOut}>
             <SettingsSignOutButton />
           </form>
         </div>
       </div>
 
-      <p className="px-1 text-center text-xl text-black/60 dark:text-white/60">
+      <p className="px-1 text-center text-xl text-ink/60">
         UPLINK // built for people who build
       </p>
     </section>

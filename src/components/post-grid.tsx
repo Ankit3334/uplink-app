@@ -21,7 +21,7 @@ function DeleteGridButton() {
       aria-label="Delete transmission"
       title="Delete transmission"
       disabled={pending}
-      className="flex h-7 w-7 items-center justify-center border-2 border-black dark:border-white bg-white dark:bg-black text-black/90 dark:text-white/90 transition-colors hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white focus-visible:border-black dark:focus-visible:border-white focus-visible:text-black dark:focus-visible:text-white focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex h-7 w-7 items-center justify-center border-2 border-wood bg-parchment text-ink/90 transition-colors hover:border-wood hover:text-ink focus-visible:border-wood focus-visible:text-ink focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <Loader2 size={13} strokeWidth={1.8} className="animate-spin" />
@@ -53,7 +53,7 @@ export function PostGrid({
     <div className="grid grid-cols-3 gap-2">
       {posts.map((post, index) => (
         <FadeIn key={post.id} delay={index * 0.03}>
-          <div className="relative aspect-square border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black">
+          <div className="relative aspect-square border-2 border-wood/50 bg-parchment">
             <Link href={`/post/${post.id}`} className="block h-full w-full transition-opacity duration-200 ease-out hover:opacity-90">
               {post.image_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -64,8 +64,8 @@ export function PostGrid({
                   loading="lazy"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-white dark:bg-black p-2">
-                  <p className="line-clamp-4 text-center text-xl leading-relaxed text-black/90 dark:text-white/90">
+                <div className="flex h-full w-full items-center justify-center bg-parchment p-2">
+                  <p className="line-clamp-4 text-center text-xl leading-relaxed text-ink/90">
                     {post.body || post.caption || "TEXT"}
                   </p>
                 </div>

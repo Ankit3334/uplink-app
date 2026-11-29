@@ -27,7 +27,7 @@ async function OnboardingGate() {
     <div className="flex min-h-[100dvh] items-center justify-center px-4 py-12 animate-fade-in-up">
       <div className="w-full max-w-md">
         <div className="mb-5 text-center">
-          <p className="font-mono text-xl uppercase tracking-[0.3em] text-black/60 dark:text-white/60">
+          <p className="font-retro text-xl uppercase tracking-[0.3em] text-ink/60">
             UPLINK // System Configuration
           </p>
         </div>
@@ -42,7 +42,7 @@ export default function OnboardingPage() {
     <Suspense
       fallback={
         <div className="flex min-h-[100dvh] items-center justify-center px-4 animate-fade-in">
-          <p className="border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-5 py-4 text-xl uppercase tracking-[0.2em] text-black/75 dark:text-white/75 animate-pulse">
+          <p className="border-2 border-wood/50 bg-parchment px-5 py-4 text-xl uppercase tracking-[0.2em] text-ink/75 animate-pulse">
             Loading System Configuration...
           </p>
         </div>

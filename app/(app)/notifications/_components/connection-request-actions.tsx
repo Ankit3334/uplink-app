@@ -38,7 +38,7 @@ export function ConnectionRequestActions({
         type="button"
         disabled={pending}
         onClick={() => run(true)}
-        className="rounded-none bg-black dark:bg-white px-4 py-1.5 text-xl font-semibold text-white dark:text-black transition-colors hover:bg-black dark:hover:bg-white disabled:opacity-60"
+        className="rounded-none bg-gold px-4 py-1.5 text-xl font-semibold text-parchment transition-colors hover:bg-gold disabled:opacity-60"
       >
         Accept
       </button>
@@ -46,11 +46,11 @@ export function ConnectionRequestActions({
         type="button"
         disabled={pending}
         onClick={() => run(false)}
-        className="rounded-none border-2 border-black dark:border-white px-4 py-1.5 text-xl font-medium text-black/90 dark:text-white/90 transition-colors hover:bg-white dark:hover:bg-black disabled:opacity-60"
+        className="rounded-none border-2 border-wood px-4 py-1.5 text-xl font-medium text-ink/90 transition-colors hover:bg-parchment disabled:opacity-60"
       >
         Ignore
       </button>
-      {error ? <span className="text-xl text-red-700 dark:text-red-700 dark:text-red-300">{error}</span> : null}
+      {error ? <span className="text-xl text-red-700">{error}</span> : null}
     </div>
   );
 }

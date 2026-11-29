@@ -56,9 +56,9 @@ export const FeedPostCard = memo(function FeedPostCard({
 
   return (
     <FadeIn delay={animationDelay}>
-      <article className="flex h-full flex-col gap-4 border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-4">
+      <article className="flex h-full flex-col gap-4 border-2 border-wood/50 bg-parchment p-4">
         <header className="flex items-center gap-3">
-          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black text-black/75 dark:text-white/75">
+          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-wood/50 bg-parchment text-ink/75">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -74,25 +74,25 @@ export const FeedPostCard = memo(function FeedPostCard({
             {profile?.username ? (
               <Link
                 href={`/u/${profile.username}`}
-                className="truncate text-xl font-semibold text-black dark:text-white transition-colors hover:text-black dark:hover:text-white"
+                className="truncate text-xl font-semibold text-ink transition-colors hover:text-ink"
               >
                 {username}
               </Link>
             ) : (
-              <p className="truncate text-xl font-semibold text-black dark:text-white">
+              <p className="truncate text-xl font-semibold text-ink">
                 {username}
               </p>
             )}
             {openToWork ? (
-              <span className="inline-flex flex-shrink-0 items-center rounded-none border-2 border-black/50 dark:border-white/50 bg-black/10 dark:bg-white/10 px-2 py-0.5 text-xl font-medium text-black dark:text-white">
+              <span className="inline-flex flex-shrink-0 items-center rounded-none border-2 border-wood/50 bg-gold/10 px-2 py-0.5 text-xl font-medium text-ink">
                 Open to Work
               </span>
             ) : null}
           </div>
-          <p className="text-xl text-black/60 dark:text-white/60">
+          <p className="text-xl text-ink/60">
             {formatTimestamp(post.created_at)}
             {post.is_edited ? (
-              <span className="ml-1 text-black/60 dark:text-white/60">(edited)</span>
+              <span className="ml-1 text-ink/60">(edited)</span>
             ) : null}
           </p>
         </header>
@@ -100,8 +100,8 @@ export const FeedPostCard = memo(function FeedPostCard({
         {building || techStack.length > 0 ? (
           <div className="flex flex-wrap items-center gap-2">
             {building ? (
-              <span className="inline-flex max-w-full items-center gap-1.5 rounded-none bg-black/10 dark:bg-white/10 px-2 py-0.5 text-xl text-black dark:text-white">
-                <span className="h-1.5 w-1.5 flex-shrink-0 animate-pulse rounded-full bg-black dark:bg-white" />
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-none bg-gold/10 px-2 py-0.5 text-xl text-ink">
+                <span className="h-1.5 w-1.5 flex-shrink-0 animate-pulse rounded-full bg-gold" />
                 <span className="truncate">Building · {building}</span>
               </span>
             ) : null}
@@ -127,7 +127,7 @@ export const FeedPostCard = memo(function FeedPostCard({
           ) : null}
 
           <div className="flex flex-col gap-2">
-            <p className="text-xl font-medium text-black/60 dark:text-white/60">
+            <p className="text-xl font-medium text-ink/60">
               {post.boost_count ?? 0}{" "}
               {(post.boost_count ?? 0) === 1 ? "boost" : "boosts"}
             </p>
@@ -136,16 +136,16 @@ export const FeedPostCard = memo(function FeedPostCard({
               post.is_code_block ? (
                 <div className="flex flex-col gap-2">
                   {!post.image_url ? (
-                    <p className="text-xl font-semibold text-black dark:text-white">
+                    <p className="text-xl font-semibold text-ink">
                       {username}
                     </p>
                   ) : null}
                   <CodeBlock code={post.body} language={post.language} />
                 </div>
               ) : (
-                <div className="text-xl leading-relaxed text-black dark:text-white whitespace-pre-wrap break-words">
+                <div className="text-xl leading-relaxed text-ink whitespace-pre-wrap break-words">
                   {!post.image_url ? (
-                    <span className="mr-2 font-semibold text-black dark:text-white">
+                    <span className="mr-2 font-semibold text-ink">
                       {username}
                     </span>
                   ) : null}
@@ -155,8 +155,8 @@ export const FeedPostCard = memo(function FeedPostCard({
             ) : null}
 
             {post.caption ? (
-              <p className="text-xl leading-relaxed text-black/90 dark:text-white/90">
-                <span className="mr-2 font-semibold text-black dark:text-white">{username}</span>
+              <p className="text-xl leading-relaxed text-ink/90">
+                <span className="mr-2 font-semibold text-ink">{username}</span>
                 {parseRichText(post.caption)}
               </p>
             ) : null}
@@ -165,7 +165,7 @@ export const FeedPostCard = memo(function FeedPostCard({
 
             <Link
               href={`/post/${post.id}`}
-              className="text-xl text-black/60 dark:text-white/60 transition-colors hover:text-black dark:hover:text-white"
+              className="text-xl text-ink/60 transition-colors hover:text-ink"
             >
               {threadCount > 0 ? `View all ${threadCount} threads` : "Open transmission"}
             </Link>
@@ -198,19 +198,19 @@ function FeedLoadingRows() {
         <article
           key={index}
           aria-hidden="true"
-          className="h-full border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-4"
+          className="h-full border-2 border-wood/50 bg-parchment p-4"
         >
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 flex-shrink-0 animate-pulse rounded-full bg-white dark:bg-black" />
-            <div className="h-3 w-24 animate-pulse rounded-none bg-white dark:bg-black" />
-            <div className="ml-auto h-3 w-20 animate-pulse rounded-none bg-white dark:bg-black" />
+            <div className="h-9 w-9 flex-shrink-0 animate-pulse rounded-full bg-parchment" />
+            <div className="h-3 w-24 animate-pulse rounded-none bg-parchment" />
+            <div className="ml-auto h-3 w-20 animate-pulse rounded-none bg-parchment" />
           </div>
           <div className="px-4 pt-4">
-            <div className="mb-4 h-24 animate-pulse rounded-none bg-white dark:bg-black" />
-            <div className="h-3 w-20 animate-pulse rounded-none bg-white dark:bg-black" />
+            <div className="mb-4 h-24 animate-pulse rounded-none bg-parchment" />
+            <div className="h-3 w-20 animate-pulse rounded-none bg-parchment" />
           </div>
           <div className="px-4 pt-4">
-            <div className="h-8 w-32 animate-pulse rounded-none bg-white dark:bg-black" />
+            <div className="h-8 w-32 animate-pulse rounded-none bg-parchment" />
           </div>
         </article>
       ))}
@@ -279,7 +279,7 @@ export function FeedList({
       {error ? (
         <div
           role="alert"
-          className="flex items-center justify-between gap-3 border-b border-black/50 dark:border-white/50 px-4 py-3 text-xl text-black/75 dark:text-white/75"
+          className="flex items-center justify-between gap-3 border-b border-wood/50 px-4 py-3 text-xl text-ink/75"
         >
           <span>{error}</span>
           <button
@@ -288,7 +288,7 @@ export function FeedList({
               setError(null);
               loadMore();
             }}
-            className="flex-shrink-0 rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-2.5 py-1 text-xl font-medium text-black/90 dark:text-white/90 transition-colors hover:border-black/60 dark:hover:border-white/60 hover:text-black dark:hover:text-white"
+            className="flex-shrink-0 rounded-none border-2 border-wood/50 bg-parchment px-2.5 py-1 text-xl font-medium text-ink/90 transition-colors hover:border-wood/60 hover:text-ink"
           >
             Retry
           </button>

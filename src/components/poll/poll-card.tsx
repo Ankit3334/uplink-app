@@ -62,9 +62,9 @@ export function PollCard({ poll }: { poll: PollData }) {
               type="button"
               onClick={() => vote(option.id)}
               disabled={pending}
-              className="w-full text-left bg-white dark:bg-black border-2 border-black/50 dark:border-white/50 rounded-none p-3 mb-2 hover:border-black/50 dark:hover:border-white/50 transition-colors focus-visible:border-black dark:focus-visible:border-white focus-visible:outline-none last:mb-0 disabled:cursor-not-allowed disabled:opacity-70"
+              className="w-full text-left bg-parchment border-2 border-wood/50 rounded-none p-3 mb-2 hover:border-wood/50 transition-colors focus-visible:border-wood focus-visible:outline-none last:mb-0 disabled:cursor-not-allowed disabled:opacity-70"
             >
-              <span className="text-xl text-black dark:text-white">{option.option_text}</span>
+              <span className="text-xl text-ink">{option.option_text}</span>
             </button>
           ))}
         </div>
@@ -81,40 +81,40 @@ export function PollCard({ poll }: { poll: PollData }) {
                 key={option.id}
                 className={`rounded-none border p-3 ${
                   isMine
-                    ? "border-black/50 dark:border-white/50 bg-black/10 dark:bg-white/10"
-                    : "border-black/50 dark:border-white/50 bg-white dark:bg-black"
+                    ? "border-wood/50 bg-gold/10"
+                    : "border-wood/50 bg-parchment"
                 }`}
               >
                 <div className="flex items-center justify-between gap-3 text-xl">
                   <span
                     className={`min-w-0 truncate ${
-                      isMine ? "font-medium text-black dark:text-white" : "text-black/90 dark:text-white/90"
+                      isMine ? "font-medium text-ink" : "text-ink/90"
                     }`}
                   >
                     {option.option_text}
                   </span>
-                  <span className="flex-shrink-0 font-mono text-xl text-black/75 dark:text-white/75">
+                  <span className="flex-shrink-0 font-retro text-xl text-ink/75">
                     {percent}%
-                    <span className="ml-1 text-black/60 dark:text-white/60">({count})</span>
+                    <span className="ml-1 text-ink/60">({count})</span>
                   </span>
                 </div>
-                <div className="mt-2 h-1 w-full overflow-hidden rounded bg-white dark:bg-black">
+                <div className="mt-2 h-1 w-full overflow-hidden rounded bg-parchment">
                   <div
-                    className="h-full bg-black dark:bg-white transition-all duration-500"
+                    className="h-full bg-gold transition-all duration-500"
                     style={{ width: `${percent}%` }}
                   />
                 </div>
               </div>
             );
           })}
-          <p className="mt-1 font-mono text-xl uppercase tracking-[0.15em] text-black/60 dark:text-white/60">
+          <p className="mt-1 font-retro text-xl uppercase tracking-[0.15em] text-ink/60">
             {totalVotes} {totalVotes === 1 ? "vote" : "votes"}
           </p>
         </div>
       )}
 
       {error ? (
-        <p role="alert" className="mt-2 text-xl text-red-700 dark:text-red-300">
+        <p role="alert" className="mt-2 text-xl text-red-700">
           {error}
         </p>
       ) : null}

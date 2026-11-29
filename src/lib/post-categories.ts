@@ -7,7 +7,7 @@ export const POST_CATEGORY_LABELS: Record<string, string> = {
 };
 
 export const POST_CATEGORY_BADGE_CLASS =
-  "inline-flex rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-2 py-0.5 text-xl uppercase tracking-wider text-black/75 dark:text-white/75";
+  "inline-flex rounded-none border-2 border-wood/50 bg-parchment px-2 py-0.5 text-xl uppercase tracking-wider text-ink/75";
 
 export function categoryLabel(category: string | null | undefined) {
   if (!category) return null;

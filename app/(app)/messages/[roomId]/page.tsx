@@ -63,16 +63,16 @@ export default async function MessageRoomPage({
 
   return (
     <section className="mx-auto flex h-[calc(100vh-10rem)] min-h-[32rem] w-full max-w-6xl flex-col px-4 pt-4 animate-fade-in-up">
-      <header className="mb-3 border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-3">
+      <header className="mb-3 border-2 border-wood/50 bg-parchment p-3">
         <div className="flex items-center gap-3">
           <Link
             href="/messages"
-            className="inline-flex items-center gap-2 border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black px-2.5 py-2 font-mono text-xl uppercase tracking-[0.15em] text-black/90 dark:text-white/90 transition-colors hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white"
+            className="inline-flex items-center gap-2 border-2 border-wood/50 bg-parchment px-2.5 py-2 font-retro text-xl uppercase tracking-[0.15em] text-ink/90 transition-colors hover:border-wood hover:text-ink"
           >
             <ArrowLeft size={14} />
             Back
           </Link>
-          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black text-black/75 dark:text-white/75">
+          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center border-2 border-wood/50 bg-parchment text-ink/75">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -85,20 +85,20 @@ export default async function MessageRoomPage({
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-mono text-xl font-semibold uppercase tracking-[0.12em] text-black dark:text-white">
+            <p className="truncate font-retro text-xl font-semibold uppercase tracking-[0.12em] text-ink">
               @{username}
             </p>
-            <p className="truncate font-mono text-xl uppercase tracking-[0.1em] text-black/60 dark:text-white/60">
+            <p className="truncate font-retro text-xl uppercase tracking-[0.1em] text-ink/60">
               {displayName}
             </p>
           </div>
-          <span className="font-mono text-xl uppercase tracking-[0.12em] text-black/60 dark:text-white/60">
+          <span className="font-retro text-xl uppercase tracking-[0.12em] text-ink/60">
             DM
           </span>
         </div>
       </header>
 
-      <div className="relative min-h-0 flex-1 border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black">
+      <div className="relative min-h-0 flex-1 border-2 border-wood/50 bg-parchment">
         <ChatRoom
           roomId={roomId}
           currentUserId={user.id}

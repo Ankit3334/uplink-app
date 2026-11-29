@@ -34,24 +34,24 @@ import { ConnectButton } from "./_components/connect-button";
 function ProfileContentSkeleton() {
   return (
     <>
-      <div className="overflow-hidden rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black p-6">
-        <div className="h-24 animate-pulse rounded-none bg-white dark:bg-black" />
-        <div className="-mt-10 h-24 w-24 animate-pulse rounded-full bg-white dark:bg-black" />
+      <div className="overflow-hidden rounded-none border-2 border-wood/50 bg-parchment p-6">
+        <div className="h-24 animate-pulse rounded-none bg-parchment" />
+        <div className="-mt-10 h-24 w-24 animate-pulse rounded-full bg-parchment" />
         <div className="mt-4 space-y-3">
-          <div className="h-5 w-40 animate-pulse rounded-none bg-white dark:bg-black" />
-          <div className="h-4 w-56 animate-pulse rounded-none bg-white dark:bg-black" />
-          <div className="h-4 w-32 animate-pulse rounded-none bg-white dark:bg-black" />
+          <div className="h-5 w-40 animate-pulse rounded-none bg-parchment" />
+          <div className="h-4 w-56 animate-pulse rounded-none bg-parchment" />
+          <div className="h-4 w-32 animate-pulse rounded-none bg-parchment" />
         </div>
       </div>
       {[0, 1, 2].map((item) => (
         <div
           key={item}
-          className="h-36 animate-pulse rounded-none border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black"
+          className="h-36 animate-pulse rounded-none border-2 border-wood/50 bg-parchment"
         />
       ))}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-5">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="aspect-square animate-pulse border-2 border-black/50 dark:border-white/50 bg-white dark:bg-black" />
+          <div key={i} className="aspect-square animate-pulse border-2 border-wood/50 bg-parchment" />
         ))}
       </div>
     </>
@@ -153,7 +153,7 @@ async function ProfileContent({ username }: { username: string }) {
 
       {bio ? (
         <SectionCard title="About">
-          <p className="whitespace-pre-wrap text-xl leading-relaxed text-black/90 dark:text-white/90">
+          <p className="whitespace-pre-wrap text-xl leading-relaxed text-ink/90">
             {bio}
           </p>
         </SectionCard>
@@ -179,7 +179,7 @@ async function ProfileContent({ username }: { username: string }) {
             {techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-none bg-white dark:bg-black px-4 py-1.5 text-xl text-black dark:text-white"
+                className="rounded-none bg-parchment px-4 py-1.5 text-xl text-ink"
               >
                 {tech}
               </span>
@@ -189,17 +189,17 @@ async function ProfileContent({ username }: { username: string }) {
       ) : null}
 
       <div>
-        <div className="mb-3 flex items-center justify-between border-b border-black/50 dark:border-white/50 pb-3">
-          <h2 className="font-retro text-xl md:text-xl text-black dark:text-white">
+        <div className="mb-3 flex items-center justify-between border-b border-wood/50 pb-3">
+          <h2 className="font-retro text-xl md:text-xl text-ink">
             Activity
           </h2>
-          <span className="text-xl text-black/60 dark:text-white/60">
+          <span className="text-xl text-ink/60">
             {posts.length} post{posts.length === 1 ? "" : "s"}
           </span>
         </div>
         {pinnedPost ? (
           <div>
-            <div className="text-black/60 dark:text-white/60 text-xl flex items-center gap-1 mb-2">
+            <div className="text-ink/60 text-xl flex items-center gap-1 mb-2">
               <Pin size={12} strokeWidth={1.8} />
               Pinned
             </div>
