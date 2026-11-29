@@ -13,12 +13,12 @@ function AuthSubmitButton({ isRegister }: { isRegister: boolean }) {
     <button
       type="submit"
       disabled={pending}
-      className="mt-2 flex w-full items-center justify-center gap-2 border border-zinc-700 bg-zinc-900 px-4 py-3.5 text-sm font-bold uppercase tracking-[0.2em] text-cyan-400 transition-colors hover:border-zinc-600 hover:bg-zinc-900 focus-visible:border-cyan-400 focus-visible:outline-none active:border-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+      className="mt-2 flex w-full items-center justify-center gap-2 border-2 border-retro-border bg-retro-card px-4 py-3.5 text-sm font-bold uppercase tracking-[0.2em] text-retro-primary transition-colors hover:border-retro-border hover:bg-retro-card focus-visible:border-retro-primary focus-visible:outline-none active:border-retro-primary disabled:cursor-not-allowed disabled:opacity-50"
     >
       {pending ? (
         <>
           <Loader2 size={16} className="animate-spin" />
-          <span className="text-zinc-200">Processing...</span>
+          <span className="text-retro-text">Processing...</span>
         </>
       ) : isRegister ? (
         "Register Operator"
@@ -39,27 +39,27 @@ export function AuthClient() {
   const activeAction = isRegister ? signUpAction : signInAction;
 
   return (
-    <div className="w-full max-w-md border border-zinc-800 bg-zinc-950 p-6">
-      <div className="mb-6 border-b border-zinc-800 pb-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
+    <div className="w-full max-w-md border-2 border-retro-border/50 bg-retro-bg p-6">
+      <div className="mb-6 border-b border-retro-border/50 pb-5">
+        <p className="font-mono text-sm uppercase tracking-[0.25em] text-retro-text/60">
           Secure Terminal // Auth Gate
         </p>
-        <h1 className="mt-3 text-2xl font-bold uppercase tracking-tight text-zinc-100">
+        <h1 className="mt-3 font-retro text-xl md:text-2xl text-retro-text">
           INITIATE UPLINK
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+        <p className="mt-3 text-sm leading-relaxed text-retro-text/75">
           Authenticate operator credentials to access the grid.
         </p>
       </div>
 
-      <div className="mb-6 grid grid-cols-2 border border-zinc-800 bg-zinc-900">
+      <div className="mb-6 grid grid-cols-2 border-2 border-retro-border/50 bg-retro-card">
         <button
           type="button"
           onClick={() => setMode("signin")}
           className={`px-3 py-2.5 font-mono text-xs uppercase tracking-[0.2em] transition-colors ${
             !isRegister
-              ? "bg-zinc-900 text-zinc-100"
-              : "bg-transparent text-zinc-500 hover:text-zinc-300"
+              ? "bg-retro-card text-retro-text"
+              : "bg-transparent text-retro-text/60 hover:text-retro-text/90"
           }`}
           aria-pressed={!isRegister}
         >
@@ -68,10 +68,10 @@ export function AuthClient() {
         <button
           type="button"
           onClick={() => setMode("register")}
-          className={`border-l border-zinc-800 px-3 py-2.5 font-mono text-xs uppercase tracking-[0.2em] transition-colors ${
+          className={`border-l border-retro-border/50 px-3 py-2.5 font-mono text-xs uppercase tracking-[0.2em] transition-colors ${
             isRegister
-              ? "bg-zinc-900 text-zinc-100"
-              : "bg-transparent text-zinc-500 hover:text-zinc-300"
+              ? "bg-retro-card text-retro-text"
+              : "bg-transparent text-retro-text/60 hover:text-retro-text/90"
           }`}
           aria-pressed={isRegister}
         >
@@ -81,7 +81,7 @@ export function AuthClient() {
 
       <form action={activeAction} className="space-y-5">
         <label className="block">
-          <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+          <span className="mb-2 block font-mono text-sm uppercase tracking-[0.2em] text-retro-text/75">
             &gt; Email_Address
           </span>
           <input
@@ -90,12 +90,12 @@ export function AuthClient() {
             required
             autoComplete="email"
             placeholder="operator@uplink.net"
-            className="w-full border border-zinc-800 bg-zinc-900 px-3 py-3 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-cyan-400"
+            className="w-full border-2 border-retro-border/50 bg-retro-card px-3 py-3 text-sm text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary"
           />
         </label>
 
         <label className="block">
-          <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+          <span className="mb-2 block font-mono text-sm uppercase tracking-[0.2em] text-retro-text/75">
             &gt; Passphrase
           </span>
           <input
@@ -104,21 +104,21 @@ export function AuthClient() {
             required
             autoComplete={isRegister ? "new-password" : "current-password"}
             placeholder="••••••••"
-            className="w-full border border-zinc-800 bg-zinc-900 px-3 py-3 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-cyan-400"
+            className="w-full border-2 border-retro-border/50 bg-retro-card px-3 py-3 text-sm text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary"
           />
         </label>
 
         {activeState?.error ? (
           <div
             role="alert"
-            className="border border-zinc-700 bg-zinc-900 px-3 py-3 font-mono text-xs uppercase tracking-[0.08em] text-zinc-300"
+            className="border-2 border-retro-border bg-retro-card px-3 py-3 font-mono text-xs uppercase tracking-[0.08em] text-retro-text/90"
           >
             {activeState.error}
           </div>
         ) : null}
 
         {activeState?.message ? (
-          <div className="border border-zinc-700 bg-zinc-900 px-3 py-3 font-mono text-xs uppercase tracking-[0.08em] text-zinc-300">
+          <div className="border-2 border-retro-border bg-retro-card px-3 py-3 font-mono text-xs uppercase tracking-[0.08em] text-retro-text/90">
             {activeState.message}
           </div>
         ) : null}
@@ -126,7 +126,7 @@ export function AuthClient() {
         <AuthSubmitButton isRegister={isRegister} />
       </form>
 
-      <p className="mt-6 border-t border-zinc-800 pt-4 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500">
+      <p className="mt-6 border-t border-retro-border/50 pt-4 font-mono text-sm uppercase tracking-[0.15em] text-retro-text/60">
         Uplink Security Layer v1.0 // Unauthorized access prohibited
       </p>
     </div>

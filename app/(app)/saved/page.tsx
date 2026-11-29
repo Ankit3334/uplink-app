@@ -43,8 +43,8 @@ export default async function SavedPage() {
   }
 
   return (
-    <section className="mx-auto flex min-h-[calc(100dvh-6rem)] w-full max-w-md flex-col gap-4 px-4 pt-6 pb-24 animate-fade-in-up">
-      <header className="rounded-xl border border-zinc-800 bg-zinc-950 p-6">
+    <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-8 animate-fade-in-up">
+      <header className="rounded-none border-2 border-retro-border/50 bg-retro-bg p-6">
         <p className="eyebrow flex items-center gap-2">
           <Bookmark size={13} strokeWidth={1.8} />
           Your library
@@ -57,11 +57,11 @@ export default async function SavedPage() {
         </p>
       </header>
 
-      <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-        <h2 className="text-base font-semibold tracking-tight text-zinc-100">
+      <div className="flex items-center justify-between border-b border-retro-border/50 pb-3">
+        <h2 className="font-retro text-sm md:text-base text-retro-text">
           Bookmarks
         </h2>
-        <span className="text-xs text-zinc-500">
+        <span className="text-xs text-retro-text/60">
           {posts.length} saved
         </span>
       </div>

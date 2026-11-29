@@ -38,8 +38,8 @@ async function AppGate({
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col">
-      <main className="native-scroll flex-1 pb-24 has-[data-immersive]:pb-0">
+    <div className="min-h-screen bg-retro-bg text-retro-text">
+      <main className="max-w-6xl mx-auto min-h-screen p-4 md:p-8">
         {children}
       </main>
       <BottomNav unreadCount={unreadCount} />
@@ -55,8 +55,8 @@ export default function AppLayout({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[100dvh] items-center justify-center px-4 animate-fade-in">
-          <p className="border border-zinc-800 bg-zinc-950 px-5 py-4 text-xs uppercase tracking-[0.2em] text-zinc-400 animate-pulse">
+        <div className="flex min-h-screen items-center justify-center px-4 animate-fade-in">
+          <p className="border-2 border-retro-border bg-retro-card px-5 py-4 font-retro text-xs uppercase text-retro-text animate-pulse">
             Verifying Uplink Access...
           </p>
         </div>

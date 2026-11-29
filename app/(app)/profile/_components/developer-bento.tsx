@@ -18,7 +18,7 @@ function EditButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-800 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-300 transition-colors hover:text-zinc-50"
+      className="inline-flex items-center gap-1 rounded-none border-2 border-retro-border bg-retro-card px-2.5 py-1 font-mono text-sm uppercase tracking-[0.12em] text-retro-text/90 transition-colors hover:text-retro-text"
     >
       <Pencil size={11} strokeWidth={2} />
       Edit
@@ -33,7 +33,7 @@ function SaveButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-semibold text-cyan-400 transition-colors hover:border-zinc-600 hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex w-full items-center justify-center gap-2 rounded-none border-2 border-retro-border bg-retro-card px-4 py-3 text-sm font-semibold text-retro-primary transition-colors hover:border-retro-border hover:bg-retro-card disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
@@ -75,31 +75,31 @@ export function DeveloperBento({
 
   return (
     <>
-      <div className="col-span-2 rounded-xl border border-zinc-800 bg-zinc-950 p-6">
+      <div className="col-span-2 rounded-none border-2 border-retro-border/50 bg-retro-bg p-6">
         <div className="flex items-center justify-between gap-3">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+          <p className="font-mono text-sm uppercase tracking-[0.16em] text-retro-text/60">
             Currently building
           </p>
           <EditButton onClick={openEditor} />
         </div>
         {currentlyBuilding ? (
-          <p className="mt-3 flex items-start gap-2 text-[15px] leading-relaxed text-zinc-100">
+          <p className="mt-3 flex items-start gap-2 text-lg leading-relaxed text-retro-text">
             <span className="relative mt-1.5 flex h-2 w-2 flex-shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-retro-primary opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-retro-primary" />
             </span>
             <span>{currentlyBuilding}</span>
           </p>
         ) : (
-          <p className="mt-3 text-[15px] leading-relaxed text-zinc-500">
+          <p className="mt-3 text-lg leading-relaxed text-retro-text/60">
             No active project set. Share what you are shipping.
           </p>
         )}
       </div>
 
-      <div className="col-span-2 rounded-xl border border-zinc-800 bg-zinc-950 p-6">
+      <div className="col-span-2 rounded-none border-2 border-retro-border/50 bg-retro-bg p-6">
         <div className="flex items-center justify-between gap-3">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+          <p className="font-mono text-sm uppercase tracking-[0.16em] text-retro-text/60">
             Tech stack
           </p>
           <EditButton onClick={openEditor} />
@@ -107,7 +107,7 @@ export function DeveloperBento({
         {stack.length > 0 ? (
           <TechStackBadges stack={stack} className="mt-3" />
         ) : (
-          <p className="mt-3 text-[15px] leading-relaxed text-zinc-500">
+          <p className="mt-3 text-lg leading-relaxed text-retro-text/60">
             Add the tools you build with to help other builders find you.
           </p>
         )}
@@ -120,7 +120,7 @@ export function DeveloperBento({
       >
         <form action={formAction} className="space-y-5 p-4">
           <label className="block">
-            <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+            <span className="mb-2 block font-mono text-sm uppercase tracking-[0.16em] text-retro-text/75">
               &gt; Currently building
             </span>
             <input
@@ -129,12 +129,12 @@ export function DeveloperBento({
               defaultValue={currentlyBuilding ?? ""}
               maxLength={160}
               placeholder="Real-time collaboration engine in Rust"
-              className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-3 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-cyan-400"
+              className="w-full rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-3 text-sm text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary"
             />
           </label>
 
           <label className="block">
-            <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+            <span className="mb-2 block font-mono text-sm uppercase tracking-[0.16em] text-retro-text/75">
               &gt; Tech stack
             </span>
             <textarea
@@ -142,9 +142,9 @@ export function DeveloperBento({
               rows={3}
               defaultValue={stack.join(", ")}
               placeholder="Next.js, Rust, AI, PostgreSQL"
-              className="w-full resize-y rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-3 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-cyan-400"
+              className="w-full resize-y rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-3 text-sm text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary"
             />
-            <span className="mt-2 block font-mono text-[10px] text-zinc-500">
+            <span className="mt-2 block font-mono text-sm text-retro-text/60">
               Comma separated. Up to 12 technologies.
             </span>
           </label>
@@ -152,7 +152,7 @@ export function DeveloperBento({
           {state?.error ? (
             <div
               role="alert"
-              className="rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-3 font-mono text-xs text-red-400"
+              className="rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-3 font-mono text-xs text-red-400"
             >
               {state.error}
             </div>

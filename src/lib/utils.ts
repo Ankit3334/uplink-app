@@ -55,7 +55,7 @@ export function parseRichText(text: string): ReactNode[] {
             target: "_blank",
             rel: "noopener noreferrer",
             className:
-              "text-cyan-400 underline underline-offset-2 transition-colors duration-200 ease-out hover:text-cyan-400",
+              "text-retro-primary underline underline-offset-2 transition-colors duration-200 ease-out hover:text-retro-primary",
           },
           href,
         ),
@@ -71,7 +71,7 @@ export function parseRichText(text: string): ReactNode[] {
           key: i,
           href: `/u/${username}`,
           className:
-            "text-cyan-400 transition-colors duration-200 ease-out hover:underline",
+            "text-retro-primary transition-colors duration-200 ease-out hover:underline",
         },
         part,
       );
@@ -80,7 +80,7 @@ export function parseRichText(text: string): ReactNode[] {
     if (/^#[a-zA-Z0-9_]+$/.test(part)) {
       return createElement(
         "span",
-        { key: i, className: "text-cyan-400" },
+        { key: i, className: "text-retro-primary" },
         part,
       );
     }

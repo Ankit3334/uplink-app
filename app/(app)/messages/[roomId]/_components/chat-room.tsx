@@ -36,7 +36,7 @@ function SendButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex h-10 w-10 items-center justify-center border border-zinc-700 bg-zinc-900 text-cyan-400 transition-colors hover:border-cyan-400 hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex h-10 w-10 items-center justify-center border-2 border-retro-border bg-retro-card text-retro-primary transition-colors hover:border-retro-primary hover:bg-retro-card disabled:cursor-not-allowed disabled:opacity-60"
       aria-label="Send message"
     >
       {pending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
@@ -117,7 +117,7 @@ export function ChatRoom({
         }}
       >
         {sortedMessages.length === 0 ? (
-          <div className="border border-zinc-800 bg-zinc-900 p-4 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400">
+          <div className="border-2 border-retro-border/50 bg-retro-card p-4 font-mono text-sm uppercase tracking-[0.12em] text-retro-text/75">
             No transmissions in this channel. Send the first signal.
           </div>
         ) : (
@@ -130,25 +130,25 @@ export function ChatRoom({
                   className={`flex ${mine ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[82%] rounded-xl border px-3 py-2 ${
+                    className={`max-w-[82%] rounded-none border px-3 py-2 ${
                       mine
-                        ? "border-cyan-400/40 bg-zinc-900 text-zinc-100"
-                        : "border-zinc-800 bg-zinc-900 text-zinc-200"
+                        ? "border-retro-primary/60 bg-retro-card text-retro-text"
+                        : "border-retro-border/50 bg-retro-card text-retro-text"
                     }`}
                   >
                     {msg.content ? (
-                      <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed">
+                      <p className="whitespace-pre-wrap break-words text-lg leading-relaxed">
                         {msg.content}
                       </p>
                     ) : null}
                     {msg.media_url ? (
-                      <p className="mt-1 break-all font-mono text-[10px] text-zinc-400">
+                      <p className="mt-1 break-all font-mono text-sm text-retro-text/75">
                         {msg.media_url}
                       </p>
                     ) : null}
                     <p
                       className={`mt-1 text-xs ${
-                        mine ? "text-cyan-400/80" : "text-zinc-500"
+                        mine ? "text-retro-primary/80" : "text-retro-text/60"
                       }`}
                     >
                       {formatTime(msg.created_at)}
@@ -162,11 +162,11 @@ export function ChatRoom({
         )}
       </div>
 
-      <div className="composer-bottom fixed inset-x-0 z-40 mx-auto w-full max-w-md px-4">
+      <div className="composer-bottom fixed inset-x-0 z-40 mx-auto w-full max-w-6xl px-4">
         <form
           ref={formRef}
           action={formAction}
-          className="border border-zinc-800 bg-zinc-950 p-2"
+          className="border-2 border-retro-border/50 bg-retro-bg p-2"
         >
           <input type="hidden" name="roomId" value={roomId} />
           <div className="flex items-center gap-2">
@@ -176,12 +176,12 @@ export function ChatRoom({
               autoComplete="off"
               enterKeyHint="send"
               placeholder="ENTER MESSAGE..."
-              className="h-10 min-w-0 flex-1 bg-transparent px-2 font-mono text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-500"
+              className="h-10 min-w-0 flex-1 bg-transparent px-2 font-mono text-sm text-retro-text outline-none transition-colors placeholder:text-retro-text/60"
             />
             <SendButton />
           </div>
           {state?.error ? (
-            <p className="mt-2 border border-zinc-700 bg-zinc-900 px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-zinc-300">
+            <p className="mt-2 border-2 border-retro-border bg-retro-card px-2 py-1.5 font-mono text-sm uppercase tracking-[0.08em] text-retro-text/90">
               {state.error}
             </p>
           ) : null}

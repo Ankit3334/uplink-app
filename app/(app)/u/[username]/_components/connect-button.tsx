@@ -13,7 +13,7 @@ import {
 import { triggerHaptic } from "@/src/lib/utils";
 
 const baseButton =
-  "inline-flex min-w-[132px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-70";
+  "inline-flex min-w-[132px] items-center justify-center gap-2 rounded-none px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-70";
 
 export function ConnectButton({
   addresseeId,
@@ -61,7 +61,7 @@ export function ConnectButton({
         <button
           type="button"
           disabled
-          className={`${baseButton} border border-cyan-400/20 bg-cyan-400/10 text-cyan-400`}
+          className={`${baseButton} border-2 border-retro-primary/50 bg-retro-primary/10 text-retro-primary`}
         >
           <Check size={15} strokeWidth={2.2} />
           Connected
@@ -78,7 +78,7 @@ export function ConnectButton({
             type="button"
             disabled={pending}
             onClick={() => run(() => acceptConnectionRequest(connectionId))}
-            className={`${baseButton} border border-zinc-100 bg-zinc-100 text-zinc-900 hover:bg-white`}
+            className={`${baseButton} border-2 border-retro-border bg-retro-primary text-retro-bg hover:bg-retro-primary`}
           >
             {pending ? <Loader2 size={14} className="animate-spin" /> : null}
             Accept
@@ -87,7 +87,7 @@ export function ConnectButton({
             type="button"
             disabled={pending}
             onClick={() => run(() => ignoreConnectionRequest(connectionId))}
-            className="rounded-lg border border-zinc-700 px-4 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:bg-zinc-800"
+            className="rounded-none border-2 border-retro-border px-4 py-2.5 text-sm font-medium text-retro-text/90 transition-colors hover:bg-retro-card"
           >
             Ignore
           </button>
@@ -103,7 +103,7 @@ export function ConnectButton({
         <button
           type="button"
           disabled
-          className={`${baseButton} border border-zinc-600 bg-transparent text-zinc-300`}
+          className={`${baseButton} border-2 border-retro-border bg-transparent text-retro-text/90`}
         >
           {pending ? <Loader2 size={14} className="animate-spin" /> : null}
           Pending
@@ -113,7 +113,7 @@ export function ConnectButton({
             type="button"
             disabled={pending}
             onClick={() => run(() => withdrawConnectionRequest(connectionId))}
-            className="text-xs text-zinc-500 underline-offset-2 transition-colors hover:text-zinc-300 hover:underline"
+            className="text-xs text-retro-text/60 underline-offset-2 transition-colors hover:text-retro-text/90 hover:underline"
           >
             Cancel request
           </button>
@@ -129,7 +129,7 @@ export function ConnectButton({
         type="button"
         disabled={pending}
         onClick={() => run(() => sendConnectionRequest(addresseeId))}
-        className={`${baseButton} border border-zinc-100 bg-zinc-100 text-zinc-900 hover:bg-white`}
+        className={`${baseButton} border-2 border-retro-border bg-retro-primary text-retro-bg hover:bg-retro-primary`}
       >
         {pending ? <Loader2 size={14} className="animate-spin" /> : null}
         Connect

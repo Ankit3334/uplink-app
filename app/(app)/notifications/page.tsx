@@ -74,7 +74,7 @@ function TypeIcon({ type }: { type: NotificationType }) {
   }
   if (type === "thread") return <MessageSquare size={14} strokeWidth={1.8} />;
   if (type === "message") {
-    return <MessageSquare size={14} strokeWidth={1.8} className="text-cyan-400" />;
+    return <MessageSquare size={14} strokeWidth={1.8} className="text-retro-primary" />;
   }
   return <Heart size={14} strokeWidth={1.8} />;
 }
@@ -124,7 +124,7 @@ export default async function NotificationsPage() {
   }
 
   return (
-    <section className="mx-auto flex min-h-[calc(100dvh-6rem)] w-full max-w-md flex-col gap-4 px-4 pt-6 pb-24 animate-fade-in-up">
+    <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-8 animate-fade-in-up">
       <header className="u-panel p-5">
         <p className="eyebrow">Network</p>
         <h1 className="page-title">Notifications</h1>
@@ -133,14 +133,14 @@ export default async function NotificationsPage() {
         </p>
       </header>
 
-      <div className="border-t border-zinc-800 pt-4">
+      <div className="border-t border-retro-border/50 pt-4">
         {notifications.length === 0 ? (
           <div className="u-empty u-panel py-10">
             <p className="u-empty-title">All caught up</p>
             <p className="u-empty-copy">New activity will appear here.</p>
           </div>
         ) : (
-          <div className="flex animate-fade-in flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+          <div className="flex animate-fade-in flex-col overflow-hidden rounded-none border-2 border-retro-border/50 bg-retro-bg">
             {notifications.map((notification, index) => {
               const actor = actorsById.get(notification.actor_id);
               const actorUsername = actor?.username ?? "uplink_user";
@@ -155,7 +155,7 @@ export default async function NotificationsPage() {
 
               const content = (
                 <>
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-zinc-800 bg-zinc-900 text-zinc-500">
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-retro-border/50 bg-retro-card text-retro-text/60">
                     {avatarUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -168,21 +168,21 @@ export default async function NotificationsPage() {
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[15px] leading-relaxed text-zinc-200">
+                    <p className="text-lg leading-relaxed text-retro-text">
                       {notificationText(notification.type, actorUsername)}
                     </p>
-                    <p className="mt-1 text-xs text-zinc-400">
+                    <p className="mt-1 text-xs text-retro-text/75">
                       {formatTimestamp(notification.created_at)}
                     </p>
                     {notification.type === "connection_request" && connectionId ? (
                       <ConnectionRequestActions connectionId={connectionId} />
                     ) : null}
                   </div>
-                  <div className="flex flex-shrink-0 items-center gap-2 text-zinc-500">
+                  <div className="flex flex-shrink-0 items-center gap-2 text-retro-text/60">
                     <TypeIcon type={notification.type} />
                     {!notification.is_read ? (
                       <>
-                        <span className="h-2 w-2 rounded-full bg-cyan-400" aria-hidden="true" />
+                        <span className="h-2 w-2 rounded-full bg-retro-primary" aria-hidden="true" />
                         <span className="sr-only">Unread</span>
                       </>
                     ) : null}
@@ -191,8 +191,8 @@ export default async function NotificationsPage() {
               );
 
               const rowClass = `flex items-start gap-3 p-4 ${
-                index > 0 ? "border-t border-zinc-800/70" : ""
-              } ${!notification.is_read ? "bg-zinc-800/30" : ""}`;
+                index > 0 ? "border-t border-retro-border/50" : ""
+              } ${!notification.is_read ? "bg-retro-card" : ""}`;
               const hasActions =
                 notification.type === "connection_request" && Boolean(connectionId);
 
@@ -201,7 +201,7 @@ export default async function NotificationsPage() {
                   <Link
                     key={notification.id}
                     href={href}
-                    className={`${rowClass} transition-colors hover:bg-zinc-800/50`}
+                    className={`${rowClass} transition-colors hover:bg-retro-card`}
                   >
                     {content}
                   </Link>

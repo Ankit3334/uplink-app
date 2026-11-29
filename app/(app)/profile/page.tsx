@@ -52,18 +52,18 @@ function StatCard({
   hint?: string;
 }) {
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-6">
-      <div className="flex items-center gap-2 text-zinc-500">
+    <div className="rounded-none border-2 border-retro-border/50 bg-retro-bg p-6">
+      <div className="flex items-center gap-2 text-retro-text/60">
         <Icon size={14} strokeWidth={1.8} />
-        <p className="text-[10px] font-medium uppercase tracking-[0.14em]">
+        <p className="text-sm font-medium uppercase tracking-[0.14em]">
           {label}
         </p>
       </div>
-      <p className="mt-3 text-2xl font-semibold tracking-tight text-zinc-50">
+      <p className="mt-3 font-retro text-xl md:text-2xl text-retro-text">
         {value}
       </p>
       {hint ? (
-        <p className="mt-1 text-xs text-zinc-500">{hint}</p>
+        <p className="mt-1 text-xs text-retro-text/60">{hint}</p>
       ) : null}
     </div>
   );
@@ -143,7 +143,7 @@ export default async function ProfilePage() {
     : [];
 
   return (
-    <section className="native-scroll mx-auto flex min-h-[calc(100dvh-6rem)] w-full max-w-2xl flex-col gap-5 px-4 pt-6 pb-28 animate-fade-in-up">
+    <section className="native-scroll mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-5 px-4 pt-6 pb-8 animate-fade-in-up">
       <header className="flex items-start justify-between gap-4">
         <div>
           <p className="eyebrow">Uplink // Profile</p>
@@ -159,7 +159,7 @@ export default async function ProfilePage() {
             href="/settings"
             aria-label="Settings"
             title="Settings"
-            className="flex h-10 w-10 items-center justify-center border border-zinc-700 bg-zinc-900 text-zinc-400 transition-colors hover:border-zinc-600 hover:text-zinc-200 focus-visible:border-cyan-400 focus-visible:text-cyan-400 focus-visible:outline-none"
+            className="flex h-10 w-10 items-center justify-center border-2 border-retro-border bg-retro-card text-retro-text/75 transition-colors hover:border-retro-border hover:text-retro-text focus-visible:border-retro-primary focus-visible:text-retro-primary focus-visible:outline-none"
           >
             <Settings size={18} strokeWidth={1.8} />
           </Link>
@@ -181,7 +181,7 @@ export default async function ProfilePage() {
       />
 
       <SectionCard title="About" description="Your professional summary.">
-        <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-zinc-300">
+        <p className="whitespace-pre-wrap text-lg leading-relaxed text-retro-text/90">
           {bio || "Add a short introduction so people know what you do."}
         </p>
       </SectionCard>
@@ -206,7 +206,7 @@ export default async function ProfilePage() {
         techStack={techStack}
       />
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatCard
           label="Connections"
           value={connectionsCount}
@@ -219,17 +219,17 @@ export default async function ProfilePage() {
           icon={FileText}
           hint={`${totalBoosts} boosts received`}
         />
-        <div className="relative overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 p-6">
-          <p className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-500">
+        <div className="relative overflow-hidden rounded-none border-2 border-retro-border/50 bg-retro-bg p-6">
+          <p className="flex items-center gap-2 text-sm font-medium uppercase tracking-[0.14em] text-retro-text/60">
             <Sparkles size={14} strokeWidth={1.8} />
             Status
           </p>
           <div className="mt-3">
-            <span className="inline-flex items-center rounded-lg border border-cyan-400/20 bg-cyan-400/10 px-2.5 py-1 text-xs font-medium text-cyan-400">
+            <span className="inline-flex items-center rounded-none border-2 border-retro-primary/50 bg-retro-primary/10 px-2.5 py-1 text-xs font-medium text-retro-primary">
               Pro Node
             </span>
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-zinc-500">
+          <p className="mt-2 text-xs leading-relaxed text-retro-text/60">
             Early builder with priority signal routing.
           </p>
         </div>
@@ -238,17 +238,17 @@ export default async function ProfilePage() {
       <AvatarUploader initialAvatarUrl={avatarUrl} />
 
       <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-          <h2 className="text-base font-semibold tracking-tight text-zinc-100">
+        <div className="flex items-center justify-between border-b border-retro-border/50 pb-3">
+          <h2 className="font-retro text-sm md:text-base text-retro-text">
             Activity
           </h2>
-          <span className="text-xs text-zinc-500">
+          <span className="text-xs text-retro-text/60">
             {posts.length} post{posts.length === 1 ? "" : "s"}
           </span>
         </div>
         {pinnedPost ? (
           <div>
-            <div className="text-zinc-500 text-xs flex items-center gap-1 mb-2">
+            <div className="text-retro-text/60 text-xs flex items-center gap-1 mb-2">
               <Pin size={12} strokeWidth={1.8} />
               Pinned
             </div>

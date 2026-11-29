@@ -22,15 +22,15 @@ export function TechStackBadges({
         <span
           key={`${tech}-${index}`}
           className={cn(
-            "rounded-md border border-zinc-700/60 bg-zinc-800 text-zinc-300",
-            compact ? "px-2 py-0.5 text-[10px]" : "px-3 py-1 text-xs",
+            "rounded-none border-2 border-retro-border bg-retro-card text-retro-text/90",
+            compact ? "px-2 py-0.5 text-sm" : "px-3 py-1 text-xs",
           )}
         >
           {tech}
         </span>
       ))}
       {overflow > 0 ? (
-        <span className="rounded-md border border-zinc-700/60 bg-zinc-900 px-2 py-0.5 font-mono text-[10px] text-zinc-400">
+        <span className="rounded-none border-2 border-retro-border bg-retro-card px-2 py-0.5 font-mono text-sm text-retro-text/75">
           +{overflow}
         </span>
       ) : null}

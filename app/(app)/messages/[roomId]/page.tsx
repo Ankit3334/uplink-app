@@ -62,17 +62,17 @@ export default async function MessageRoomPage({
   const avatarUrl = otherProfile?.avatar_url ?? null;
 
   return (
-    <section className="mx-auto flex h-[calc(100dvh-4rem)] w-full max-w-md flex-col px-4 pt-4 animate-fade-in-up">
-      <header className="mb-3 border border-zinc-800 bg-zinc-950 p-3">
+    <section className="mx-auto flex h-[calc(100vh-10rem)] min-h-[32rem] w-full max-w-6xl flex-col px-4 pt-4 animate-fade-in-up">
+      <header className="mb-3 border-2 border-retro-border/50 bg-retro-bg p-3">
         <div className="flex items-center gap-3">
           <Link
             href="/messages"
-            className="inline-flex items-center gap-2 border border-zinc-800 bg-zinc-900 px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-300 transition-colors hover:border-zinc-700 hover:text-zinc-100"
+            className="inline-flex items-center gap-2 border-2 border-retro-border/50 bg-retro-card px-2.5 py-2 font-mono text-sm uppercase tracking-[0.15em] text-retro-text/90 transition-colors hover:border-retro-border hover:text-retro-text"
           >
             <ArrowLeft size={14} />
             Back
           </Link>
-          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center border border-zinc-800 bg-zinc-900 text-zinc-400">
+          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center border-2 border-retro-border/50 bg-retro-card text-retro-text/75">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -85,20 +85,20 @@ export default async function MessageRoomPage({
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-100">
+            <p className="truncate font-mono text-xs font-semibold uppercase tracking-[0.12em] text-retro-text">
               @{username}
             </p>
-            <p className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-500">
+            <p className="truncate font-mono text-sm uppercase tracking-[0.1em] text-retro-text/60">
               {displayName}
             </p>
           </div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500">
+          <span className="font-mono text-sm uppercase tracking-[0.12em] text-retro-text/60">
             DM
           </span>
         </div>
       </header>
 
-      <div className="relative min-h-0 flex-1 border border-zinc-800 bg-zinc-950">
+      <div className="relative min-h-0 flex-1 border-2 border-retro-border/50 bg-retro-bg">
         <ChatRoom
           roomId={roomId}
           currentUserId={user.id}

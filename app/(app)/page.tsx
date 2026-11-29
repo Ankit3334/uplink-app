@@ -37,12 +37,12 @@ type StoryRow = {
 
 function StoriesSkeleton() {
   return (
-    <div className="border-b border-zinc-800 px-4 py-3">
+    <div className="border-b border-retro-border/50 px-4 py-3">
       <div className="flex gap-4 overflow-hidden">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="flex w-14 flex-shrink-0 flex-col items-center gap-1.5">
-            <div className="h-14 w-14 animate-pulse rounded-full bg-zinc-900" />
-            <div className="h-2 w-10 animate-pulse rounded-md bg-zinc-900" />
+            <div className="h-14 w-14 animate-pulse rounded-full bg-retro-card" />
+            <div className="h-2 w-10 animate-pulse rounded-none bg-retro-card" />
           </div>
         ))}
       </div>
@@ -52,25 +52,25 @@ function StoriesSkeleton() {
 
 function FeedSkeleton() {
   return (
-    <div className="flex flex-col">
+    <div className="grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
       {Array.from({ length: 3 }).map((_, i) => (
         <article
           key={i}
-          className="flex flex-col gap-4 border-b border-zinc-800 py-4"
+          className="flex h-full flex-col gap-4 border-2 border-retro-border/50 bg-retro-bg p-4"
         >
           <div className="flex items-center gap-3 px-4">
-            <div className="h-8 w-8 flex-shrink-0 animate-pulse rounded-full bg-zinc-900" />
-            <div className="h-3 w-24 animate-pulse rounded-md bg-zinc-900" />
-            <div className="ml-auto h-3 w-20 animate-pulse rounded-md bg-zinc-900" />
+            <div className="h-8 w-8 flex-shrink-0 animate-pulse rounded-full bg-retro-card" />
+            <div className="h-3 w-24 animate-pulse rounded-none bg-retro-card" />
+            <div className="ml-auto h-3 w-20 animate-pulse rounded-none bg-retro-card" />
           </div>
-          <div className="h-5 w-20 animate-pulse rounded-md bg-zinc-900" />
-          <div className="aspect-square w-full animate-pulse bg-zinc-900" />
+          <div className="h-5 w-20 animate-pulse rounded-none bg-retro-card" />
+          <div className="aspect-square w-full animate-pulse bg-retro-card" />
           <div className="flex flex-col gap-2 px-4">
-            <div className="h-3 w-20 animate-pulse rounded-md bg-zinc-900" />
-            <div className="h-4 w-full animate-pulse rounded-md bg-zinc-900" />
-            <div className="h-4 w-2/3 animate-pulse rounded-md bg-zinc-900" />
+            <div className="h-3 w-20 animate-pulse rounded-none bg-retro-card" />
+            <div className="h-4 w-full animate-pulse rounded-none bg-retro-card" />
+            <div className="h-4 w-2/3 animate-pulse rounded-none bg-retro-card" />
           </div>
-          <div className="h-10 w-36 animate-pulse rounded-full bg-zinc-900" />
+          <div className="h-10 w-36 animate-pulse rounded-full bg-retro-card" />
         </article>
       ))}
     </div>
@@ -159,7 +159,7 @@ async function FeedContent({ activeTab }: { activeTab: FeedTabValue }) {
     <>
       {items.length === 0 ? (
         <div className="u-empty">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-800 bg-zinc-900 text-zinc-400">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-retro-border/50 bg-retro-card text-retro-text/75">
             <Search size={20} strokeWidth={1.8} />
           </div>
           <p className="u-empty-title mt-4">Your feed is quiet</p>
@@ -170,7 +170,7 @@ async function FeedContent({ activeTab }: { activeTab: FeedTabValue }) {
           </p>
         </div>
       ) : (
-        <div className="flex flex-col">
+        <div className="grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
           {items.map((item, index) => (
             <FeedPostCard
               key={item.post.id}
@@ -197,17 +197,17 @@ export default async function FeedPage({
   const activeTab = feedTabForCategory(rawCategory);
 
   return (
-    <section className="native-scroll mx-auto flex min-h-[calc(100dvh-6rem)] w-full max-w-md flex-col px-4 pt-6 pb-24 animate-fade-in-up">
-      <header className="border-b border-zinc-800 pb-4">
+    <section className="native-scroll mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pt-6 pb-8 animate-fade-in-up">
+      <header className="border-b border-retro-border/50 pb-4">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+            <p className="font-mono text-sm uppercase tracking-[0.2em] text-retro-text/60">
               Channel // 01
             </p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-50">
+            <h1 className="mt-1 font-retro text-xl md:text-2xl text-retro-text">
               Feed
             </h1>
-            <p className="mt-1 text-[15px] leading-relaxed text-zinc-400">
+            <p className="mt-1 text-lg leading-relaxed text-retro-text/75">
               Live data stream. Incoming transmissions decoded below.
             </p>
           </div>
@@ -228,7 +228,7 @@ export default async function FeedPage({
 
       <FeedTabs key={activeTab} active={activeTab} />
 
-      <div className="flex flex-col">
+      <div className="flex flex-col gap-6">
         <Suspense fallback={<StoriesSkeleton />}>
           <StoriesSection />
         </Suspense>

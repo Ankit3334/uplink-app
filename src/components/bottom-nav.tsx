@@ -19,9 +19,9 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
   return (
     <nav
       aria-label="Primary"
-      className="safe-area-bottom fixed inset-x-0 bottom-0 z-50 border-t border-zinc-800 bg-zinc-950/95"
+      className="sticky top-0 z-50 border-b-2 border-retro-border bg-retro-card"
     >
-      <ul className="mx-auto grid h-16 max-w-md grid-cols-5 items-stretch gap-0.5 px-2">
+      <ul className="mx-auto flex max-w-6xl items-stretch justify-center gap-2 px-4">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive =
@@ -41,21 +41,21 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
               >
                 <span
                   className={cn(
-                    "relative flex h-12 w-full max-w-[68px] flex-col items-center justify-center gap-1 rounded-lg transition-colors duration-200 ease-out",
+                    "relative flex h-12 flex-1 flex-row items-center justify-center gap-2 border-2 border-transparent px-4 transition-colors duration-200 ease-out",
                     isActive
                       ? isCreate
-                        ? "bg-cyan-400 text-zinc-950"
-                        : "bg-zinc-800 text-zinc-100"
-                      : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100",
+                        ? "border-retro-border bg-retro-primary text-retro-bg"
+                        : "border-retro-border bg-retro-card text-retro-text"
+                      : "text-retro-text/75 hover:border-retro-border hover:text-retro-primary",
                   )}
                 >
                   <Icon size={18} strokeWidth={1.8} />
                   {showBadge ? (
-                    <span className="absolute -right-1 -top-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full border border-zinc-950 bg-cyan-400 px-0.5 font-mono text-[8px] font-bold leading-none text-zinc-950">
+                    <span className="absolute -right-1 -top-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full border-2 border-retro-bg bg-retro-primary px-0.5 font-mono text-sm font-bold leading-none text-retro-bg">
                       {unreadCount > 9 ? "9+" : unreadCount}
                     </span>
                   ) : null}
-                  <span className="text-[9px] uppercase leading-none tracking-[0.1em] sm:text-[10px] sm:tracking-[0.12em]">
+                  <span className="text-xs uppercase leading-none tracking-[0.1em] sm:text-sm sm:tracking-[0.12em]">
                     {item.label}
                   </span>
                 </span>

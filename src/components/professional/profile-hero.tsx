@@ -12,13 +12,13 @@ function Avatar({ src, name }: { src: string | null; name: string }) {
       <img
         src={src}
         alt={`${name} avatar`}
-        className="h-24 w-24 rounded-full border-4 border-zinc-950 object-cover shadow-xl"
+        className="h-24 w-24 rounded-full border-4 border-retro-bg object-cover shadow-xl"
       />
     );
   }
 
   return (
-    <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-zinc-950 bg-zinc-800 text-2xl font-semibold text-zinc-300 shadow-xl">
+    <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-retro-bg bg-retro-card text-2xl font-semibold text-retro-text/90 shadow-xl">
       {name.slice(0, 1).toUpperCase()}
     </div>
   );
@@ -64,8 +64,8 @@ export function ProfileHero({
   };
 
   return (
-    <section className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl shadow-black/40">
-      <div className="h-24 bg-gradient-to-br from-zinc-800 via-zinc-900 to-zinc-950" />
+    <section className="overflow-hidden rounded-none border-2 border-retro-border/50 bg-retro-bg shadow-2xl shadow-black/40">
+      <div className="h-24 bg-gradient-to-br from-retro-card via-retro-card to-retro-bg" />
 
       <div className="px-5 pb-5">
         <div className="-mt-10 flex items-end justify-between gap-3">
@@ -74,17 +74,17 @@ export function ProfileHero({
         </div>
 
         <div className="mt-4">
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
+          <h1 className="font-retro text-xl md:text-2xl text-retro-text">
             {name}
           </h1>
-          <p className="mt-0.5 text-sm text-zinc-400">@{username}</p>
-          <p className="mt-3 flex items-center gap-2 text-sm font-medium leading-relaxed text-zinc-200">
-            <BriefcaseBusiness size={16} strokeWidth={1.8} className="text-zinc-500" />
+          <p className="mt-0.5 text-sm text-retro-text/75">@{username}</p>
+          <p className="mt-3 flex items-center gap-2 text-sm font-medium leading-relaxed text-retro-text">
+            <BriefcaseBusiness size={16} strokeWidth={1.8} className="text-retro-text/60" />
             {headline}
           </p>
           {location ? (
-            <p className="mt-2 flex items-center gap-2 text-sm text-zinc-400">
-              <MapPin size={16} strokeWidth={1.8} className="text-zinc-500" />
+            <p className="mt-2 flex items-center gap-2 text-sm text-retro-text/75">
+              <MapPin size={16} strokeWidth={1.8} className="text-retro-text/60" />
               {location}
             </p>
           ) : null}
@@ -98,24 +98,24 @@ export function ProfileHero({
               aria-pressed={isOpenToWork}
               className={
                 isOpenToWork
-                  ? "inline-flex items-center gap-2 rounded-lg border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5 text-xs font-medium text-cyan-400 transition-colors hover:bg-cyan-400/15 disabled:opacity-60"
-                  : "inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-800/70 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:bg-zinc-800 disabled:opacity-60"
+                  ? "inline-flex items-center gap-2 rounded-none border-2 border-retro-primary/50 bg-retro-primary/10 px-3 py-1.5 text-xs font-medium text-retro-primary transition-colors hover:bg-retro-primary/20 disabled:opacity-60"
+                  : "inline-flex items-center gap-2 rounded-none border-2 border-retro-border bg-retro-card px-3 py-1.5 text-xs font-medium text-retro-text/90 transition-colors hover:bg-retro-card disabled:opacity-60"
               }
             >
               <span
-                className={`h-1.5 w-1.5 rounded-full ${isOpenToWork ? "bg-cyan-400" : "bg-zinc-500"}`}
+                className={`h-1.5 w-1.5 rounded-full ${isOpenToWork ? "bg-retro-primary" : "bg-retro-border"}`}
               />
               Open to Work
               {isOpenToWork ? <Check size={12} strokeWidth={2.2} /> : null}
             </button>
           ) : isOpenToWork ? (
-            <span className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5 text-xs font-medium text-cyan-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+            <span className="inline-flex items-center gap-2 rounded-none border-2 border-retro-primary/50 bg-retro-primary/10 px-3 py-1.5 text-xs font-medium text-retro-primary">
+              <span className="h-1.5 w-1.5 rounded-full bg-retro-primary" />
               Open to Work
             </span>
           ) : null}
 
-          <span className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-xs text-zinc-400">
+          <span className="rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-1.5 text-xs text-retro-text/75">
             {connectionsCount} connection{connectionsCount === 1 ? "" : "s"}
           </span>
         </div>

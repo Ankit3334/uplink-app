@@ -16,21 +16,21 @@ export type ProjectCardData = {
 };
 
 const fieldClass =
-  "w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-[15px] leading-relaxed text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-cyan-400";
+  "w-full rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-2.5 text-lg leading-relaxed text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary";
 
 function ProjectCard({ project }: { project: ProjectCardData }) {
   const hasLink = Boolean(project.link);
   const tech = Array.isArray(project.tech_stack) ? project.tech_stack : [];
 
   return (
-    <article className="relative rounded-xl border border-zinc-800 bg-zinc-950 p-4 transition-colors hover:border-zinc-700">
+    <article className="relative rounded-none border-2 border-retro-border/50 bg-retro-bg p-4 transition-colors hover:border-retro-border">
       {hasLink ? (
         <a
           href={project.link ?? "#"}
           target="_blank"
           rel="noreferrer"
           aria-label={`Open ${project.title}`}
-          className="absolute right-3 top-3 text-zinc-500 transition-colors hover:text-cyan-400 focus-visible:text-cyan-400 focus-visible:outline-none"
+          className="absolute right-3 top-3 text-retro-text/60 transition-colors hover:text-retro-primary focus-visible:text-retro-primary focus-visible:outline-none"
         >
           <ExternalLink size={13} strokeWidth={1.8} />
         </a>
@@ -41,15 +41,15 @@ function ProjectCard({ project }: { project: ProjectCardData }) {
         <img
           src={project.image_url}
           alt={`${project.title} preview`}
-          className="mb-3 h-24 w-full rounded-lg border border-zinc-800 object-cover"
+          className="mb-3 h-24 w-full rounded-none border-2 border-retro-border/50 object-cover"
           loading="lazy"
         />
       ) : null}
 
-      <h3 className={`font-semibold text-white ${hasLink ? "pr-6" : ""}`}>
+      <h3 className={`font-semibold text-retro-text ${hasLink ? "pr-6" : ""}`}>
         {project.title}
       </h3>
-      <p className="mt-1 line-clamp-2 text-[15px] leading-relaxed text-zinc-400">
+      <p className="mt-1 line-clamp-2 text-lg leading-relaxed text-retro-text/75">
         {project.description}
       </p>
 
@@ -58,7 +58,7 @@ function ProjectCard({ project }: { project: ProjectCardData }) {
           {tech.slice(0, 6).map((item) => (
             <span
               key={item}
-              className="rounded bg-zinc-800 px-2 py-0.5 text-[10px] text-zinc-300"
+              className="rounded bg-retro-card px-2 py-0.5 text-sm text-retro-text/90"
             >
               {item}
             </span>
@@ -94,13 +94,13 @@ export function ProjectSection({
   };
 
   return (
-    <section className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-6 shadow-lg shadow-black/20">
+    <section className="rounded-none border-2 border-retro-border/50 bg-retro-card/70 p-6 shadow-lg shadow-black/20">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-500">
+          <h2 className="text-sm font-medium uppercase tracking-[0.2em] text-retro-text/60">
             Projects
           </h2>
-          <p className="mt-1 text-[15px] font-semibold leading-relaxed text-zinc-100">
+          <p className="mt-1 text-lg font-semibold leading-relaxed text-retro-text">
             Things I&apos;ve built
           </p>
         </div>
@@ -108,7 +108,7 @@ export function ProjectSection({
           <button
             type="button"
             onClick={toggleOpen}
-            className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400/40"
+            className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-none border-2 border-retro-border/50 bg-retro-card px-2.5 py-1.5 text-sm font-medium text-retro-text/90 transition-colors hover:bg-retro-card hover:text-retro-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-retro-primary/50"
           >
             <Plus size={12} strokeWidth={2} />
             Add Project
@@ -118,13 +118,13 @@ export function ProjectSection({
 
       <div className="mt-5">
         {projects.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-zinc-800 p-6 text-center">
+          <div className="rounded-none border-2 border-dashed border-retro-border/50 p-6 text-center">
             <FolderKanban
               size={18}
               strokeWidth={1.8}
-              className="mx-auto text-zinc-500"
+              className="mx-auto text-retro-text/60"
             />
-            <p className="mt-2 text-xs text-zinc-500">
+            <p className="mt-2 text-xs text-retro-text/60">
               {isSelf
                 ? "No projects shared yet. Add your first one."
                 : "No projects shared yet."}
@@ -141,9 +141,9 @@ export function ProjectSection({
 
       {isSelf ? (
         <BottomSheet open={open} onClose={() => setOpen(false)} title="Add project">
-          <form action={formAction} className="space-y-4 bg-zinc-950">
+          <form action={formAction} className="space-y-4 bg-retro-bg">
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium text-zinc-400">
+              <span className="mb-1.5 block text-xs font-medium text-retro-text/75">
                 Title
               </span>
               <input
@@ -156,7 +156,7 @@ export function ProjectSection({
             </label>
 
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium text-zinc-400">
+              <span className="mb-1.5 block text-xs font-medium text-retro-text/75">
                 Description
               </span>
               <textarea
@@ -170,8 +170,8 @@ export function ProjectSection({
             </label>
 
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium text-zinc-400">
-                Link <span className="text-zinc-500">(optional)</span>
+              <span className="mb-1.5 block text-xs font-medium text-retro-text/75">
+                Link <span className="text-retro-text/60">(optional)</span>
               </span>
               <input
                 name="link"
@@ -182,8 +182,8 @@ export function ProjectSection({
             </label>
 
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium text-zinc-400">
-                Tech stack <span className="text-zinc-500">(comma separated)</span>
+              <span className="mb-1.5 block text-xs font-medium text-retro-text/75">
+                Tech stack <span className="text-retro-text/60">(comma separated)</span>
               </span>
               <input
                 name="tech_stack"
@@ -193,8 +193,8 @@ export function ProjectSection({
             </label>
 
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium text-zinc-400">
-                Image URL <span className="text-zinc-500">(optional)</span>
+              <span className="mb-1.5 block text-xs font-medium text-retro-text/75">
+                Image URL <span className="text-retro-text/60">(optional)</span>
               </span>
               <input
                 name="image_url"
@@ -207,7 +207,7 @@ export function ProjectSection({
             {state.error ? (
               <p
                 role="alert"
-                className="rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300"
+                className="rounded-none border-2 border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300"
               >
                 {state.error}
               </p>
@@ -217,7 +217,7 @@ export function ProjectSection({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:bg-zinc-800"
+                className="rounded-none border-2 border-retro-border px-4 py-2 text-sm font-medium text-retro-text/90 transition-colors hover:bg-retro-card"
               >
                 Cancel
               </button>
@@ -225,7 +225,7 @@ export function ProjectSection({
                 type="submit"
                 disabled={pending}
                 onClick={triggerHaptic}
-                className="rounded-lg bg-zinc-100 px-4 py-2 text-sm font-semibold text-zinc-900 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-none bg-retro-primary px-4 py-2 text-sm font-semibold text-retro-bg transition-colors hover:bg-retro-primary disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {pending ? "Saving..." : "Save"}
               </button>

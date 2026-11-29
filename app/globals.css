@@ -1,27 +1,50 @@
 @import "tailwindcss";
 
 @theme {
-  /* Clean sans for headings/body; JetBrains Mono stays for metadata. */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
-    monospace;
+  /* Retro Game typography: VT323 for reading, Press Start 2P for pixel UI. */
+  --font-sans: var(--font-vt323), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: var(--font-vt323), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-retro: var(--font-press-start-2p), ui-monospace, monospace;
+
+  /* Tailwind utilities backed by the retro palette in :root. */
+  --color-retro-bg: var(--bg-color);
+  --color-retro-card: var(--card-bg);
+  --color-retro-primary: var(--accent-primary);
+  --color-retro-green: var(--accent-green);
+  --color-retro-text: var(--text-main);
+  --color-retro-border: var(--border-retro);
 }
 
 :root {
-  --background: #050505;
-  --foreground: #f4f4f5;
-  --surface: #0a0a0a;
-  --surface-raised: #111111;
-  --border-subtle: #27272a;
-  --accent: #22d3ee;
+  --bg-color: #1a0b2e;
+  --card-bg: #2d1b4e;
+  --accent-primary: #f472b6;
+  --accent-green: #4ade80;
+  --text-main: #e2e8f0;
+  --border-retro: #ffffff;
   --keyboard-inset: 0px;
   color-scheme: dark;
 }
 
-/* One consistent, subtle focus language across every interactive surface. */
+/* Fixed CRT scanline overlay. Sits above every layer but never intercepts input. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.16) 0px,
+    rgb(0 0 0 / 0.16) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* One consistent focus language across every interactive surface. */
 :where(a, button, input, textarea, select, [role="button"]):focus-visible {
-  outline: 1px solid rgb(34 211 238 / 0.65);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
 
@@ -29,29 +52,27 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Comfortable reading size for every unstyled paragraph; explicit component
-   classes can still opt into a different scale for headings and metadata. */
+/* Comfortable reading size for unstyled copy; pixel fonts need more room. */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-size: 15px;
-  line-height: 1.625;
+  background: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.5;
 }
 
-/* Text selection uses the cyan accent at a low opacity, matching the app. */
 ::selection {
-  background-color: rgb(34 211 238 / 0.2);
-  color: #22d3ee;
+  background-color: rgb(244 114 182 / 0.3);
+  color: #ffffff;
 }
 
-/* Small metadata must stay legible on near-black surfaces. */
 ::placeholder {
-  color: #71717a !important;
+  color: rgb(226 232 240 / 0.55) !important;
   opacity: 1;
 }
 
 html {
-  background: #050505;
+  background: var(--bg-color);
   /* Locked, app-like scrolling instead of document rubber-banding. */
   overscroll-behavior-y: contain;
   -webkit-text-size-adjust: 100%;
@@ -71,12 +92,12 @@ html {
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #27272a transparent;
+  scrollbar-color: var(--border-retro) transparent;
 }
 
 .native-scroll::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 .native-scroll::-webkit-scrollbar-track {
@@ -84,26 +105,28 @@ html {
 }
 
 .native-scroll::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: #27272a;
+  border-radius: 0;
+  background: var(--border-retro);
 }
 
 .native-scroll::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: var(--accent-primary);
 }
 
 @layer components {
-  /* Shared premium surfaces. Boxy by default; cyan only for intent. */
+  /* Shared retro surfaces: chunky white borders, hard pixel shadows. */
   .u-panel {
-    @apply rounded-xl border border-zinc-800 bg-zinc-950/60 shadow-lg shadow-black/20;
+    @apply border-2 border-retro-border bg-retro-card;
+    box-shadow: 4px 4px 0 0 rgb(0 0 0 / 0.6);
   }
 
   .u-card {
-    @apply rounded-xl border border-zinc-800 bg-zinc-900/50 transition-colors;
+    @apply border-2 border-retro-border bg-retro-card transition-colors;
+    box-shadow: 3px 3px 0 0 rgb(0 0 0 / 0.5);
   }
 
   .u-input {
-    @apply w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-cyan-400;
+    @apply w-full border-2 border-retro-border bg-retro-bg px-3 py-2 text-retro-text outline-none transition-colors placeholder:text-retro-text/50 focus:border-retro-primary;
   }
 
   .u-input-sm {
@@ -111,23 +134,23 @@ html {
   }
 
   .u-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-700 hover:bg-zinc-800 hover:text-white;
+    @apply inline-flex items-center justify-center gap-2 border-2 border-retro-border bg-retro-card px-3 py-2 text-retro-text transition-colors hover:border-retro-primary hover:text-retro-primary;
   }
 
   .u-btn-accent {
-    @apply border-cyan-400/30 bg-cyan-400/10 text-cyan-400 hover:border-cyan-400/50 hover:bg-cyan-400/15 hover:text-cyan-300;
+    @apply border-retro-primary bg-retro-primary text-retro-bg hover:bg-retro-primary/80 hover:text-retro-bg;
   }
 
   .u-icon-btn {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-400 transition-colors hover:border-zinc-700 hover:text-cyan-400;
+    @apply inline-flex h-9 w-9 items-center justify-center border-2 border-retro-border bg-retro-bg text-retro-text transition-colors hover:border-retro-primary hover:text-retro-primary;
   }
 
   .u-label {
-    @apply font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-500;
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-retro-text/60;
   }
 
   .u-divider {
-    @apply border-zinc-800;
+    @apply border-retro-border/40;
   }
 
   .u-empty {
@@ -135,32 +158,30 @@ html {
   }
 
   .eyebrow {
-    @apply font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-500;
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-retro-text/60;
   }
 
   .page-title {
-    @apply mt-1 text-2xl font-semibold tracking-tight text-zinc-50;
+    @apply mt-1 font-retro text-xl md:text-2xl text-retro-text;
   }
 
   .page-subtitle {
-    @apply mt-1 text-sm leading-relaxed text-zinc-400;
+    @apply mt-1 text-base leading-relaxed text-retro-text/70;
   }
 
   .u-empty-title {
-    @apply text-base font-semibold text-zinc-100;
+    @apply font-retro text-sm text-retro-text;
   }
 
   .u-empty-copy {
-    @apply mt-2 max-w-xs text-sm leading-relaxed text-zinc-400;
+    @apply mt-2 max-w-xs text-base leading-relaxed text-retro-text/70;
   }
 }
 
-/* Fixed composers sit above the bottom nav, the home indicator and the
-   on-screen keyboard (--keyboard-inset is driven by visualViewport). */
+/* Fixed composers sit above the on-screen keyboard (--keyboard-inset is
+   driven by visualViewport). */
 .composer-bottom {
-  bottom: calc(
-    4rem + env(safe-area-inset-bottom, 0px) + var(--keyboard-inset, 0px)
-  );
+  bottom: calc(1rem + var(--keyboard-inset, 0px));
 }
 
 @keyframes fade-in-up {
@@ -213,6 +234,7 @@ html {
     transform: scale(1.15);
   }
   30% {
+    opacity: 1;
     transform: scale(1);
   }
   70% {

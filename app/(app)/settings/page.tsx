@@ -28,19 +28,19 @@ function SettingsRow({
 }) {
   const inner = (
     <>
-      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400">
+      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-none border-2 border-retro-border/50 bg-retro-card text-retro-text/75">
         <Icon size={16} strokeWidth={1.8} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-medium text-zinc-100">{label}</span>
-        <span className="mt-0.5 block text-xs text-zinc-400">{description}</span>
+        <span className="block text-sm font-medium text-retro-text">{label}</span>
+        <span className="mt-0.5 block text-xs text-retro-text/75">{description}</span>
       </span>
       {badge ? (
-        <span className="flex-shrink-0 rounded-md border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-zinc-500">
+        <span className="flex-shrink-0 rounded-none border-2 border-retro-border/50 bg-retro-card px-2 py-0.5 text-sm font-medium uppercase tracking-wider text-retro-text/60">
           {badge}
         </span>
       ) : (
-        <ChevronRight size={15} className="flex-shrink-0 text-zinc-500" />
+        <ChevronRight size={15} className="flex-shrink-0 text-retro-text/60" />
       )}
     </>
   );
@@ -50,7 +50,7 @@ function SettingsRow({
 
   if (href) {
     return (
-      <Link href={href} className={`${className} hover:bg-zinc-900`}>
+      <Link href={href} className={`${className} hover:bg-retro-card`}>
         {inner}
       </Link>
     );
@@ -67,7 +67,7 @@ export default async function SettingsPage() {
   await requireUser();
 
   return (
-    <section className="mx-auto flex min-h-[calc(100dvh-6rem)] w-full max-w-md flex-col gap-4 px-4 pt-6 pb-24 animate-fade-in-up">
+    <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-8 animate-fade-in-up">
       <header className="u-panel p-5">
         <p className="eyebrow flex items-center gap-2">
           <Settings2 size={13} strokeWidth={1.8} />
@@ -81,7 +81,7 @@ export default async function SettingsPage() {
 
       <div>
         <p className="eyebrow mb-2 px-1">Account</p>
-        <div className="divide-y divide-zinc-800 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+        <div className="divide-y divide-retro-border/50 overflow-hidden rounded-none border-2 border-retro-border/50 bg-retro-bg">
           <SettingsRow
             icon={UserRound}
             label="Edit Profile"
@@ -117,14 +117,14 @@ export default async function SettingsPage() {
 
       <div>
         <p className="eyebrow mb-2 px-1">Session</p>
-        <div className="divide-y divide-zinc-800 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+        <div className="divide-y divide-retro-border/50 overflow-hidden rounded-none border-2 border-retro-border/50 bg-retro-bg">
           <form action={signOut}>
             <SettingsSignOutButton />
           </form>
         </div>
       </div>
 
-      <p className="px-1 text-center text-xs text-zinc-500">
+      <p className="px-1 text-center text-xs text-retro-text/60">
         UPLINK // built for people who build
       </p>
     </section>

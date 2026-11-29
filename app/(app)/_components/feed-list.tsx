@@ -56,9 +56,9 @@ export const FeedPostCard = memo(function FeedPostCard({
 
   return (
     <FadeIn delay={animationDelay}>
-      <article className="flex flex-col gap-4 border-b border-zinc-800 bg-zinc-950 py-4">
-        <header className="flex items-center gap-3 px-4">
-          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-zinc-800 bg-zinc-900 text-zinc-400">
+      <article className="flex h-full flex-col gap-4 border-2 border-retro-border/50 bg-retro-bg p-4">
+        <header className="flex items-center gap-3">
+          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-retro-border/50 bg-retro-card text-retro-text/75">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -74,34 +74,34 @@ export const FeedPostCard = memo(function FeedPostCard({
             {profile?.username ? (
               <Link
                 href={`/u/${profile.username}`}
-                className="truncate text-[15px] font-semibold text-zinc-100 transition-colors hover:text-cyan-400"
+                className="truncate text-lg font-semibold text-retro-text transition-colors hover:text-retro-primary"
               >
                 {username}
               </Link>
             ) : (
-              <p className="truncate text-[15px] font-semibold text-zinc-100">
+              <p className="truncate text-lg font-semibold text-retro-text">
                 {username}
               </p>
             )}
             {openToWork ? (
-              <span className="inline-flex flex-shrink-0 items-center rounded-lg border border-cyan-400/20 bg-cyan-400/10 px-2 py-0.5 text-[10px] font-medium text-cyan-400">
+              <span className="inline-flex flex-shrink-0 items-center rounded-none border-2 border-retro-primary/50 bg-retro-primary/10 px-2 py-0.5 text-sm font-medium text-retro-primary">
                 Open to Work
               </span>
             ) : null}
           </div>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-retro-text/60">
             {formatTimestamp(post.created_at)}
             {post.is_edited ? (
-              <span className="ml-1 text-zinc-500">(edited)</span>
+              <span className="ml-1 text-retro-text/60">(edited)</span>
             ) : null}
           </p>
         </header>
 
         {building || techStack.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-2 px-4">
+          <div className="flex flex-wrap items-center gap-2">
             {building ? (
-              <span className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-cyan-400/10 px-2 py-0.5 text-[10px] text-cyan-300">
-                <span className="h-1.5 w-1.5 flex-shrink-0 animate-pulse rounded-full bg-cyan-400" />
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-none bg-retro-primary/10 px-2 py-0.5 text-sm text-retro-primary">
+                <span className="h-1.5 w-1.5 flex-shrink-0 animate-pulse rounded-full bg-retro-primary" />
                 <span className="truncate">Building · {building}</span>
               </span>
             ) : null}
@@ -110,7 +110,7 @@ export const FeedPostCard = memo(function FeedPostCard({
         ) : null}
 
         {post.category ? (
-          <div className="px-4">
+          <div>
             <span className={POST_CATEGORY_BADGE_CLASS}>
               {categoryLabel(post.category)}
             </span>
@@ -126,8 +126,8 @@ export const FeedPostCard = memo(function FeedPostCard({
             />
           ) : null}
 
-          <div className="flex flex-col gap-2 px-4">
-            <p className="text-xs font-medium text-zinc-500">
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-medium text-retro-text/60">
               {post.boost_count ?? 0}{" "}
               {(post.boost_count ?? 0) === 1 ? "boost" : "boosts"}
             </p>
@@ -136,16 +136,16 @@ export const FeedPostCard = memo(function FeedPostCard({
               post.is_code_block ? (
                 <div className="flex flex-col gap-2">
                   {!post.image_url ? (
-                    <p className="text-[15px] font-semibold text-white">
+                    <p className="text-lg font-semibold text-retro-text">
                       {username}
                     </p>
                   ) : null}
                   <CodeBlock code={post.body} language={post.language} />
                 </div>
               ) : (
-                <div className="text-[15px] leading-relaxed text-zinc-100 whitespace-pre-wrap break-words">
+                <div className="text-lg leading-relaxed text-retro-text whitespace-pre-wrap break-words">
                   {!post.image_url ? (
-                    <span className="mr-2 font-semibold text-white">
+                    <span className="mr-2 font-semibold text-retro-text">
                       {username}
                     </span>
                   ) : null}
@@ -155,8 +155,8 @@ export const FeedPostCard = memo(function FeedPostCard({
             ) : null}
 
             {post.caption ? (
-              <p className="text-[15px] leading-relaxed text-zinc-300">
-                <span className="mr-2 font-semibold text-white">{username}</span>
+              <p className="text-lg leading-relaxed text-retro-text/90">
+                <span className="mr-2 font-semibold text-retro-text">{username}</span>
                 {parseRichText(post.caption)}
               </p>
             ) : null}
@@ -165,7 +165,7 @@ export const FeedPostCard = memo(function FeedPostCard({
 
             <Link
               href={`/post/${post.id}`}
-              className="text-xs text-zinc-500 transition-colors hover:text-cyan-400"
+              className="text-xs text-retro-text/60 transition-colors hover:text-retro-primary"
             >
               {threadCount > 0 ? `View all ${threadCount} threads` : "Open transmission"}
             </Link>
@@ -198,19 +198,19 @@ function FeedLoadingRows() {
         <article
           key={index}
           aria-hidden="true"
-          className="border-b border-zinc-800 bg-zinc-950 py-4"
+          className="h-full border-2 border-retro-border/50 bg-retro-bg p-4"
         >
-          <div className="flex items-center gap-3 px-4">
-            <div className="h-9 w-9 flex-shrink-0 animate-pulse rounded-full bg-zinc-900" />
-            <div className="h-3 w-24 animate-pulse rounded-md bg-zinc-900" />
-            <div className="ml-auto h-3 w-20 animate-pulse rounded-md bg-zinc-900" />
+          <div className="flex items-center gap-3">
+            <div className="h-9 w-9 flex-shrink-0 animate-pulse rounded-full bg-retro-card" />
+            <div className="h-3 w-24 animate-pulse rounded-none bg-retro-card" />
+            <div className="ml-auto h-3 w-20 animate-pulse rounded-none bg-retro-card" />
           </div>
           <div className="px-4 pt-4">
-            <div className="mb-4 h-24 animate-pulse rounded-lg bg-zinc-900" />
-            <div className="h-3 w-20 animate-pulse rounded-md bg-zinc-900" />
+            <div className="mb-4 h-24 animate-pulse rounded-none bg-retro-card" />
+            <div className="h-3 w-20 animate-pulse rounded-none bg-retro-card" />
           </div>
           <div className="px-4 pt-4">
-            <div className="h-8 w-32 animate-pulse rounded-lg bg-zinc-900" />
+            <div className="h-8 w-32 animate-pulse rounded-none bg-retro-card" />
           </div>
         </article>
       ))}
@@ -264,7 +264,7 @@ export function FeedList({
   }, [category, cursor, hasMore]);
 
   return (
-    <div className="flex flex-col">
+    <div className="grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
       {items.map((item, index) => (
         <FeedPostCard
           key={item.post.id}
@@ -279,7 +279,7 @@ export function FeedList({
       {error ? (
         <div
           role="alert"
-          className="flex items-center justify-between gap-3 border-b border-zinc-800 px-4 py-3 text-xs text-zinc-400"
+          className="flex items-center justify-between gap-3 border-b border-retro-border/50 px-4 py-3 text-xs text-retro-text/75"
         >
           <span>{error}</span>
           <button
@@ -288,7 +288,7 @@ export function FeedList({
               setError(null);
               loadMore();
             }}
-            className="flex-shrink-0 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors hover:border-cyan-400/40 hover:text-cyan-400"
+            className="flex-shrink-0 rounded-none border-2 border-retro-border/50 bg-retro-bg px-2.5 py-1 text-sm font-medium text-retro-text/90 transition-colors hover:border-retro-primary/60 hover:text-retro-primary"
           >
             Retry
           </button>

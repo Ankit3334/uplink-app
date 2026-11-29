@@ -34,24 +34,24 @@ import { ConnectButton } from "./_components/connect-button";
 function ProfileContentSkeleton() {
   return (
     <>
-      <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 p-6">
-        <div className="h-24 animate-pulse rounded-xl bg-zinc-900" />
-        <div className="-mt-10 h-24 w-24 animate-pulse rounded-full bg-zinc-900" />
+      <div className="overflow-hidden rounded-none border-2 border-retro-border/50 bg-retro-bg p-6">
+        <div className="h-24 animate-pulse rounded-none bg-retro-card" />
+        <div className="-mt-10 h-24 w-24 animate-pulse rounded-full bg-retro-card" />
         <div className="mt-4 space-y-3">
-          <div className="h-5 w-40 animate-pulse rounded-md bg-zinc-900" />
-          <div className="h-4 w-56 animate-pulse rounded-md bg-zinc-900" />
-          <div className="h-4 w-32 animate-pulse rounded-md bg-zinc-900" />
+          <div className="h-5 w-40 animate-pulse rounded-none bg-retro-card" />
+          <div className="h-4 w-56 animate-pulse rounded-none bg-retro-card" />
+          <div className="h-4 w-32 animate-pulse rounded-none bg-retro-card" />
         </div>
       </div>
       {[0, 1, 2].map((item) => (
         <div
           key={item}
-          className="h-36 animate-pulse rounded-xl border border-zinc-800 bg-zinc-950"
+          className="h-36 animate-pulse rounded-none border-2 border-retro-border/50 bg-retro-bg"
         />
       ))}
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-5">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="aspect-square animate-pulse border border-zinc-800 bg-zinc-900" />
+          <div key={i} className="aspect-square animate-pulse border-2 border-retro-border/50 bg-retro-card" />
         ))}
       </div>
     </>
@@ -153,7 +153,7 @@ async function ProfileContent({ username }: { username: string }) {
 
       {bio ? (
         <SectionCard title="About">
-          <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-zinc-300">
+          <p className="whitespace-pre-wrap text-lg leading-relaxed text-retro-text/90">
             {bio}
           </p>
         </SectionCard>
@@ -179,7 +179,7 @@ async function ProfileContent({ username }: { username: string }) {
             {techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-lg bg-zinc-800 px-4 py-1.5 text-sm text-zinc-200"
+                className="rounded-none bg-retro-card px-4 py-1.5 text-sm text-retro-text"
               >
                 {tech}
               </span>
@@ -189,17 +189,17 @@ async function ProfileContent({ username }: { username: string }) {
       ) : null}
 
       <div>
-        <div className="mb-3 flex items-center justify-between border-b border-zinc-800 pb-3">
-          <h2 className="text-base font-semibold tracking-tight text-zinc-100">
+        <div className="mb-3 flex items-center justify-between border-b border-retro-border/50 pb-3">
+          <h2 className="font-retro text-sm md:text-base text-retro-text">
             Activity
           </h2>
-          <span className="text-xs text-zinc-500">
+          <span className="text-xs text-retro-text/60">
             {posts.length} post{posts.length === 1 ? "" : "s"}
           </span>
         </div>
         {pinnedPost ? (
           <div>
-            <div className="text-zinc-500 text-xs flex items-center gap-1 mb-2">
+            <div className="text-retro-text/60 text-xs flex items-center gap-1 mb-2">
               <Pin size={12} strokeWidth={1.8} />
               Pinned
             </div>
@@ -231,7 +231,7 @@ export default async function PublicProfilePage({
   const { username } = await params;
 
   return (
-    <section className="native-scroll mx-auto flex min-h-[calc(100dvh-6rem)] w-full max-w-2xl flex-col gap-5 px-4 pb-28 pt-6 animate-fade-in-up">
+    <section className="native-scroll mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-5 px-4 pb-8 pt-6 animate-fade-in-up">
       <header>
         <p className="eyebrow">Uplink // Node</p>
         <h1 className="page-title">

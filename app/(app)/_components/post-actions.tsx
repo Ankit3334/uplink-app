@@ -31,12 +31,12 @@ import { triggerHaptic } from "@/src/lib/utils";
 const initialEditState: EditPostState = {};
 
 const iconButtonClass =
-  "flex items-center justify-center bg-zinc-950 border border-zinc-800 rounded-lg p-1.5 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400/40";
+  "flex items-center justify-center bg-retro-bg border-2 border-retro-border/50 rounded-none p-1.5 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-retro-primary/50";
 
-const inactiveIconClass = "text-zinc-400 hover:bg-zinc-800 hover:text-white";
+const inactiveIconClass = "text-retro-text/75 hover:bg-retro-card hover:text-retro-primary";
 
 const activeIconClass =
-  "bg-cyan-400/10 border-cyan-400/20 text-cyan-400 hover:bg-cyan-400/10 hover:text-cyan-400";
+  "bg-retro-primary/10 border-retro-primary/50 text-retro-primary hover:bg-retro-primary/10 hover:text-retro-primary";
 
 export function PostActions({
   postId,
@@ -333,18 +333,18 @@ export function PostActions({
             {menuOpen ? (
               <div
                 role="menu"
-                className="absolute bottom-full right-0 z-30 mb-1 w-48 border border-zinc-800 bg-zinc-950 p-1 shadow-lg shadow-black/40"
+                className="absolute bottom-full right-0 z-30 mb-1 w-48 border-2 border-retro-border/50 bg-retro-bg p-1 shadow-lg shadow-black/40"
               >
                 <button
                   type="button"
                   role="menuitem"
                   onClick={onTogglePin}
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-cyan-400 focus-visible:bg-zinc-900 focus-visible:text-cyan-400 focus-visible:outline-none"
+                  className="flex w-full items-center gap-2 rounded-none px-2.5 py-2 text-left text-xs text-retro-text/90 transition-colors hover:bg-retro-card hover:text-retro-primary focus-visible:bg-retro-card focus-visible:text-retro-primary focus-visible:outline-none"
                 >
                   <Pin
                     size={13}
                     strokeWidth={1.8}
-                    className={pinned ? "text-cyan-400" : "text-zinc-500"}
+                    className={pinned ? "text-retro-primary" : "text-retro-text/60"}
                   />
                   {pinned ? "Unpin from profile" : "Pin to profile"}
                 </button>
@@ -355,7 +355,7 @@ export function PostActions({
       </div>
 
       {pinError ? (
-        <p role="alert" className="mt-2 px-4 text-[11px] text-red-300">
+        <p role="alert" className="mt-2 px-4 text-sm text-red-300">
           {pinError}
         </p>
       ) : null}
@@ -365,24 +365,24 @@ export function PostActions({
         onClose={() => setEditing(false)}
         title="Edit transmission"
       >
-        <form action={editAction} className="relative z-10 space-y-4 bg-zinc-950">
+        <form action={editAction} className="relative z-10 space-y-4 bg-retro-bg">
           <input type="hidden" name="postId" value={postId} />
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+            <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
               Post text
             </span>
             <textarea
               name="body"
               defaultValue={initialBody}
               rows={5}
-              className="w-full resize-y rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-[15px] leading-relaxed text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-cyan-400"
+              className="w-full resize-y rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-2.5 text-lg leading-relaxed text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary"
               placeholder="Update your post..."
             />
           </label>
           {editState?.error ? (
             <p
               role="alert"
-              className="rounded-xl border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300"
+              className="rounded-none border-2 border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300"
             >
               {editState.error}
             </p>
@@ -391,7 +391,7 @@ export function PostActions({
             <button
               type="button"
               onClick={() => setEditing(false)}
-              className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:bg-zinc-800"
+              className="rounded-none border-2 border-retro-border px-4 py-2 text-sm font-medium text-retro-text/90 transition-colors hover:bg-retro-card"
             >
               <span className="inline-flex items-center gap-1.5">
                 <X size={13} /> Cancel
@@ -401,7 +401,7 @@ export function PostActions({
               type="submit"
               onClick={triggerHaptic}
               disabled={editPending}
-              className="rounded-lg bg-zinc-100 px-4 py-2 text-sm font-semibold text-zinc-900 transition-colors hover:bg-white disabled:opacity-50"
+              className="rounded-none bg-retro-primary px-4 py-2 text-sm font-semibold text-retro-bg transition-colors hover:bg-retro-primary disabled:opacity-50"
             >
               {editPending ? "Saving..." : "Save"}
             </button>
@@ -425,16 +425,16 @@ export function PostActionMeta({
 }) {
   return (
     <div className="px-4 pb-3">
-      <p className="text-xs font-medium text-zinc-500">
+      <p className="text-xs font-medium text-retro-text/60">
         {boostCount} {boostCount === 1 ? "boost" : "boosts"}
       </p>
       {caption ? (
-        <p className="mt-1 text-[15px] leading-relaxed text-zinc-200">
-          <span className="mr-2 font-semibold text-white">{username}</span>
-          <span className="text-zinc-300">{caption}</span>
+        <p className="mt-1 text-lg leading-relaxed text-retro-text">
+          <span className="mr-2 font-semibold text-retro-text">{username}</span>
+          <span className="text-retro-text/90">{caption}</span>
         </p>
       ) : null}
-      <p className="mt-1 text-xs text-zinc-500">{createdAt}</p>
+      <p className="mt-1 text-xs text-retro-text/60">{createdAt}</p>
     </div>
   );
 }

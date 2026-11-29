@@ -19,14 +19,14 @@ export function SectionCard({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-6 shadow-lg shadow-black/20">
+    <section className="rounded-none border-2 border-retro-border/50 bg-retro-bg p-6 shadow-lg shadow-black/20">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold tracking-tight text-zinc-100">
+          <h2 className="font-retro text-sm md:text-base text-retro-text">
             {title}
           </h2>
           {description ? (
-            <p className="mt-1 text-[15px] leading-relaxed text-zinc-500">
+            <p className="mt-1 text-lg leading-relaxed text-retro-text/60">
               {description}
             </p>
           ) : null}
@@ -53,7 +53,7 @@ function IconAction({
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="rounded-lg border border-zinc-700 bg-zinc-800/70 p-1.5 text-zinc-400 transition-colors hover:text-zinc-100"
+      className="rounded-none border-2 border-retro-border bg-retro-card p-1.5 text-retro-text/75 transition-colors hover:text-retro-text"
     >
       {children}
     </button>
@@ -71,7 +71,7 @@ export function ExperienceList({
 }) {
   if (experiences.length === 0) {
     return (
-      <p className="text-[15px] leading-relaxed text-zinc-500">
+      <p className="text-lg leading-relaxed text-retro-text/60">
         No experience added yet.
       </p>
     );
@@ -82,18 +82,18 @@ export function ExperienceList({
       {experiences.map((item, index) => (
         <li key={item.id} className="relative flex gap-4 pl-1">
           <div className="relative flex flex-col items-center">
-            <span className="mt-1.5 h-3 w-3 flex-shrink-0 rounded-full border-2 border-zinc-950 bg-cyan-400" />
+            <span className="mt-1.5 h-3 w-3 flex-shrink-0 rounded-full border-2 border-retro-bg bg-retro-primary" />
             {index < experiences.length - 1 ? (
-              <span className="mt-1 w-px flex-1 bg-zinc-800" />
+              <span className="mt-1 w-px flex-1 bg-retro-card" />
             ) : null}
           </div>
           <div className="min-w-0 flex-1 pb-1">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate text-[15px] font-semibold text-white">
+                <p className="truncate text-lg font-semibold text-retro-text">
                   {item.title}
                 </p>
-                <p className="mt-0.5 truncate text-[15px] text-zinc-400">
+                <p className="mt-0.5 truncate text-lg text-retro-text/75">
                   {item.company}
                 </p>
               </div>
@@ -115,16 +115,16 @@ export function ExperienceList({
                 </div>
               ) : null}
             </div>
-            <p className="mt-2 text-xs text-zinc-500">
+            <p className="mt-2 text-xs text-retro-text/60">
               {experiencePeriod(item)}
               {item.is_current ? (
-                <span className="ml-2 rounded-lg bg-cyan-400/10 px-2 py-0.5 font-medium text-cyan-300">
+                <span className="ml-2 rounded-none bg-retro-primary/10 px-2 py-0.5 font-medium text-retro-primary">
                   Current
                 </span>
               ) : null}
             </p>
             {item.description ? (
-              <p className="mt-2 whitespace-pre-wrap text-[15px] leading-relaxed text-zinc-300">
+              <p className="mt-2 whitespace-pre-wrap text-lg leading-relaxed text-retro-text/90">
                 {item.description}
               </p>
             ) : null}
@@ -146,7 +146,7 @@ export function EducationList({
 }) {
   if (education.length === 0) {
     return (
-      <p className="text-[15px] leading-relaxed text-zinc-500">
+      <p className="text-lg leading-relaxed text-retro-text/60">
         No education added yet.
       </p>
     );
@@ -157,22 +157,22 @@ export function EducationList({
       {education.map((item) => (
         <li
           key={item.id}
-          className="flex items-start gap-3 rounded-xl border border-zinc-800 bg-zinc-900 p-3"
+          className="flex items-start gap-3 rounded-none border-2 border-retro-border/50 bg-retro-card p-3"
         >
-          <div className="mt-0.5 rounded-lg bg-zinc-800 p-2 text-zinc-400">
+          <div className="mt-0.5 rounded-none bg-retro-card p-2 text-retro-text/75">
             <GraduationCap size={16} strokeWidth={1.8} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[15px] font-semibold text-white">
+            <p className="truncate text-lg font-semibold text-retro-text">
               {item.school}
             </p>
             {item.degree || item.field_of_study ? (
-              <p className="mt-0.5 truncate text-[15px] text-zinc-400">
+              <p className="mt-0.5 truncate text-lg text-retro-text/75">
                 {[item.degree, item.field_of_study].filter(Boolean).join(" · ")}
               </p>
             ) : null}
             {item.start_year || item.end_year ? (
-              <p className="mt-1 text-xs text-zinc-500">
+              <p className="mt-1 text-xs text-retro-text/60">
                 {item.start_year ?? "—"} — {item.end_year ?? "Present"}
               </p>
             ) : null}
@@ -209,7 +209,7 @@ export function SkillsList({
 }) {
   if (skills.length === 0) {
     return (
-      <p className="text-[15px] leading-relaxed text-zinc-500">
+      <p className="text-lg leading-relaxed text-retro-text/60">
         No skills added yet.
       </p>
     );
@@ -220,7 +220,7 @@ export function SkillsList({
       {skills.map((skill) => (
         <span
           key={skill.id}
-          className="inline-flex cursor-default items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-1.5 text-[15px] text-zinc-200 transition-colors hover:border-zinc-600"
+          className="inline-flex cursor-default items-center gap-1.5 rounded-none border-2 border-retro-border bg-retro-card px-4 py-1.5 text-lg text-retro-text transition-colors hover:border-retro-border"
         >
           {skill.name}
           {onRemove ? (
@@ -228,7 +228,7 @@ export function SkillsList({
               type="button"
               aria-label={`Remove ${skill.name}`}
               onClick={() => onRemove(skill.id)}
-              className="rounded-lg text-zinc-500 transition-colors hover:text-zinc-100"
+              className="rounded-none text-retro-text/60 transition-colors hover:text-retro-text"
             >
               <X size={12} strokeWidth={2} />
             </button>

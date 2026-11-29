@@ -47,7 +47,7 @@ export function PostImage({
       </DoubleTapBoost>
 
       {previewOpen ? (
-        <div className="isolate fixed inset-0 z-[60] flex items-end justify-center sm:items-center">
+        <div className="isolate fixed inset-0 z-[60] flex items-center justify-center p-4">
           {/* 1. THE BLURRY BACKDROP (Sibling 1) */}
           <div
             className="fixed inset-0 z-0 bg-black/60 backdrop-blur-sm transition-opacity"
@@ -60,21 +60,21 @@ export function PostImage({
             role="dialog"
             aria-modal="true"
             aria-label="Image preview"
-            className="relative z-[70] w-full max-w-lg rounded-t-3xl border-t border-zinc-800 bg-zinc-950 text-white shadow-2xl sm:rounded-xl max-h-[85vh] overflow-y-auto"
+            className="relative z-[70] max-h-[85vh] w-full max-w-4xl overflow-y-auto border-2 border-retro-border bg-retro-card text-retro-text shadow-2xl"
           >
             {/* Drag Handle */}
-            <div className="sticky top-0 z-10 flex justify-center border-b border-zinc-900 bg-zinc-950 pt-3 pb-2">
-              <div className="h-1.5 w-12 rounded-full bg-zinc-800" />
+            <div className="sticky top-0 z-10 flex justify-center border-b border-retro-border/30 bg-retro-bg pt-3 pb-2">
+              <div className="h-1.5 w-12 rounded-full bg-retro-card" />
             </div>
 
             {/* Actual Content: solid surface, never transparent */}
-            <div className="bg-zinc-950 p-6">
-              <div className="flex justify-center bg-zinc-950">
+            <div className="bg-retro-bg p-6">
+              <div className="flex justify-center bg-retro-bg">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={src}
                   alt={alt}
-                  className="mx-auto max-h-[70vh] w-auto max-w-full rounded-lg object-contain"
+                  className="mx-auto max-h-[70vh] w-auto max-w-full rounded-none object-contain"
                 />
               </div>
             </div>

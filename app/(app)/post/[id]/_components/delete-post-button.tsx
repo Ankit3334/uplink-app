@@ -12,7 +12,7 @@ export function DeletePostButton() {
       aria-label="Delete transmission"
       title="Delete transmission"
       disabled={pending}
-      className="flex h-9 w-9 items-center justify-center border border-zinc-700 bg-transparent text-zinc-400 transition-colors hover:border-zinc-600 hover:text-zinc-200 focus-visible:border-cyan-400 focus-visible:text-cyan-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex h-9 w-9 items-center justify-center border-2 border-retro-border bg-transparent text-retro-text/75 transition-colors hover:border-retro-border hover:text-retro-text focus-visible:border-retro-primary focus-visible:text-retro-primary focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <Loader2 size={16} strokeWidth={1.8} className="animate-spin" />

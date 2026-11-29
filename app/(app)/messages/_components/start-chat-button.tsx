@@ -7,10 +7,10 @@ import { getOrCreateRoom } from "@/app/actions/messages";
 import { triggerHaptic } from "@/src/lib/utils";
 
 const fullButton =
-  "inline-flex min-w-[132px] items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-transparent px-5 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-70";
+  "inline-flex min-w-[132px] items-center justify-center gap-2 rounded-none border-2 border-retro-border bg-transparent px-5 py-2.5 text-sm font-medium text-retro-text transition-colors hover:border-retro-border hover:bg-retro-card disabled:cursor-not-allowed disabled:opacity-70";
 
 const compactButton =
-  "inline-flex flex-shrink-0 items-center justify-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-[11px] font-medium text-zinc-300 transition-colors hover:border-cyan-400/40 hover:bg-zinc-900 hover:text-cyan-400 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex flex-shrink-0 items-center justify-center gap-1.5 rounded-none border-2 border-retro-border px-3 py-1.5 text-sm font-medium text-retro-text/90 transition-colors hover:border-retro-primary/60 hover:bg-retro-card hover:text-retro-primary disabled:cursor-not-allowed disabled:opacity-60";
 
 /** Opens (or lazily creates) the DM room, then navigates straight into it. */
 export function StartChatButton({
@@ -55,7 +55,7 @@ export function StartChatButton({
         {compact ? "Start Chat" : "Message"}
       </button>
       {error ? (
-        <p className="max-w-[160px] text-right text-[10px] leading-tight text-red-400">
+        <p className="max-w-[160px] text-right text-sm leading-tight text-red-400">
           {error}
         </p>
       ) : null}

@@ -15,12 +15,12 @@ function UploadButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 border border-zinc-700 bg-zinc-900 px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-cyan-400 transition-colors hover:border-zinc-600 hover:bg-zinc-900 focus-visible:border-cyan-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex w-full items-center justify-center gap-2 border-2 border-retro-border bg-retro-card px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-retro-primary transition-colors hover:border-retro-border hover:bg-retro-card focus-visible:border-retro-primary focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
           <Loader2 size={14} className="animate-spin" />
-          <span className="text-zinc-200">Uploading...</span>
+          <span className="text-retro-text">Uploading...</span>
         </>
       ) : (
         "UPLOAD"
@@ -63,7 +63,7 @@ function AvatarForm({
       <div className="flex flex-wrap gap-2">
         <label
           htmlFor="avatar"
-          className="inline-flex cursor-pointer items-center justify-center border border-zinc-700 bg-zinc-900 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-300 transition-colors hover:border-zinc-600 hover:text-zinc-100"
+          className="inline-flex cursor-pointer items-center justify-center border-2 border-retro-border bg-retro-card px-3 py-2 font-mono text-sm uppercase tracking-[0.18em] text-retro-text/90 transition-colors hover:border-retro-border hover:text-retro-text"
         >
           {shown ? "CHANGE NODE ICON" : "UPLOAD AVATAR"}
         </label>
@@ -74,14 +74,14 @@ function AvatarForm({
       {state?.error ? (
         <div
           role="alert"
-          className="border border-zinc-700 bg-zinc-900 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-zinc-300"
+          className="border-2 border-retro-border bg-retro-card px-3 py-2 font-mono text-sm uppercase tracking-[0.08em] text-retro-text/90"
         >
           {state.error}
         </div>
       ) : null}
 
       {state?.success ? (
-        <div role="status" className="border border-zinc-700 bg-zinc-900 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-zinc-300">
+        <div role="status" className="border-2 border-retro-border bg-retro-card px-3 py-2 font-mono text-sm uppercase tracking-[0.08em] text-retro-text/90">
           Avatar updated.
         </div>
       ) : null}
@@ -98,12 +98,12 @@ export function AvatarUploader({
   const currentAvatarUrl = state?.avatarUrl ?? initialAvatarUrl;
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-5">
-      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+    <div className="rounded-none border-2 border-retro-border/50 bg-retro-bg p-5">
+      <p className="font-mono text-sm uppercase tracking-[0.2em] text-retro-text/60">
         Node Icon
       </p>
       <div className="mt-4 flex items-start gap-4">
-        <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden border border-zinc-800 bg-zinc-900 text-zinc-500">
+        <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden border-2 border-retro-border/50 bg-retro-card text-retro-text/60">
           {currentAvatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img

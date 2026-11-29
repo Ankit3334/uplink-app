@@ -1,20 +1,20 @@
 export default function SavedLoading() {
   return (
-    <section aria-busy="true" role="status" className="mx-auto flex min-h-[calc(100dvh-6rem)] w-full max-w-md flex-col gap-4 px-4 pt-6 pb-24 animate-fade-in">
+    <section aria-busy="true" role="status" className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-8 animate-fade-in">
       <span className="sr-only">Loading…</span>
-      <header className="rounded-xl border border-zinc-800 bg-zinc-950 p-6">
-        <div className="h-2 w-24 animate-pulse rounded-md bg-zinc-900" />
-        <div className="mt-2 h-6 w-36 animate-pulse rounded-md bg-zinc-900" />
-        <div className="mt-2 h-4 w-full max-w-xs animate-pulse rounded-md bg-zinc-900" />
+      <header className="rounded-none border-2 border-retro-border/50 bg-retro-bg p-6">
+        <div className="h-2 w-24 animate-pulse rounded-none bg-retro-card" />
+        <div className="mt-2 h-6 w-36 animate-pulse rounded-none bg-retro-card" />
+        <div className="mt-2 h-4 w-full max-w-xs animate-pulse rounded-none bg-retro-card" />
       </header>
 
-      <div className="h-5 w-20 animate-pulse rounded-md bg-zinc-900" />
+      <div className="h-5 w-20 animate-pulse rounded-none bg-retro-card" />
 
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-5">
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className="aspect-square animate-pulse border border-zinc-800 bg-zinc-900"
+            className="aspect-square animate-pulse border-2 border-retro-border/50 bg-retro-card"
           />
         ))}
       </div>

@@ -91,12 +91,12 @@ function ThreadItem({
     <div
       className={`min-w-0 flex items-start gap-3 border-b py-3 ${
         isReply
-          ? "ml-5 border-l-2 border-zinc-800 pl-3 sm:ml-8 sm:pl-4"
-          : "border-zinc-800 px-1"
+          ? "ml-5 border-l-2 border-retro-border/50 pl-3 sm:ml-8 sm:pl-4"
+          : "border-retro-border/50 px-1"
       }`}
     >
       <div
-        className={`flex flex-shrink-0 items-center justify-center rounded-full border border-zinc-800 bg-zinc-900 text-zinc-500 ${
+        className={`flex flex-shrink-0 items-center justify-center rounded-full border-2 border-retro-border/50 bg-retro-card text-retro-text/60 ${
           isReply ? "h-7 w-7" : "h-9 w-9"
         }`}
       >
@@ -112,20 +112,20 @@ function ThreadItem({
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="break-words text-[15px] leading-relaxed text-zinc-300">
+        <p className="break-words text-lg leading-relaxed text-retro-text/90">
           {tProfile?.username ? (
             <Link
               href={`/u/${tProfile.username}`}
-              className="mr-2 font-semibold text-zinc-100 transition-colors hover:text-cyan-400"
+              className="mr-2 font-semibold text-retro-text transition-colors hover:text-retro-primary"
             >
               {tUsername}
             </Link>
           ) : (
-            <span className="mr-2 font-semibold text-zinc-100">{tUsername}</span>
+            <span className="mr-2 font-semibold text-retro-text">{tUsername}</span>
           )}
           <span>{parseRichText(thread.content)}</span>
         </p>
-        <p className="mt-1 flex flex-wrap items-center text-xs text-zinc-500">
+        <p className="mt-1 flex flex-wrap items-center text-xs text-retro-text/60">
           <span>{formatTimestamp(thread.created_at)}</span>
           <ReplyButton parentId={replyParentId} username={tUsername} />
         </p>
@@ -227,24 +227,24 @@ export default async function PostDetailPage({
   const shareUrl = `/post/${post.id}`;
 
   return (
-    <section className="mx-auto flex min-h-[calc(100dvh-6rem)] w-full max-w-md flex-col px-4 pt-6 pb-28 animate-fade-in-up">
-      <div className="mb-3 flex items-center gap-3 border-b border-zinc-800 pb-3">
+    <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pt-6 pb-8 animate-fade-in-up">
+      <div className="mb-3 flex items-center gap-3 border-b border-retro-border/50 pb-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition-colors hover:text-zinc-100"
+          className="inline-flex items-center gap-1.5 text-sm text-retro-text/75 transition-colors hover:text-retro-text"
         >
           <ArrowLeft size={16} />
           Back
         </Link>
-        <p className="ml-auto text-xs text-zinc-500">
+        <p className="ml-auto text-xs text-retro-text/60">
           Thread // {id.slice(0, 8)}
         </p>
       </div>
 
       <FadeIn>
-        <article className="flex flex-col gap-4 border-b border-zinc-800 bg-zinc-950 py-4">
+        <article className="flex flex-col gap-4 border-b border-retro-border/50 bg-retro-bg py-4">
           <header className="flex items-center gap-3 px-4">
-            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-zinc-800 bg-zinc-900 text-zinc-400">
+            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-retro-border/50 bg-retro-card text-retro-text/75">
               {postAvatar ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -260,30 +260,30 @@ export default async function PostDetailPage({
               {postProfile?.username ? (
                 <Link
                   href={`/u/${postProfile.username}`}
-                  className="truncate text-[15px] font-semibold text-zinc-100 transition-colors hover:text-cyan-400"
+                  className="truncate text-lg font-semibold text-retro-text transition-colors hover:text-retro-primary"
                 >
                   {postUsername}
                 </Link>
               ) : (
-                <p className="truncate text-[15px] font-semibold text-zinc-100">{postUsername}</p>
+                <p className="truncate text-lg font-semibold text-retro-text">{postUsername}</p>
               )}
               {openToWork ? (
-                <span className="inline-flex flex-shrink-0 items-center rounded-lg border border-cyan-400/20 bg-cyan-400/10 px-2 py-0.5 text-[10px] font-medium text-cyan-400">
+                <span className="inline-flex flex-shrink-0 items-center rounded-none border-2 border-retro-primary/50 bg-retro-primary/10 px-2 py-0.5 text-sm font-medium text-retro-primary">
                   Open to Work
                 </span>
               ) : null}
             </div>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-retro-text/60">
               {formatTimestamp(post.created_at)}
-              {post.is_edited ? <span className="ml-1 text-zinc-500">(edited)</span> : null}
+              {post.is_edited ? <span className="ml-1 text-retro-text/60">(edited)</span> : null}
             </p>
           </header>
 
           {building || techStack.length > 0 ? (
             <div className="flex flex-wrap items-center gap-2 px-4">
               {building ? (
-                <span className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-cyan-400/10 px-2 py-0.5 text-[10px] text-cyan-300">
-                  <span className="h-1.5 w-1.5 flex-shrink-0 animate-pulse rounded-full bg-cyan-400" />
+                <span className="inline-flex max-w-full items-center gap-1.5 rounded-none bg-retro-primary/10 px-2 py-0.5 text-sm text-retro-primary">
+                  <span className="h-1.5 w-1.5 flex-shrink-0 animate-pulse rounded-full bg-retro-primary" />
                   <span className="truncate">Building · {building}</span>
                 </span>
               ) : null}
@@ -309,7 +309,7 @@ export default async function PostDetailPage({
             ) : null}
 
             <div className="flex flex-col gap-2 px-4">
-              <p className="text-xs font-medium text-zinc-500">
+              <p className="text-xs font-medium text-retro-text/60">
                 {post.boost_count ?? 0} {(post.boost_count ?? 0) === 1 ? "boost" : "boosts"}
               </p>
 
@@ -317,16 +317,16 @@ export default async function PostDetailPage({
                 post.is_code_block ? (
                   <div className="flex flex-col gap-2">
                     {!post.image_url ? (
-                      <p className="text-[15px] font-semibold text-white">
+                      <p className="text-lg font-semibold text-retro-text">
                         {postUsername}
                       </p>
                     ) : null}
                     <CodeBlock code={post.body} language={post.language} />
                   </div>
                 ) : (
-                  <div className="text-[15px] leading-relaxed text-zinc-100 whitespace-pre-wrap break-words">
+                  <div className="text-lg leading-relaxed text-retro-text whitespace-pre-wrap break-words">
                     {!post.image_url ? (
-                      <span className="mr-2 font-semibold text-white">{postUsername}</span>
+                      <span className="mr-2 font-semibold text-retro-text">{postUsername}</span>
                     ) : null}
                     {parseRichText(post.body)}
                   </div>
@@ -334,8 +334,8 @@ export default async function PostDetailPage({
               ) : null}
 
               {post.caption ? (
-                <p className="text-[15px] leading-relaxed text-zinc-300">
-                  <span className="mr-2 font-semibold text-white">{postUsername}</span>
+                <p className="text-lg leading-relaxed text-retro-text/90">
+                  <span className="mr-2 font-semibold text-retro-text">{postUsername}</span>
                   {parseRichText(post.caption)}
                 </p>
               ) : null}
@@ -372,16 +372,16 @@ export default async function PostDetailPage({
       <ReplyProvider>
         <div className="pt-3">
           <div className="mb-2 flex items-center justify-between px-1">
-            <h2 className="text-xs font-medium text-zinc-500">
+            <h2 className="text-xs font-medium text-retro-text/60">
               Threads
             </h2>
-            <span className="text-xs text-zinc-500">{totalThreads}</span>
+            <span className="text-xs text-retro-text/60">{totalThreads}</span>
           </div>
 
           {topLevelThreads.length === 0 ? (
             <div className="u-empty py-10">
-              <p className="text-[15px] text-zinc-400">No threads yet.</p>
-              <p className="mt-1 text-xs text-zinc-500">Be the first to start the conversation.</p>
+              <p className="text-lg text-retro-text/75">No threads yet.</p>
+              <p className="mt-1 text-xs text-retro-text/60">Be the first to start the conversation.</p>
             </div>
           ) : (
             <ul className="flex flex-col">

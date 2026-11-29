@@ -1,17 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Press_Start_2P, VT323 } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+// Retro Game typography: VT323 for reading copy, Press Start 2P for UI/headings.
+const vt323 = VT323({
+  variable: "--font-vt323",
   subsets: ["latin"],
+  weight: "400",
   display: "swap",
   preload: true,
 });
 
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const pressStart2P = Press_Start_2P({
+  variable: "--font-press-start-2p",
   subsets: ["latin"],
+  weight: "400",
   display: "swap",
   preload: true,
 });
@@ -39,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#1a0b2e",
   colorScheme: "dark",
   // Required for env(safe-area-inset-*) to resolve on iOS.
   viewportFit: "cover",
@@ -53,9 +56,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetBrainsMono.variable} h-full bg-zinc-950 antialiased`}
+      className={`${vt323.variable} ${pressStart2P.variable} h-full bg-retro-bg antialiased`}
     >
-      <body className="safe-area-top min-h-full bg-zinc-950 font-sans text-zinc-100">
+      <body className="safe-area-top min-h-full bg-retro-bg font-sans text-retro-text">
         {children}
       </body>
     </html>

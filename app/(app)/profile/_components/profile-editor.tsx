@@ -16,7 +16,7 @@ function SaveConfigButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-100 px-4 py-3 text-sm font-semibold text-zinc-900 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex w-full items-center justify-center gap-2 rounded-none bg-retro-primary px-4 py-3 text-sm font-semibold text-retro-bg transition-colors hover:bg-retro-primary disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
@@ -55,11 +55,11 @@ export function ProfileEditor({
   }
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-5">
+    <div className="rounded-none border-2 border-retro-border/50 bg-retro-bg p-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-semibold text-zinc-100">Edit profile</p>
-          <p className="mt-1 text-[15px] leading-relaxed text-zinc-500">
+          <p className="text-sm font-semibold text-retro-text">Edit profile</p>
+          <p className="mt-1 text-lg leading-relaxed text-retro-text/60">
             Update the name, location, and about text on your profile.
           </p>
         </div>
@@ -69,7 +69,7 @@ export function ProfileEditor({
             triggerHaptic();
             setIsOpen(true);
           }}
-          className="rounded-lg border border-zinc-700 bg-zinc-800/70 px-3.5 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:bg-zinc-800"
+          className="rounded-none border-2 border-retro-border bg-retro-card px-3.5 py-1.5 text-xs font-medium text-retro-text transition-colors hover:bg-retro-card"
         >
           Edit details
         </button>
@@ -82,7 +82,7 @@ export function ProfileEditor({
       >
         <form action={formAction} className="space-y-4 p-4">
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+            <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
               Name
             </span>
             <input
@@ -91,13 +91,13 @@ export function ProfileEditor({
               required
               defaultValue={initialDisplayName}
               maxLength={64}
-              className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-cyan-400"
+              className="w-full rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-2.5 text-sm text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary"
               placeholder="Your name"
             />
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+            <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
               Location
             </span>
             <input
@@ -105,13 +105,13 @@ export function ProfileEditor({
               name="location"
               defaultValue={initialLocation}
               maxLength={120}
-              className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-cyan-400"
+              className="w-full rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-2.5 text-sm text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary"
               placeholder="San Francisco, CA"
             />
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+            <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
               About
             </span>
             <textarea
@@ -119,17 +119,17 @@ export function ProfileEditor({
               rows={4}
               defaultValue={initialBio}
               maxLength={280}
-              className="w-full resize-y rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-[15px] leading-relaxed text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-cyan-400"
+              className="w-full resize-y rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-2.5 text-lg leading-relaxed text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary"
               placeholder="A short introduction..."
             />
           </label>
 
-          <label className="flex items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-3">
+          <label className="flex items-center justify-between gap-3 rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-3">
             <span>
-              <span className="block text-sm font-medium text-zinc-200">
+              <span className="block text-sm font-medium text-retro-text">
                 Show &ldquo;Open to Work&rdquo; badge
               </span>
-              <span className="mt-0.5 block text-xs text-zinc-500">
+              <span className="mt-0.5 block text-xs text-retro-text/60">
                 Appears beside your name on your profile and in the feed.
               </span>
             </span>
@@ -137,21 +137,21 @@ export function ProfileEditor({
               type="checkbox"
               name="open_to_work"
               defaultChecked={initialOpenToWork}
-              className="h-4 w-4 flex-shrink-0 rounded border-zinc-700 bg-zinc-900 accent-cyan-400"
+              className="h-4 w-4 flex-shrink-0 rounded border-retro-border bg-retro-card accent-retro-primary"
             />
           </label>
 
           {state?.error ? (
             <p
               role="alert"
-              className="rounded-xl border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300"
+              className="rounded-none border-2 border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300"
             >
               {state.error}
             </p>
           ) : null}
 
           {state?.success ? (
-            <p role="status" className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-3 py-2 text-sm text-cyan-300">
+            <p role="status" className="rounded-none border-2 border-retro-primary/50 bg-retro-primary/10 px-3 py-2 text-sm text-retro-primary">
               Profile updated.
             </p>
           ) : null}

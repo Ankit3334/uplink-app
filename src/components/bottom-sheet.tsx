@@ -40,7 +40,7 @@ export function BottomSheet({
   if (!open || typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* 1. THE BLURRY BACKDROP (Sibling 1) */}
       <div
         className="fixed inset-0 z-0 bg-black/60 backdrop-blur-sm transition-opacity"
@@ -53,15 +53,14 @@ export function BottomSheet({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="relative z-50 w-full max-w-lg rounded-t-3xl border-t border-zinc-800 bg-zinc-950 text-white shadow-2xl sm:rounded-3xl max-h-[85vh] overflow-y-auto"
+        className="relative z-50 max-h-[85vh] w-full max-w-2xl overflow-y-auto border-2 border-retro-border bg-retro-card text-retro-text shadow-2xl"
       >
         {/* Drag Handle */}
-        <div className="sticky top-0 z-10 flex justify-center border-b border-zinc-900 bg-zinc-950 pt-3 pb-2">
-          <div className="h-1.5 w-12 rounded-full bg-zinc-800" />
+        <div className="sticky top-0 z-10 flex justify-center border-b border-retro-border/30 bg-retro-bg pt-3 pb-2">
+          <div className="h-1.5 w-12 rounded-full bg-retro-card" />
         </div>
 
-        {/* Extra bottom padding keeps fields and Save clear of nav / keyboard. */}
-        <div className="bg-zinc-950 p-6 pb-24">{children}</div>
+        <div className="bg-retro-card p-6">{children}</div>
       </div>
     </div>,
     document.body,

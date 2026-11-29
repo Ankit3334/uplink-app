@@ -32,14 +32,14 @@ import { triggerHaptic } from "@/src/lib/utils";
 const initialState: ProfessionalState = {};
 
 const fieldClass =
-  "w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-cyan-400";
+  "w-full rounded-none border-2 border-retro-border/50 bg-retro-bg px-3 py-2.5 text-sm text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary";
 
 function AddButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800/70 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:bg-zinc-800"
+      className="inline-flex items-center gap-1.5 rounded-none border-2 border-retro-border bg-retro-card px-3 py-1.5 text-xs font-medium text-retro-text transition-colors hover:bg-retro-card"
     >
       <Plus size={13} strokeWidth={2.2} />
       Add
@@ -54,7 +54,7 @@ function SaveButton({ label }: { label: string }) {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-100 px-4 py-3 text-sm font-semibold text-zinc-900 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex w-full items-center justify-center gap-2 rounded-none bg-retro-primary px-4 py-3 text-sm font-semibold text-retro-bg transition-colors hover:bg-retro-primary disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? <Loader2 size={15} className="animate-spin" /> : null}
       {pending ? "Saving..." : label}
@@ -67,7 +67,7 @@ function FormError({ message }: { message?: string }) {
   return (
     <p
       role="alert"
-      className="rounded-xl border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300"
+      className="rounded-none border-2 border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300"
     >
       {message}
     </p>
@@ -92,7 +92,7 @@ function ExperienceForm({
     <form action={formAction} className="space-y-4 p-4">
       <input type="hidden" name="id" value={item?.id ?? ""} />
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+        <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
           Job title
         </span>
         <input
@@ -105,7 +105,7 @@ function ExperienceForm({
         />
       </label>
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+        <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
           Company
         </span>
         <input
@@ -119,7 +119,7 @@ function ExperienceForm({
       </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+          <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
             Start date
           </span>
           <input
@@ -130,7 +130,7 @@ function ExperienceForm({
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+          <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
             End date
           </span>
           <input
@@ -142,18 +142,18 @@ function ExperienceForm({
           />
         </label>
       </div>
-      <label className="flex items-center gap-2 text-sm text-zinc-300">
+      <label className="flex items-center gap-2 text-sm text-retro-text/90">
         <input
           name="is_current"
           type="checkbox"
           checked={isCurrent}
           onChange={(event) => setIsCurrent(event.target.checked)}
-          className="h-4 w-4 rounded border-zinc-700 bg-zinc-950 accent-cyan-400"
+          className="h-4 w-4 rounded border-retro-border bg-retro-bg accent-retro-primary"
         />
         I currently work here
       </label>
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+        <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
           Description
         </span>
         <textarea
@@ -188,7 +188,7 @@ function EducationForm({
     <form action={formAction} className="space-y-4 p-4">
       <input type="hidden" name="id" value={item?.id ?? ""} />
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+        <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
           School
         </span>
         <input
@@ -202,7 +202,7 @@ function EducationForm({
       </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+          <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
             Degree
           </span>
           <input
@@ -214,7 +214,7 @@ function EducationForm({
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+          <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
             Field of study
           </span>
           <input
@@ -228,7 +228,7 @@ function EducationForm({
       </div>
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+          <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
             Start year
           </span>
           <input
@@ -241,7 +241,7 @@ function EducationForm({
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+          <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
             End year
           </span>
           <input
@@ -270,7 +270,7 @@ function SkillForm({ onDone }: { onDone: () => void }) {
   return (
     <form action={formAction} className="space-y-4 p-4">
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-zinc-300">
+        <span className="mb-1.5 block text-sm font-medium text-retro-text/90">
           Skills
         </span>
         <input
@@ -280,7 +280,7 @@ function SkillForm({ onDone }: { onDone: () => void }) {
           placeholder="TypeScript, React, PostgreSQL"
           className={fieldClass}
         />
-        <span className="mt-2 block text-xs text-zinc-500">
+        <span className="mt-2 block text-xs text-retro-text/60">
           Separate multiple skills with commas. Up to 10 at a time.
         </span>
       </label>
@@ -345,7 +345,7 @@ export function ProfessionalManager({
       {deleteError ? (
         <p
           role="alert"
-          className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+          className="rounded-none border-2 border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-300"
         >
           {deleteError}
         </p>

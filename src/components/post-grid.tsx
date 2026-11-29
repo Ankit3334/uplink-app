@@ -21,7 +21,7 @@ function DeleteGridButton() {
       aria-label="Delete transmission"
       title="Delete transmission"
       disabled={pending}
-      className="flex h-7 w-7 items-center justify-center border border-zinc-700 bg-zinc-900 text-zinc-300 transition-colors hover:border-zinc-600 hover:text-zinc-100 focus-visible:border-cyan-400 focus-visible:text-cyan-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex h-7 w-7 items-center justify-center border-2 border-retro-border bg-retro-card text-retro-text/90 transition-colors hover:border-retro-border hover:text-retro-text focus-visible:border-retro-primary focus-visible:text-retro-primary focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <Loader2 size={13} strokeWidth={1.8} className="animate-spin" />
@@ -53,7 +53,7 @@ export function PostGrid({
     <div className="grid grid-cols-3 gap-2">
       {posts.map((post, index) => (
         <FadeIn key={post.id} delay={index * 0.03}>
-          <div className="relative aspect-square border border-zinc-800 bg-zinc-900">
+          <div className="relative aspect-square border-2 border-retro-border/50 bg-retro-card">
             <Link href={`/post/${post.id}`} className="block h-full w-full transition-opacity duration-200 ease-out hover:opacity-90">
               {post.image_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -64,8 +64,8 @@ export function PostGrid({
                   loading="lazy"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-zinc-950 p-2">
-                  <p className="line-clamp-4 text-center text-[10px] leading-relaxed text-zinc-300">
+                <div className="flex h-full w-full items-center justify-center bg-retro-bg p-2">
+                  <p className="line-clamp-4 text-center text-sm leading-relaxed text-retro-text/90">
                     {post.body || post.caption || "TEXT"}
                   </p>
                 </div>
