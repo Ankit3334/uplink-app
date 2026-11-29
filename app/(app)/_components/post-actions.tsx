@@ -31,7 +31,7 @@ import { triggerHaptic } from "@/src/lib/utils";
 const initialEditState: EditPostState = {};
 
 const iconButtonClass =
-  "flex items-center justify-center bg-parchment border-2 border-wood/50 rounded-none p-1.5 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/50";
+  "flex items-center justify-center border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] rounded-xl p-1.5 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/50";
 
 const inactiveIconClass = "text-ink/75 hover:bg-parchment hover:text-ink";
 
@@ -333,13 +333,13 @@ export function PostActions({
             {menuOpen ? (
               <div
                 role="menu"
-                className="absolute bottom-full right-0 z-30 mb-1 w-48 border-2 border-wood/50 bg-parchment p-1 shadow-lg shadow-black/40"
+                className="rounded-3xl absolute bottom-full right-0 z-30 mb-1 w-48 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-1 shadow-lg shadow-black/40"
               >
                 <button
                   type="button"
                   role="menuitem"
                   onClick={onTogglePin}
-                  className="flex w-full items-center gap-2 rounded-none px-2.5 py-2 text-left text-xl text-ink/90 transition-colors hover:bg-parchment hover:text-ink focus-visible:bg-parchment focus-visible:text-ink focus-visible:outline-none"
+                  className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xl text-ink/90 transition-colors hover:bg-parchment hover:text-ink focus-visible:bg-parchment focus-visible:text-ink focus-visible:outline-none"
                 >
                   <Pin
                     size={13}
@@ -375,14 +375,14 @@ export function PostActions({
               name="body"
               defaultValue={initialBody}
               rows={5}
-              className="w-full resize-y rounded-none border-2 border-wood/50 bg-parchment px-3 py-2.5 text-xl leading-relaxed text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
+              className="w-full resize-y rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-2.5 text-xl leading-relaxed text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
               placeholder="Update your post..."
             />
           </label>
           {editState?.error ? (
             <p
               role="alert"
-              className="rounded-none border-2 border-red-700 bg-red-100 px-3 py-2 text-xl text-red-700"
+              className="rounded-xl border-2 border-red-700 bg-red-100 px-3 py-2 text-xl text-red-700"
             >
               {editState.error}
             </p>
@@ -391,7 +391,7 @@ export function PostActions({
             <button
               type="button"
               onClick={() => setEditing(false)}
-              className="rounded-none border-2 border-wood px-4 py-2 text-xl font-medium text-ink/90 transition-colors hover:bg-parchment"
+              className="rounded-xl border-2 border-wood px-4 py-2 text-xl font-medium text-ink/90 transition-colors hover:bg-parchment"
             >
               <span className="inline-flex items-center gap-1.5">
                 <X size={13} /> Cancel
@@ -401,7 +401,7 @@ export function PostActions({
               type="submit"
               onClick={triggerHaptic}
               disabled={editPending}
-              className="rounded-none bg-gold px-4 py-2 text-xl font-semibold text-parchment transition-colors hover:bg-gold disabled:opacity-50"
+              className="rounded-xl bg-gold px-4 py-2 text-xl font-semibold text-parchment transition-colors hover:bg-gold disabled:opacity-50"
             >
               {editPending ? "Saving..." : "Save"}
             </button>

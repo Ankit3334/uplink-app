@@ -22,7 +22,7 @@ export function TechStackBadges({
         <span
           key={`${tech}-${index}`}
           className={cn(
-            "rounded-none border-2 border-wood bg-parchment text-ink/90",
+            "rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/90",
             compact ? "px-2 py-0.5 text-xl" : "px-3 py-1 text-xl",
           )}
         >
@@ -30,7 +30,7 @@ export function TechStackBadges({
         </span>
       ))}
       {overflow > 0 ? (
-        <span className="rounded-none border-2 border-wood bg-parchment px-2 py-0.5 font-retro text-xl text-ink/75">
+        <span className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-2 py-0.5 font-retro text-xl text-ink/75">
           +{overflow}
         </span>
       ) : null}

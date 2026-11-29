@@ -60,7 +60,7 @@ export function PostImage({
             role="dialog"
             aria-modal="true"
             aria-label="Image preview"
-            className="relative z-[70] max-h-[85vh] w-full max-w-4xl overflow-y-auto border-2 border-wood bg-parchment text-ink shadow-2xl"
+            className="rounded-3xl relative z-[70] max-h-[85vh] w-full max-w-4xl overflow-y-auto border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink shadow-2xl"
           >
             {/* Drag Handle */}
             <div className="sticky top-0 z-10 flex justify-center border-b border-wood/30 bg-parchment pt-3 pb-2">
@@ -74,7 +74,7 @@ export function PostImage({
                 <img
                   src={src}
                   alt={alt}
-                  className="mx-auto max-h-[70vh] w-auto max-w-full rounded-none object-contain"
+                  className="mx-auto max-h-[70vh] w-auto max-w-full rounded-xl object-contain"
                 />
               </div>
             </div>

@@ -52,7 +52,7 @@ function StatCard({
   hint?: string;
 }) {
   return (
-    <div className="rounded-none border-2 border-wood/50 bg-parchment p-6">
+    <div className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-6">
       <div className="flex items-center gap-2 text-ink/60">
         <Icon size={14} strokeWidth={1.8} />
         <p className="text-xl font-medium uppercase tracking-[0.14em]">
@@ -159,7 +159,7 @@ export default async function ProfilePage() {
             href="/settings"
             aria-label="Settings"
             title="Settings"
-            className="flex h-10 w-10 items-center justify-center border-2 border-wood bg-parchment text-ink/75 transition-colors hover:border-wood hover:text-ink focus-visible:border-wood focus-visible:text-ink focus-visible:outline-none"
+            className="rounded-full flex h-10 w-10 items-center justify-center border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/75 transition-colors hover:border-wood hover:text-ink focus-visible:border-wood focus-visible:text-ink focus-visible:outline-none"
           >
             <Settings size={18} strokeWidth={1.8} />
           </Link>
@@ -219,13 +219,13 @@ export default async function ProfilePage() {
           icon={FileText}
           hint={`${totalBoosts} boosts received`}
         />
-        <div className="relative overflow-hidden rounded-none border-2 border-wood/50 bg-parchment p-6">
+        <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-6">
           <p className="flex items-center gap-2 text-xl font-medium uppercase tracking-[0.14em] text-ink/60">
             <Sparkles size={14} strokeWidth={1.8} />
             Status
           </p>
           <div className="mt-3">
-            <span className="inline-flex items-center rounded-none border-2 border-wood/50 bg-gold/10 px-2.5 py-1 text-xl font-medium text-ink">
+            <span className="inline-flex items-center rounded-xl border-2 border-wood/50 bg-gold/10 px-2.5 py-1 text-xl font-medium text-ink">
               Pro Node
             </span>
           </div>

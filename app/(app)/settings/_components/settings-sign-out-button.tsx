@@ -12,7 +12,7 @@ export function SettingsSignOutButton() {
       disabled={pending}
       className="flex w-full items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-parchment disabled:cursor-not-allowed disabled:opacity-60"
     >
-      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-none border-2 border-wood/50 bg-parchment text-ink/75">
+      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/75">
         {pending ? (
           <Loader2 size={16} className="animate-spin" />
         ) : (

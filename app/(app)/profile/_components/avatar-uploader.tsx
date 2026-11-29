@@ -15,7 +15,7 @@ function UploadButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 border-2 border-wood bg-parchment px-4 py-3 text-xl font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:border-wood hover:bg-parchment focus-visible:border-wood focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+      className="rounded-xl flex w-full items-center justify-center gap-2 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-4 py-3 text-xl font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:border-wood hover:bg-parchment focus-visible:border-wood focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
@@ -63,7 +63,7 @@ function AvatarForm({
       <div className="flex flex-wrap gap-2">
         <label
           htmlFor="avatar"
-          className="inline-flex cursor-pointer items-center justify-center border-2 border-wood bg-parchment px-3 py-2 font-retro text-xl uppercase tracking-[0.18em] text-ink/90 transition-colors hover:border-wood hover:text-ink"
+          className="rounded-xl inline-flex cursor-pointer items-center justify-center border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-2 font-retro text-xl uppercase tracking-[0.18em] text-ink/90 transition-colors hover:border-wood hover:text-ink"
         >
           {shown ? "CHANGE NODE ICON" : "UPLOAD AVATAR"}
         </label>
@@ -74,14 +74,14 @@ function AvatarForm({
       {state?.error ? (
         <div
           role="alert"
-          className="border-2 border-wood bg-parchment px-3 py-2 font-retro text-xl uppercase tracking-[0.08em] text-ink/90"
+          className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-2 font-retro text-xl uppercase tracking-[0.08em] text-ink/90"
         >
           {state.error}
         </div>
       ) : null}
 
       {state?.success ? (
-        <div role="status" className="border-2 border-wood bg-parchment px-3 py-2 font-retro text-xl uppercase tracking-[0.08em] text-ink/90">
+        <div role="status" className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-2 font-retro text-xl uppercase tracking-[0.08em] text-ink/90">
           Avatar updated.
         </div>
       ) : null}
@@ -98,12 +98,12 @@ export function AvatarUploader({
   const currentAvatarUrl = state?.avatarUrl ?? initialAvatarUrl;
 
   return (
-    <div className="rounded-none border-2 border-wood/50 bg-parchment p-5">
+    <div className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-5">
       <p className="font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
         Node Icon
       </p>
       <div className="mt-4 flex items-start gap-4">
-        <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden border-2 border-wood/50 bg-parchment text-ink/60">
+        <div className="rounded-full flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/60">
           {currentAvatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img

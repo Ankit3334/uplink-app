@@ -32,14 +32,14 @@ import { triggerHaptic } from "@/src/lib/utils";
 const initialState: ProfessionalState = {};
 
 const fieldClass =
-  "w-full rounded-none border-2 border-wood/50 bg-parchment px-3 py-2.5 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood";
+  "w-full rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-2.5 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood";
 
 function AddButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 rounded-none border-2 border-wood bg-parchment px-3 py-1.5 text-xl font-medium text-ink transition-colors hover:bg-parchment"
+      className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-1.5 text-xl font-medium text-ink transition-colors hover:bg-parchment"
     >
       <Plus size={13} strokeWidth={2.2} />
       Add
@@ -54,7 +54,7 @@ function SaveButton({ label }: { label: string }) {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 rounded-none bg-gold px-4 py-3 text-xl font-semibold text-parchment transition-colors hover:bg-gold disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-4 py-3 text-xl font-semibold text-parchment transition-colors hover:bg-gold disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? <Loader2 size={15} className="animate-spin" /> : null}
       {pending ? "Saving..." : label}
@@ -67,7 +67,7 @@ function FormError({ message }: { message?: string }) {
   return (
     <p
       role="alert"
-      className="rounded-none border-2 border-red-700 bg-red-100 px-3 py-2 text-xl text-red-700"
+      className="rounded-xl border-2 border-red-700 bg-red-100 px-3 py-2 text-xl text-red-700"
     >
       {message}
     </p>
@@ -345,7 +345,7 @@ export function ProfessionalManager({
       {deleteError ? (
         <p
           role="alert"
-          className="rounded-none border-2 border-red-700 bg-red-100 px-4 py-3 text-xl text-red-700"
+          className="rounded-xl border-2 border-red-700 bg-red-100 px-4 py-3 text-xl text-red-700"
         >
           {deleteError}
         </p>

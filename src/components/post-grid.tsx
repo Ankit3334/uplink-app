@@ -21,7 +21,7 @@ function DeleteGridButton() {
       aria-label="Delete transmission"
       title="Delete transmission"
       disabled={pending}
-      className="flex h-7 w-7 items-center justify-center border-2 border-wood bg-parchment text-ink/90 transition-colors hover:border-wood hover:text-ink focus-visible:border-wood focus-visible:text-ink focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+      className="rounded-full flex h-7 w-7 items-center justify-center border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/90 transition-colors hover:border-wood hover:text-ink focus-visible:border-wood focus-visible:text-ink focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <Loader2 size={13} strokeWidth={1.8} className="animate-spin" />
@@ -53,14 +53,14 @@ export function PostGrid({
     <div className="grid grid-cols-3 gap-2">
       {posts.map((post, index) => (
         <FadeIn key={post.id} delay={index * 0.03}>
-          <div className="relative aspect-square border-2 border-wood/50 bg-parchment">
+          <div className="rounded-3xl relative aspect-square border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8]">
             <Link href={`/post/${post.id}`} className="block h-full w-full transition-opacity duration-200 ease-out hover:opacity-90">
               {post.image_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={post.image_url}
                   alt={post.caption ? post.caption : "Transmission"}
-                  className="h-full w-full rounded-none object-cover"
+                  className="h-full w-full rounded-3xl object-cover"
                   loading="lazy"
                 />
               ) : (

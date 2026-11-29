@@ -54,7 +54,7 @@ export function UserSearch() {
 
   return (
     <div ref={containerRef} className="relative">
-      <div className="flex items-center border-2 border-wood/50 bg-parchment px-3 py-2.5 focus-within:border-wood">
+      <div className="rounded-xl flex items-center border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-2.5 focus-within:border-wood">
         <Search size={16} className="mr-2 flex-shrink-0 text-ink/60" />
         <input
           type="text"
@@ -69,7 +69,7 @@ export function UserSearch() {
       </div>
 
       {open ? (
-        <div className="absolute left-0 right-0 top-full z-30 mt-1 border-2 border-wood/50 bg-parchment">
+        <div className="rounded-xl absolute left-0 right-0 top-full z-30 mt-1 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8]">
           {loading ? (
             <div className="px-3 py-3 font-retro text-xl uppercase tracking-[0.12em] text-ink/60">
               Scanning nodes...
@@ -87,7 +87,7 @@ export function UserSearch() {
                     onClick={() => setOpen(false)}
                     className="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-parchment"
                   >
-                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center border-2 border-wood/50 bg-parchment text-ink/75">
+                    <div className="rounded-full flex h-8 w-8 flex-shrink-0 items-center justify-center border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/75">
                       {u.avatar_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img

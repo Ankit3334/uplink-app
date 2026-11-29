@@ -56,9 +56,9 @@ export const FeedPostCard = memo(function FeedPostCard({
 
   return (
     <FadeIn delay={animationDelay}>
-      <article className="flex h-full flex-col gap-4 border-2 border-wood/50 bg-parchment p-4">
+      <article className="rounded-3xl flex h-full flex-col gap-4 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4">
         <header className="flex items-center gap-3">
-          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-wood/50 bg-parchment text-ink/75">
+          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/75">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -84,7 +84,7 @@ export const FeedPostCard = memo(function FeedPostCard({
               </p>
             )}
             {openToWork ? (
-              <span className="inline-flex flex-shrink-0 items-center rounded-none border-2 border-wood/50 bg-gold/10 px-2 py-0.5 text-xl font-medium text-ink">
+              <span className="inline-flex flex-shrink-0 items-center rounded-xl border-2 border-wood/50 bg-gold/10 px-2 py-0.5 text-xl font-medium text-ink">
                 Open to Work
               </span>
             ) : null}
@@ -100,7 +100,7 @@ export const FeedPostCard = memo(function FeedPostCard({
         {building || techStack.length > 0 ? (
           <div className="flex flex-wrap items-center gap-2">
             {building ? (
-              <span className="inline-flex max-w-full items-center gap-1.5 rounded-none bg-gold/10 px-2 py-0.5 text-xl text-ink">
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-xl bg-gold/10 px-2 py-0.5 text-xl text-ink">
                 <span className="h-1.5 w-1.5 flex-shrink-0 animate-pulse rounded-full bg-gold" />
                 <span className="truncate">Building · {building}</span>
               </span>
@@ -198,19 +198,19 @@ function FeedLoadingRows() {
         <article
           key={index}
           aria-hidden="true"
-          className="h-full border-2 border-wood/50 bg-parchment p-4"
+          className="rounded-3xl h-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4"
         >
           <div className="flex items-center gap-3">
             <div className="h-9 w-9 flex-shrink-0 animate-pulse rounded-full bg-parchment" />
-            <div className="h-3 w-24 animate-pulse rounded-none bg-parchment" />
-            <div className="ml-auto h-3 w-20 animate-pulse rounded-none bg-parchment" />
+            <div className="h-3 w-24 animate-pulse rounded-full bg-parchment" />
+            <div className="ml-auto h-3 w-20 animate-pulse rounded-full bg-parchment" />
           </div>
           <div className="px-4 pt-4">
-            <div className="mb-4 h-24 animate-pulse rounded-none bg-parchment" />
-            <div className="h-3 w-20 animate-pulse rounded-none bg-parchment" />
+            <div className="mb-4 h-24 animate-pulse rounded-full bg-parchment" />
+            <div className="h-3 w-20 animate-pulse rounded-full bg-parchment" />
           </div>
           <div className="px-4 pt-4">
-            <div className="h-8 w-32 animate-pulse rounded-none bg-parchment" />
+            <div className="h-8 w-32 animate-pulse rounded-full bg-parchment" />
           </div>
         </article>
       ))}
@@ -288,7 +288,7 @@ export function FeedList({
               setError(null);
               loadMore();
             }}
-            className="flex-shrink-0 rounded-none border-2 border-wood/50 bg-parchment px-2.5 py-1 text-xl font-medium text-ink/90 transition-colors hover:border-wood/60 hover:text-ink"
+            className="flex-shrink-0 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-2.5 py-1 text-xl font-medium text-ink/90 transition-colors hover:border-wood/60 hover:text-ink"
           >
             Retry
           </button>

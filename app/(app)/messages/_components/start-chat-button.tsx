@@ -7,10 +7,10 @@ import { getOrCreateRoom } from "@/app/actions/messages";
 import { triggerHaptic } from "@/src/lib/utils";
 
 const fullButton =
-  "inline-flex min-w-[132px] items-center justify-center gap-2 rounded-none border-2 border-wood bg-transparent px-5 py-2.5 text-xl font-medium text-ink transition-colors hover:border-wood hover:bg-parchment disabled:cursor-not-allowed disabled:opacity-70";
+  "inline-flex min-w-[132px] items-center justify-center gap-2 rounded-xl border-2 border-wood bg-transparent px-5 py-2.5 text-xl font-medium text-ink transition-colors hover:border-wood hover:bg-parchment disabled:cursor-not-allowed disabled:opacity-70";
 
 const compactButton =
-  "inline-flex flex-shrink-0 items-center justify-center gap-1.5 rounded-none border-2 border-wood px-3 py-1.5 text-xl font-medium text-ink/90 transition-colors hover:border-wood/60 hover:bg-parchment hover:text-ink disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex flex-shrink-0 items-center justify-center gap-1.5 rounded-xl border-2 border-wood px-3 py-1.5 text-xl font-medium text-ink/90 transition-colors hover:border-wood/60 hover:bg-parchment hover:text-ink disabled:cursor-not-allowed disabled:opacity-60";
 
 /** Opens (or lazily creates) the DM room, then navigates straight into it. */
 export function StartChatButton({

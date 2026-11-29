@@ -28,7 +28,7 @@ function SettingsRow({
 }) {
   const inner = (
     <>
-      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-none border-2 border-wood/50 bg-parchment text-ink/75">
+      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/75">
         <Icon size={16} strokeWidth={1.8} />
       </span>
       <span className="min-w-0 flex-1">
@@ -36,7 +36,7 @@ function SettingsRow({
         <span className="mt-0.5 block text-xl text-ink/75">{description}</span>
       </span>
       {badge ? (
-        <span className="flex-shrink-0 rounded-none border-2 border-wood/50 bg-parchment px-2 py-0.5 text-xl font-medium uppercase tracking-wider text-ink/60">
+        <span className="flex-shrink-0 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-2 py-0.5 text-xl font-medium uppercase tracking-wider text-ink/60">
           {badge}
         </span>
       ) : (
@@ -81,7 +81,7 @@ export default async function SettingsPage() {
 
       <div>
         <p className="eyebrow mb-2 px-1">Account</p>
-        <div className="divide-y divide-wood/50 overflow-hidden rounded-none border-2 border-wood/50 bg-parchment">
+        <div className="divide-y divide-wood/50 overflow-hidden rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8]">
           <SettingsRow
             icon={UserRound}
             label="Edit Profile"
@@ -117,7 +117,7 @@ export default async function SettingsPage() {
 
       <div>
         <p className="eyebrow mb-2 px-1">Session</p>
-        <div className="divide-y divide-wood/50 overflow-hidden rounded-none border-2 border-wood/50 bg-parchment">
+        <div className="divide-y divide-wood/50 overflow-hidden rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8]">
           <form action={signOut}>
             <SettingsSignOutButton />
           </form>

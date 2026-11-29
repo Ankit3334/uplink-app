@@ -25,7 +25,7 @@ function SubmitButton({ mode }: { mode: Mode }) {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-none border-2 border-wood bg-parchment px-4 py-3.5 text-xl font-bold uppercase tracking-[0.2em] transition-all duration-200 ease-out hover:border-wood hover:bg-parchment focus-visible:border-wood focus-visible:outline-none active:border-wood disabled:cursor-not-allowed disabled:opacity-60"
+      className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-4 py-3.5 text-xl font-bold uppercase tracking-[0.2em] transition-all duration-200 ease-out hover:border-wood hover:bg-parchment focus-visible:border-wood focus-visible:outline-none active:border-wood disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
@@ -51,7 +51,7 @@ function ModeToggle({
     { key: "image", label: "[ IMAGE ]" },
   ];
   return (
-    <div className="grid grid-cols-2 rounded-none border-2 border-wood/50 bg-parchment p-1">
+    <div className="grid grid-cols-2 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-1">
       {tabs.map((tab) => {
         const active = mode === tab.key;
         return (
@@ -61,8 +61,8 @@ function ModeToggle({
             onClick={() => onChange(tab.key)}
             className={
               active
-                ? "rounded-none bg-parchment px-3 py-2.5 font-retro text-xl font-bold uppercase tracking-[0.2em] text-ink transition-all duration-200 ease-out"
-                : "rounded-none px-3 py-2.5 font-retro text-xl uppercase tracking-[0.2em] text-ink/60 transition-all duration-200 ease-out hover:text-ink"
+                ? "rounded-xl bg-parchment px-3 py-2.5 font-retro text-xl font-bold uppercase tracking-[0.2em] text-ink transition-all duration-200 ease-out"
+                : "rounded-xl px-3 py-2.5 font-retro text-xl uppercase tracking-[0.2em] text-ink/60 transition-all duration-200 ease-out hover:text-ink"
             }
           >
             {tab.label}
@@ -110,7 +110,7 @@ function ImageUploadForm() {
   }
 
   return (
-    <div className="rounded-none border-2 border-wood/50 bg-parchment p-4">
+    <div className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4">
       <div className="mb-4 border-b border-wood/50 pb-3">
         <p className="font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
           System Transmission // Image Payload
@@ -130,7 +130,7 @@ function ImageUploadForm() {
             htmlFor="image"
             onDrop={onDrop}
             onDragOver={(e) => e.preventDefault()}
-            className="group relative flex min-h-60 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-none border-2 border-dashed border-wood bg-parchment p-4 text-center transition-all duration-200 ease-out hover:border-wood hover:bg-parchment"
+            className="group relative flex min-h-60 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-3xl border-2 border-dashed border-wood bg-parchment p-4 text-center transition-all duration-200 ease-out hover:border-wood hover:bg-parchment"
           >
             {previewUrl ? (
               <>
@@ -195,7 +195,7 @@ function ImageUploadForm() {
         {state?.error ? (
           <div
             role="alert"
-            className="rounded-none border-2 border-red-700 bg-red-50 px-3 py-3 font-retro text-xl text-red-700"
+            className="rounded-xl border-2 border-red-700 bg-red-50 px-3 py-3 font-retro text-xl text-red-700"
           >
             {state.error}
           </div>
@@ -307,7 +307,7 @@ function TextUploadForm() {
   };
 
   return (
-    <div className="rounded-none border-2 border-wood/50 bg-parchment p-4">
+    <div className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4">
       <div className="mb-4 border-b border-wood/50 pb-3">
         <p className="font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
           System Transmission // Text Payload
@@ -346,7 +346,7 @@ function TextUploadForm() {
                   }}
                   aria-pressed={active}
                   className={cn(
-                    "rounded-none border px-3 py-1.5 text-xl font-medium transition-colors",
+                    "rounded-xl border px-3 py-1.5 text-xl font-medium transition-colors",
                     active
                       ? "border-wood/60 bg-gold/10 text-ink"
                       : "border-wood/50 bg-parchment text-ink/75 hover:border-wood hover:text-ink",
@@ -365,14 +365,14 @@ function TextUploadForm() {
               <Type size={12} /> &gt; Text_Payload
             </span>
             <div className="flex flex-wrap items-center justify-end gap-2">
-              <span className="flex items-center gap-1 rounded-none border-2 border-wood/50 bg-parchment p-1">
+              <span className="flex items-center gap-1 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-1">
                 <button
                   type="button"
                   onClick={enableCodeBlock}
                   aria-pressed={isCodeBlock}
                   title="Wrap selection in a code block"
                   className={cn(
-                    "rounded-none px-2 py-1 font-retro text-xl transition-colors",
+                    "rounded-xl px-2 py-1 font-retro text-xl transition-colors",
                     isCodeBlock
                       ? "bg-gold text-parchment"
                       : "text-ink/90 hover:bg-parchment",
@@ -386,7 +386,7 @@ function TextUploadForm() {
                       aria-label="Code language"
                       value={language}
                       onChange={(event) => changeLanguage(event.target.value)}
-                      className="rounded-none border-2 border-wood/50 bg-parchment px-1.5 py-1 font-retro text-xl text-ink/90 outline-none focus:border-wood"
+                      className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-1.5 py-1 font-retro text-xl text-ink/90 outline-none focus:border-wood"
                     >
                       {CODE_LANGUAGES.map((lang) => (
                         <option key={lang} value={lang}>
@@ -397,7 +397,7 @@ function TextUploadForm() {
                     <button
                       type="button"
                       onClick={disableCodeBlock}
-                      className="rounded-none px-2 py-1 font-retro text-xl uppercase tracking-[0.1em] text-ink/75 transition-colors hover:text-ink"
+                      className="rounded-xl px-2 py-1 font-retro text-xl uppercase tracking-[0.1em] text-ink/75 transition-colors hover:text-ink"
                     >
                       Plain
                     </button>
@@ -410,7 +410,7 @@ function TextUploadForm() {
                 aria-pressed={pollEnabled}
                 title="Add a poll"
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-none border px-2 py-1.5 font-retro text-xl uppercase tracking-[0.15em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/50",
+                  "inline-flex items-center gap-1.5 rounded-xl border px-2 py-1.5 font-retro text-xl uppercase tracking-[0.15em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/50",
                   pollEnabled
                     ? "border-wood/60 bg-gold/10 text-ink"
                     : "border-wood/50 bg-parchment text-ink/75 hover:border-wood hover:text-ink",
@@ -435,13 +435,13 @@ function TextUploadForm() {
             className={cn(
               "w-full resize-y border-0 bg-transparent px-0 py-2 text-xl leading-relaxed text-ink outline-none transition-all duration-200 ease-out placeholder:text-ink/60 focus:ring-0",
               isCodeBlock &&
-                "rounded-none border-2 border-wood/50 bg-parchment px-3 py-3 font-retro text-xl",
+                "rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-3 font-retro text-xl",
             )}
           />
         </div>
 
         {pollEnabled ? (
-          <div className="space-y-2 rounded-none border-2 border-wood/50 bg-parchment p-3">
+          <div className="space-y-2 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-3">
             <input type="hidden" name="poll_enabled" value="true" />
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="font-retro text-xl uppercase tracking-[0.2em] text-ink">
@@ -474,7 +474,7 @@ function TextUploadForm() {
                   <button
                     type="button"
                     onClick={() => removePollOption(index)}
-                    className="flex-shrink-0 rounded-none border-2 border-wood/50 px-2 py-1 text-xl text-ink/60 transition-colors hover:border-wood hover:text-ink"
+                    className="flex-shrink-0 rounded-xl border-2 border-wood/50 px-2 py-1 text-xl text-ink/60 transition-colors hover:border-wood hover:text-ink"
                   >
                     Remove
                   </button>
@@ -486,7 +486,7 @@ function TextUploadForm() {
               <button
                 type="button"
                 onClick={addPollOption}
-                className="rounded-none border-2 border-dashed border-wood/50 px-3 py-1.5 text-xl text-ink/75 transition-colors hover:border-wood/50 hover:text-ink"
+                className="rounded-xl border-2 border-dashed border-wood/50 px-3 py-1.5 text-xl text-ink/75 transition-colors hover:border-wood/50 hover:text-ink"
               >
                 + Add option
               </button>
@@ -511,7 +511,7 @@ function TextUploadForm() {
         {state?.error ? (
           <div
             role="alert"
-            className="rounded-none border-2 border-red-700 bg-red-50 px-3 py-3 font-retro text-xl text-red-700"
+            className="rounded-xl border-2 border-red-700 bg-red-50 px-3 py-3 font-retro text-xl text-red-700"
           >
             {state.error}
           </div>
@@ -545,7 +545,7 @@ export function UploadClient() {
             triggerHaptic();
             setOptionsOpen(true);
           }}
-          className="border-2 border-wood/50 bg-parchment px-3 py-2 font-retro text-xl uppercase tracking-[0.15em] text-ink/90 transition-colors hover:border-wood hover:text-ink"
+          className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-2 font-retro text-xl uppercase tracking-[0.15em] text-ink/90 transition-colors hover:border-wood hover:text-ink"
         >
           Upload options
         </button>

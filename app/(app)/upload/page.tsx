@@ -3,7 +3,7 @@ import { UploadClient } from "./_components/upload-client";
 export default function UplinkPage() {
   return (
     <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-8 animate-fade-in-up">
-      <header className="rounded-none border-2 border-wood/50 bg-parchment p-4">
+      <header className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4">
         <p className="eyebrow">
           Channel // 03
         </p>

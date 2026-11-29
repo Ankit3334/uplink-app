@@ -17,7 +17,7 @@ function PostButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="inline-flex h-10 flex-shrink-0 items-center justify-center rounded-none border-2 border-wood/30 bg-gold/10 px-4 text-xl font-semibold text-ink transition-colors hover:border-wood/50 hover:bg-gold/20 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
+      className="inline-flex h-10 flex-shrink-0 items-center justify-center rounded-full border-2 border-wood/30 bg-gold/10 px-4 text-xl font-semibold text-ink transition-colors hover:border-wood/50 hover:bg-gold/20 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
     >
       {pending ? "Posting" : "Post"}
     </button>
@@ -73,7 +73,7 @@ export function ThreadComposer({ postId }: { postId: string }) {
               type="button"
               onClick={cancelReply}
               aria-label="Cancel reply"
-              className="ml-auto inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-none text-ink/60 transition-colors hover:bg-parchment hover:text-ink"
+              className="ml-auto inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-ink/60 transition-colors hover:bg-parchment hover:text-ink"
             >
               <X size={12} />
             </button>

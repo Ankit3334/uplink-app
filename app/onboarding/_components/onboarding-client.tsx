@@ -16,7 +16,7 @@ function CommitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="mt-2 flex w-full items-center justify-center gap-2 border-2 border-wood bg-parchment px-4 py-3.5 text-xl font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:border-wood hover:bg-parchment focus-visible:border-wood focus-visible:outline-none active:border-wood disabled:cursor-not-allowed disabled:opacity-50"
+      className="rounded-xl mt-2 flex w-full items-center justify-center gap-2 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-4 py-3.5 text-xl font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:border-wood hover:bg-parchment focus-visible:border-wood focus-visible:outline-none active:border-wood disabled:cursor-not-allowed disabled:opacity-50"
     >
       {pending ? (
         <>
@@ -37,7 +37,7 @@ export function OnboardingClient() {
   );
 
   return (
-    <div className="w-full max-w-md border-2 border-wood/50 bg-parchment p-6">
+    <div className="rounded-3xl w-full max-w-md border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-6">
       <div className="mb-6 border-b border-wood/50 pb-5">
         <p className="font-retro text-xl uppercase tracking-[0.25em] text-ink/60">
           System Configuration // Profile Init
@@ -50,7 +50,7 @@ export function OnboardingClient() {
         </p>
       </div>
 
-      <div className="mb-6 border-2 border-wood/50 bg-parchment p-4 font-retro text-xl uppercase tracking-[0.15em] text-ink/60">
+      <div className="rounded-3xl mb-6 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4 font-retro text-xl uppercase tracking-[0.15em] text-ink/60">
         <p>&gt; STATUS: AUTHENTICATED</p>
         <p className="mt-1">&gt; PROFILE: UNINITIALIZED</p>
         <p className="mt-1">&gt; ACTION: REQUIRED</p>
@@ -70,7 +70,7 @@ export function OnboardingClient() {
             pattern="[a-zA-Z0-9]+"
             autoComplete="off"
             placeholder="operator01"
-            className="w-full border-2 border-wood/50 bg-parchment px-3 py-3 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
+            className="rounded-xl w-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-3 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
           />
           <span className="mt-2 block font-retro text-xl text-ink/60">
             Alphanumeric only. Will be stored in lowercase.
@@ -88,14 +88,14 @@ export function OnboardingClient() {
             maxLength={64}
             autoComplete="nickname"
             placeholder="Operator Zero"
-            className="w-full border-2 border-wood/50 bg-parchment px-3 py-3 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
+            className="rounded-xl w-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-3 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
           />
         </label>
 
         {state?.error ? (
           <div
             role="alert"
-            className="border-2 border-wood bg-parchment px-3 py-3 font-retro text-xl uppercase tracking-[0.08em] text-ink/90"
+            className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-3 font-retro text-xl uppercase tracking-[0.08em] text-ink/90"
           >
             {state.error}
           </div>

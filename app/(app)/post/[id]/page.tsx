@@ -96,7 +96,7 @@ function ThreadItem({
       }`}
     >
       <div
-        className={`flex flex-shrink-0 items-center justify-center rounded-full border-2 border-wood/50 bg-parchment text-ink/60 ${
+        className={`flex flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/60 ${
           isReply ? "h-7 w-7" : "h-9 w-9"
         }`}
       >
@@ -244,7 +244,7 @@ export default async function PostDetailPage({
       <FadeIn>
         <article className="flex flex-col gap-4 border-b border-wood/50 bg-parchment py-4">
           <header className="flex items-center gap-3 px-4">
-            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-wood/50 bg-parchment text-ink/75">
+            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/75">
               {postAvatar ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -268,7 +268,7 @@ export default async function PostDetailPage({
                 <p className="truncate text-xl font-semibold text-ink">{postUsername}</p>
               )}
               {openToWork ? (
-                <span className="inline-flex flex-shrink-0 items-center rounded-none border-2 border-wood/50 bg-gold/10 px-2 py-0.5 text-xl font-medium text-ink">
+                <span className="inline-flex flex-shrink-0 items-center rounded-xl border-2 border-wood/50 bg-gold/10 px-2 py-0.5 text-xl font-medium text-ink">
                   Open to Work
                 </span>
               ) : null}
@@ -282,7 +282,7 @@ export default async function PostDetailPage({
           {building || techStack.length > 0 ? (
             <div className="flex flex-wrap items-center gap-2 px-4">
               {building ? (
-                <span className="inline-flex max-w-full items-center gap-1.5 rounded-none bg-gold/10 px-2 py-0.5 text-xl text-ink">
+                <span className="inline-flex max-w-full items-center gap-1.5 rounded-xl bg-gold/10 px-2 py-0.5 text-xl text-ink">
                   <span className="h-1.5 w-1.5 flex-shrink-0 animate-pulse rounded-full bg-gold" />
                   <span className="truncate">Building · {building}</span>
                 </span>

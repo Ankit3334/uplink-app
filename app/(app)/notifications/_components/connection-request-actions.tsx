@@ -38,7 +38,7 @@ export function ConnectionRequestActions({
         type="button"
         disabled={pending}
         onClick={() => run(true)}
-        className="rounded-none bg-gold px-4 py-1.5 text-xl font-semibold text-parchment transition-colors hover:bg-gold disabled:opacity-60"
+        className="rounded-xl bg-gold px-4 py-1.5 text-xl font-semibold text-parchment transition-colors hover:bg-gold disabled:opacity-60"
       >
         Accept
       </button>
@@ -46,7 +46,7 @@ export function ConnectionRequestActions({
         type="button"
         disabled={pending}
         onClick={() => run(false)}
-        className="rounded-none border-2 border-wood px-4 py-1.5 text-xl font-medium text-ink/90 transition-colors hover:bg-parchment disabled:opacity-60"
+        className="rounded-xl border-2 border-wood px-4 py-1.5 text-xl font-medium text-ink/90 transition-colors hover:bg-parchment disabled:opacity-60"
       >
         Ignore
       </button>

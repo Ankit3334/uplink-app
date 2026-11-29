@@ -38,7 +38,7 @@ export function FeedTabs({ active }: { active: FeedTabValue }) {
             type="button"
             onClick={() => select(tab.value)}
             aria-pressed={isActive}
-            className={`flex-shrink-0 rounded-none border px-3.5 py-2 text-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/50 ${
+            className={`flex-shrink-0 rounded-xl border px-3.5 py-2 text-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/50 ${
               isActive
                 ? "border-wood/50 bg-parchment text-ink"
                 : "border-transparent text-ink/60 hover:bg-parchment hover:text-ink"

@@ -123,7 +123,7 @@ export default async function MessagesPage() {
 
   return (
     <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-8 animate-fade-in-up">
-      <header className="border-2 border-wood/50 bg-parchment p-4">
+      <header className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4">
         <p className="eyebrow">
           Channel // Direct
         </p>
@@ -144,7 +144,7 @@ export default async function MessagesPage() {
             </p>
           </div>
         ) : (
-          <div className="flex flex-col border-2 border-wood/50 bg-parchment">
+          <div className="rounded-xl flex flex-col border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8]">
             {items.map(({ otherId, profile, room }, idx) => {
               const username = profile?.username ?? "unknown_node";
               const displayName = profile?.display_name ?? username;
@@ -158,7 +158,7 @@ export default async function MessagesPage() {
               const rowClass = `flex items-center gap-3 p-4 transition-colors ${idx > 0 ? "border-t border-wood/50" : ""}`;
 
               const avatar = (
-                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center border-2 border-wood/50 bg-parchment text-ink/75">
+                <div className="rounded-full flex h-11 w-11 flex-shrink-0 items-center justify-center border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/75">
                   {avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img

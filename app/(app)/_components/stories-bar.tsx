@@ -32,7 +32,7 @@ function UploadButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 border-2 border-wood bg-parchment px-4 py-3 text-xl font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:border-wood hover:bg-parchment focus-visible:border-wood focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+      className="rounded-xl flex w-full items-center justify-center gap-2 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-4 py-3 text-xl font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:border-wood hover:bg-parchment focus-visible:border-wood focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
@@ -158,7 +158,7 @@ function StoryUploadFormInner({
       {state?.error ? (
         <div
           role="alert"
-          className="border-2 border-wood bg-parchment px-3 py-2 font-retro text-xl uppercase tracking-[0.08em] text-ink/90"
+          className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-2 font-retro text-xl uppercase tracking-[0.08em] text-ink/90"
         >
           {state.error}
         </div>
@@ -232,7 +232,7 @@ function StorySlide({
 
         <div className="flex items-center justify-between px-3 py-3">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center overflow-hidden border-2 border-wood/50 bg-parchment text-ink/75">
+            <div className="rounded-full flex h-8 w-8 items-center justify-center overflow-hidden border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/75">
               {group.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -252,7 +252,7 @@ function StorySlide({
             <button
               type="button"
               onClick={() => setPaused((value) => !value)}
-              className="border-2 border-wood/50 bg-parchment p-2 text-ink/75 transition-colors hover:border-wood hover:text-ink"
+              className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-2 text-ink/75 transition-colors hover:border-wood hover:text-ink"
               aria-label={paused ? "Play story" : "Pause story"}
             >
               {paused ? <Play size={16} /> : <Pause size={16} />}
@@ -260,7 +260,7 @@ function StorySlide({
             <button
               type="button"
               onClick={onClose}
-              className="border-2 border-wood/50 bg-parchment p-2 text-ink/90 transition-colors hover:border-wood hover:text-ink"
+              className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-2 text-ink/90 transition-colors hover:border-wood hover:text-ink"
               aria-label="Close story"
             >
               <X size={16} />
@@ -375,7 +375,7 @@ export function StoriesBar({
 
   return (
     <>
-      <div className="border-2 border-wood/50 bg-parchment p-3">
+      <div className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-3">
         <div className="mb-2 flex items-center justify-between">
           <p className="font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
             Broadcasts // Stories
@@ -394,7 +394,7 @@ export function StoriesBar({
             }}
             className="flex w-[72px] flex-shrink-0 flex-col items-center gap-2 text-left"
           >
-            <div className="relative flex h-14 w-14 items-center justify-center border-2 border-wood bg-parchment text-ink/90">
+            <div className="rounded-full relative flex h-14 w-14 items-center justify-center border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/90">
               {currentUser.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -425,7 +425,7 @@ export function StoriesBar({
               className="flex w-[72px] flex-shrink-0 flex-col items-center gap-2"
             >
               <div className="border-2 border-wood p-[2px]">
-                <div className="flex h-12 w-12 items-center justify-center border-2 border-wood/50 bg-parchment text-ink/90">
+                <div className="rounded-full flex h-12 w-12 items-center justify-center border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/90">
                   {group.avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img

@@ -13,7 +13,7 @@ function AuthSubmitButton({ isRegister }: { isRegister: boolean }) {
     <button
       type="submit"
       disabled={pending}
-      className="mt-2 flex w-full items-center justify-center gap-2 border-2 border-wood bg-parchment px-4 py-3.5 text-xl font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:border-wood hover:bg-parchment focus-visible:border-wood focus-visible:outline-none active:border-wood disabled:cursor-not-allowed disabled:opacity-50"
+      className="rounded-xl mt-2 flex w-full items-center justify-center gap-2 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-4 py-3.5 text-xl font-bold uppercase tracking-[0.2em] text-ink transition-colors hover:border-wood hover:bg-parchment focus-visible:border-wood focus-visible:outline-none active:border-wood disabled:cursor-not-allowed disabled:opacity-50"
     >
       {pending ? (
         <>
@@ -39,7 +39,7 @@ export function AuthClient() {
   const activeAction = isRegister ? signUpAction : signInAction;
 
   return (
-    <div className="w-full max-w-md border-2 border-wood/50 bg-parchment p-6">
+    <div className="rounded-3xl w-full max-w-md border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-6">
       <div className="mb-6 border-b border-wood/50 pb-5">
         <p className="font-retro text-xl uppercase tracking-[0.25em] text-ink/60">
           Secure Terminal // Auth Gate
@@ -52,7 +52,7 @@ export function AuthClient() {
         </p>
       </div>
 
-      <div className="mb-6 grid grid-cols-2 border-2 border-wood/50 bg-parchment">
+      <div className="rounded-3xl mb-6 grid grid-cols-2 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8]">
         <button
           type="button"
           onClick={() => setMode("signin")}
@@ -90,7 +90,7 @@ export function AuthClient() {
             required
             autoComplete="email"
             placeholder="operator@uplink.net"
-            className="w-full border-2 border-wood/50 bg-parchment px-3 py-3 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
+            className="rounded-xl w-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-3 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
           />
         </label>
 
@@ -104,21 +104,21 @@ export function AuthClient() {
             required
             autoComplete={isRegister ? "new-password" : "current-password"}
             placeholder="••••••••"
-            className="w-full border-2 border-wood/50 bg-parchment px-3 py-3 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
+            className="rounded-xl w-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-3 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
           />
         </label>
 
         {activeState?.error ? (
           <div
             role="alert"
-            className="border-2 border-wood bg-parchment px-3 py-3 font-retro text-xl uppercase tracking-[0.08em] text-ink/90"
+            className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-3 font-retro text-xl uppercase tracking-[0.08em] text-ink/90"
           >
             {activeState.error}
           </div>
         ) : null}
 
         {activeState?.message ? (
-          <div className="border-2 border-wood bg-parchment px-3 py-3 font-retro text-xl uppercase tracking-[0.08em] text-ink/90">
+          <div className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-3 font-retro text-xl uppercase tracking-[0.08em] text-ink/90">
             {activeState.message}
           </div>
         ) : null}

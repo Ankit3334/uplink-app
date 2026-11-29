@@ -140,7 +140,7 @@ export default async function NotificationsPage() {
             <p className="u-empty-copy">New activity will appear here.</p>
           </div>
         ) : (
-          <div className="flex animate-fade-in flex-col overflow-hidden rounded-none border-2 border-wood/50 bg-parchment">
+          <div className="flex animate-fade-in flex-col overflow-hidden rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8]">
             {notifications.map((notification, index) => {
               const actor = actorsById.get(notification.actor_id);
               const actorUsername = actor?.username ?? "uplink_user";
@@ -155,7 +155,7 @@ export default async function NotificationsPage() {
 
               const content = (
                 <>
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-wood/50 bg-parchment text-ink/60">
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/60">
                     {avatarUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img

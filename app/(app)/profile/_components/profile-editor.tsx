@@ -16,7 +16,7 @@ function SaveConfigButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 rounded-none bg-gold px-4 py-3 text-xl font-semibold text-parchment transition-colors hover:bg-gold disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-4 py-3 text-xl font-semibold text-parchment transition-colors hover:bg-gold disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
@@ -55,7 +55,7 @@ export function ProfileEditor({
   }
 
   return (
-    <div className="rounded-none border-2 border-wood/50 bg-parchment p-5">
+    <div className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-5">
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-xl font-semibold text-ink">Edit profile</p>
@@ -69,7 +69,7 @@ export function ProfileEditor({
             triggerHaptic();
             setIsOpen(true);
           }}
-          className="rounded-none border-2 border-wood bg-parchment px-3.5 py-1.5 text-xl font-medium text-ink transition-colors hover:bg-parchment"
+          className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3.5 py-1.5 text-xl font-medium text-ink transition-colors hover:bg-parchment"
         >
           Edit details
         </button>
@@ -91,7 +91,7 @@ export function ProfileEditor({
               required
               defaultValue={initialDisplayName}
               maxLength={64}
-              className="w-full rounded-none border-2 border-wood/50 bg-parchment px-3 py-2.5 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
+              className="w-full rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-2.5 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
               placeholder="Your name"
             />
           </label>
@@ -105,7 +105,7 @@ export function ProfileEditor({
               name="location"
               defaultValue={initialLocation}
               maxLength={120}
-              className="w-full rounded-none border-2 border-wood/50 bg-parchment px-3 py-2.5 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
+              className="w-full rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-2.5 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
               placeholder="San Francisco, CA"
             />
           </label>
@@ -119,12 +119,12 @@ export function ProfileEditor({
               rows={4}
               defaultValue={initialBio}
               maxLength={280}
-              className="w-full resize-y rounded-none border-2 border-wood/50 bg-parchment px-3 py-2.5 text-xl leading-relaxed text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
+              className="w-full resize-y rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-2.5 text-xl leading-relaxed text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
               placeholder="A short introduction..."
             />
           </label>
 
-          <label className="flex items-center justify-between gap-3 rounded-none border-2 border-wood/50 bg-parchment px-3 py-3">
+          <label className="flex items-center justify-between gap-3 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-3">
             <span>
               <span className="block text-xl font-medium text-ink">
                 Show &ldquo;Open to Work&rdquo; badge
@@ -144,14 +144,14 @@ export function ProfileEditor({
           {state?.error ? (
             <p
               role="alert"
-              className="rounded-none border-2 border-red-700 bg-red-100 px-3 py-2 text-xl text-red-700"
+              className="rounded-xl border-2 border-red-700 bg-red-100 px-3 py-2 text-xl text-red-700"
             >
               {state.error}
             </p>
           ) : null}
 
           {state?.success ? (
-            <p role="status" className="rounded-none border-2 border-wood/50 bg-gold/10 px-3 py-2 text-xl text-ink">
+            <p role="status" className="rounded-xl border-2 border-wood/50 bg-gold/10 px-3 py-2 text-xl text-ink">
               Profile updated.
             </p>
           ) : null}

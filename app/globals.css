@@ -115,7 +115,7 @@ html {
 }
 
 .native-scroll::-webkit-scrollbar-thumb {
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--accent-gold);
 }
 
@@ -124,19 +124,23 @@ html {
 }
 
 @layer components {
-  /* Parchment panels with dark-wood borders and soft raised shadows. */
+  /* Magical glass standard shared by every major surface. */
+  .u-glass {
+    @apply backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl dark:bg-black/30;
+  }
+
   .u-panel {
-    @apply border-2 border-retro-border bg-retro-card;
-    box-shadow: 2px 3px 0 0 var(--shadow-color);
+    @apply backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl rounded-3xl dark:bg-black/30;
+    text-shadow: 0 1px 1px rgb(255 255 255 / 0.3);
   }
 
   .u-card {
-    @apply border-2 border-retro-border bg-retro-card transition-colors;
-    box-shadow: 2px 2px 0 0 var(--shadow-color);
+    @apply backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl rounded-3xl transition-colors dark:bg-black/30;
+    text-shadow: 0 1px 1px rgb(255 255 255 / 0.3);
   }
 
   .u-input {
-    @apply w-full border-2 border-retro-border bg-retro-bg px-3 py-2 text-retro-text outline-none transition-colors placeholder:text-retro-text/60 focus:border-retro-primary;
+    @apply w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-ink shadow-lg backdrop-blur-xl outline-none transition-colors placeholder:text-ink/60 focus:border-gold dark:bg-black/30 dark:text-parchment dark:placeholder:text-parchment/60;
   }
 
   .u-input-sm {
@@ -144,15 +148,15 @@ html {
   }
 
   .u-btn {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-retro-border bg-retro-card px-3 py-2 text-retro-text transition-colors hover:border-retro-primary hover:bg-retro-primary hover:text-wood;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-ink shadow-lg backdrop-blur-xl transition-colors hover:bg-white/20 dark:bg-black/30 dark:text-parchment dark:hover:bg-black/50;
   }
 
   .u-btn-accent {
-    @apply border-retro-primary bg-retro-primary text-wood transition-colors hover:border-retro-border hover:bg-retro-card hover:text-retro-text;
+    @apply border-gold bg-gold text-wood transition-colors hover:bg-gold/80 hover:text-wood;
   }
 
   .u-icon-btn {
-    @apply inline-flex h-9 w-9 items-center justify-center border-2 border-retro-border bg-retro-bg text-retro-text transition-colors hover:border-retro-primary hover:bg-retro-primary hover:text-wood;
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ink shadow-lg backdrop-blur-xl transition-colors hover:bg-white/20 dark:bg-black/30 dark:text-parchment dark:hover:bg-black/50;
   }
 
   .u-label {
@@ -291,5 +295,14 @@ html {
   .animate-pulse {
     animation-duration: 0.01ms;
     animation-delay: 0ms !important;
+  }
+}
+
+/* Glass surfaces keep text legible over the photographic background. */
+@media (prefers-color-scheme: dark) {
+  .u-glass,
+  .u-panel,
+  .u-card {
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.65);
   }
 }

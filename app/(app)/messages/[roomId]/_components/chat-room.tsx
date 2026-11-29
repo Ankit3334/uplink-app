@@ -36,7 +36,7 @@ function SendButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex h-10 w-10 items-center justify-center border-2 border-wood bg-parchment text-ink transition-colors hover:border-wood hover:bg-parchment disabled:cursor-not-allowed disabled:opacity-60"
+      className="rounded-full flex h-10 w-10 items-center justify-center border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink transition-colors hover:border-wood hover:bg-parchment disabled:cursor-not-allowed disabled:opacity-60"
       aria-label="Send message"
     >
       {pending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
@@ -117,7 +117,7 @@ export function ChatRoom({
         }}
       >
         {sortedMessages.length === 0 ? (
-          <div className="border-2 border-wood/50 bg-parchment p-4 font-retro text-xl uppercase tracking-[0.12em] text-ink/75">
+          <div className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4 font-retro text-xl uppercase tracking-[0.12em] text-ink/75">
             No transmissions in this channel. Send the first signal.
           </div>
         ) : (
@@ -130,7 +130,7 @@ export function ChatRoom({
                   className={`flex ${mine ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[82%] rounded-none border px-3 py-2 ${
+                    className={`max-w-[82%] rounded-3xl border px-3 py-2 ${
                       mine
                         ? "border-wood/60 bg-parchment text-ink"
                         : "border-wood/50 bg-parchment text-ink"
@@ -166,7 +166,7 @@ export function ChatRoom({
         <form
           ref={formRef}
           action={formAction}
-          className="border-2 border-wood/50 bg-parchment p-2"
+          className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-2"
         >
           <input type="hidden" name="roomId" value={roomId} />
           <div className="flex items-center gap-2">
@@ -181,7 +181,7 @@ export function ChatRoom({
             <SendButton />
           </div>
           {state?.error ? (
-            <p className="mt-2 border-2 border-wood bg-parchment px-2 py-1.5 font-retro text-xl uppercase tracking-[0.08em] text-ink/90">
+            <p className="rounded-xl mt-2 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-2 py-1.5 font-retro text-xl uppercase tracking-[0.08em] text-ink/90">
               {state.error}
             </p>
           ) : null}

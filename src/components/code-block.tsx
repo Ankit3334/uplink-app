@@ -15,7 +15,7 @@ export function CodeBlock({
   return (
     <div
       className={cn(
-        "my-4 overflow-hidden rounded-none border-2 border-wood/50 bg-parchment",
+        "my-4 overflow-hidden rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8]",
         className,
       )}
     >

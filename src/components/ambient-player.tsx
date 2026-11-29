@@ -54,7 +54,7 @@ export function AmbientPlayer() {
   }
 
   return (
-    <div className="fixed bottom-20 right-4 z-[60] flex items-center gap-2 border-2 border-gold/60 bg-[#2c1e12] px-2 py-2 font-retro text-gold shadow-xl md:bottom-6 md:right-6">
+    <div className="fixed bottom-20 right-4 z-[60] flex items-center gap-2 rounded-3xl border border-white/20 bg-white/10 px-2 py-2 font-retro text-gold shadow-2xl backdrop-blur-xl dark:bg-black/30 md:bottom-6 md:right-6">
       <audio
         ref={audioRef}
         src={tracks[trackIndex].src}
@@ -69,7 +69,7 @@ export function AmbientPlayer() {
         onClick={togglePlayback}
         aria-label={isPlaying ? "Pause ambient music" : "Play ambient music"}
         title={isPlaying ? "Pause ambient music" : "Play ambient music"}
-        className="flex h-9 w-9 flex-shrink-0 items-center justify-center border-2 border-gold/70 text-gold transition-colors hover:bg-gold hover:text-[#2c1e12]"
+        className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl border border-gold/70 text-gold transition-colors hover:bg-gold hover:text-[#2c1e12]"
       >
         {isPlaying ? <Pause size={16} /> : <Play size={16} />}
       </button>
@@ -77,7 +77,7 @@ export function AmbientPlayer() {
         value={trackIndex}
         onChange={changeTrack}
         aria-label="Ambient track"
-        className="max-w-[132px] border-2 border-gold/40 bg-[#2c1e12] px-1 py-1 font-retro text-xs text-gold outline-none"
+        className="max-w-[132px] rounded-xl border border-white/20 bg-white/10 px-1 py-1 font-retro text-xs text-gold outline-none dark:bg-black/30"
       >
         {tracks.map((track, index) => (
           <option key={track.src} value={index}>

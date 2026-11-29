@@ -40,7 +40,7 @@ async function AppGate({
 
   return (
     <div className="min-h-screen w-full bg-[#f4ecd8]/80 text-ink">
-      <div className="min-h-screen md:ml-64">
+      <div className="min-h-screen md:ml-72">
         <main className="mx-auto min-h-screen w-full max-w-6xl p-4 pb-24 text-ink md:p-8 md:pb-8">
           {children}
         </main>
@@ -60,7 +60,7 @@ export default function AppLayout({
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center px-4 animate-fade-in">
-          <p className="border-2 border-wood bg-parchment px-5 py-4 font-retro text-xl uppercase text-ink animate-pulse">
+          <p className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-5 py-4 font-retro text-xl uppercase text-ink animate-pulse">
             Verifying Uplink Access...
           </p>
         </div>

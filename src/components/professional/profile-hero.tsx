@@ -64,7 +64,7 @@ export function ProfileHero({
   };
 
   return (
-    <section className="overflow-hidden rounded-none border-2 border-wood/50 bg-parchment shadow-2xl shadow-black/40">
+    <section className="overflow-hidden rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] shadow-2xl shadow-black/40">
       <div className="h-24 bg-gradient-to-br from-retro-card via-retro-card to-retro-bg" />
 
       <div className="px-5 pb-5">
@@ -98,8 +98,8 @@ export function ProfileHero({
               aria-pressed={isOpenToWork}
               className={
                 isOpenToWork
-                  ? "inline-flex items-center gap-2 rounded-none border-2 border-wood/50 bg-gold/10 px-3 py-1.5 text-xl font-medium text-ink transition-colors hover:bg-gold/20 disabled:opacity-60"
-                  : "inline-flex items-center gap-2 rounded-none border-2 border-wood bg-parchment px-3 py-1.5 text-xl font-medium text-ink/90 transition-colors hover:bg-parchment disabled:opacity-60"
+                  ? "inline-flex items-center gap-2 rounded-xl border-2 border-wood/50 bg-gold/10 px-3 py-1.5 text-xl font-medium text-ink transition-colors hover:bg-gold/20 disabled:opacity-60"
+                  : "inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-1.5 text-xl font-medium text-ink/90 transition-colors hover:bg-parchment disabled:opacity-60"
               }
             >
               <span
@@ -109,13 +109,13 @@ export function ProfileHero({
               {isOpenToWork ? <Check size={12} strokeWidth={2.2} /> : null}
             </button>
           ) : isOpenToWork ? (
-            <span className="inline-flex items-center gap-2 rounded-none border-2 border-wood/50 bg-gold/10 px-3 py-1.5 text-xl font-medium text-ink">
+            <span className="inline-flex items-center gap-2 rounded-xl border-2 border-wood/50 bg-gold/10 px-3 py-1.5 text-xl font-medium text-ink">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" />
               Open to Work
             </span>
           ) : null}
 
-          <span className="rounded-none border-2 border-wood/50 bg-parchment px-3 py-1.5 text-xl text-ink/75">
+          <span className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-1.5 text-xl text-ink/75">
             {connectionsCount} connection{connectionsCount === 1 ? "" : "s"}
           </span>
         </div>

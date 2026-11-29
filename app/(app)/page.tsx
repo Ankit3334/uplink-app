@@ -42,7 +42,7 @@ function StoriesSkeleton() {
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="flex w-14 flex-shrink-0 flex-col items-center gap-1.5">
             <div className="h-14 w-14 animate-pulse rounded-full bg-parchment" />
-            <div className="h-2 w-10 animate-pulse rounded-none bg-parchment" />
+            <div className="h-2 w-10 animate-pulse rounded-full bg-parchment" />
           </div>
         ))}
       </div>
@@ -56,19 +56,19 @@ function FeedSkeleton() {
       {Array.from({ length: 3 }).map((_, i) => (
         <article
           key={i}
-          className="flex h-full flex-col gap-4 border-2 border-wood/50 bg-parchment p-4"
+          className="rounded-3xl flex h-full flex-col gap-4 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4"
         >
           <div className="flex items-center gap-3 px-4">
             <div className="h-8 w-8 flex-shrink-0 animate-pulse rounded-full bg-parchment" />
-            <div className="h-3 w-24 animate-pulse rounded-none bg-parchment" />
-            <div className="ml-auto h-3 w-20 animate-pulse rounded-none bg-parchment" />
+            <div className="h-3 w-24 animate-pulse rounded-full bg-parchment" />
+            <div className="ml-auto h-3 w-20 animate-pulse rounded-full bg-parchment" />
           </div>
-          <div className="h-5 w-20 animate-pulse rounded-none bg-parchment" />
+          <div className="h-5 w-20 animate-pulse rounded-full bg-parchment" />
           <div className="aspect-square w-full animate-pulse bg-parchment" />
           <div className="flex flex-col gap-2 px-4">
-            <div className="h-3 w-20 animate-pulse rounded-none bg-parchment" />
-            <div className="h-4 w-full animate-pulse rounded-none bg-parchment" />
-            <div className="h-4 w-2/3 animate-pulse rounded-none bg-parchment" />
+            <div className="h-3 w-20 animate-pulse rounded-full bg-parchment" />
+            <div className="h-4 w-full animate-pulse rounded-full bg-parchment" />
+            <div className="h-4 w-2/3 animate-pulse rounded-full bg-parchment" />
           </div>
           <div className="h-10 w-36 animate-pulse rounded-full bg-parchment" />
         </article>
@@ -159,7 +159,7 @@ async function FeedContent({ activeTab }: { activeTab: FeedTabValue }) {
     <>
       {items.length === 0 ? (
         <div className="u-empty">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-wood/50 bg-parchment text-ink/75">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/75">
             <Search size={20} strokeWidth={1.8} />
           </div>
           <p className="u-empty-title mt-4">Your feed is quiet</p>

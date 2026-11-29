@@ -16,14 +16,14 @@ export type ProjectCardData = {
 };
 
 const fieldClass =
-  "w-full rounded-none border-2 border-wood/50 bg-parchment px-3 py-2.5 text-xl leading-relaxed text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood";
+  "w-full rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-2.5 text-xl leading-relaxed text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood";
 
 function ProjectCard({ project }: { project: ProjectCardData }) {
   const hasLink = Boolean(project.link);
   const tech = Array.isArray(project.tech_stack) ? project.tech_stack : [];
 
   return (
-    <article className="relative rounded-none border-2 border-wood/50 bg-parchment p-4 transition-colors hover:border-wood">
+    <article className="relative rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4 transition-colors hover:border-wood">
       {hasLink ? (
         <a
           href={project.link ?? "#"}
@@ -41,7 +41,7 @@ function ProjectCard({ project }: { project: ProjectCardData }) {
         <img
           src={project.image_url}
           alt={`${project.title} preview`}
-          className="mb-3 h-24 w-full rounded-none border-2 border-wood/50 object-cover"
+          className="mb-3 h-24 w-full rounded-3xl border-2 border-wood/50 object-cover"
           loading="lazy"
         />
       ) : null}
@@ -94,7 +94,7 @@ export function ProjectSection({
   };
 
   return (
-    <section className="rounded-none border-2 border-wood/50 bg-parchment/70 p-6 shadow-lg shadow-black/20">
+    <section className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-6 shadow-lg shadow-black/20">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-medium uppercase tracking-[0.2em] text-ink/60">
@@ -108,7 +108,7 @@ export function ProjectSection({
           <button
             type="button"
             onClick={toggleOpen}
-            className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-none border-2 border-wood/50 bg-parchment px-2.5 py-1.5 text-xl font-medium text-ink/90 transition-colors hover:bg-parchment hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/50"
+            className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-2.5 py-1.5 text-xl font-medium text-ink/90 transition-colors hover:bg-parchment hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/50"
           >
             <Plus size={12} strokeWidth={2} />
             Add Project
@@ -118,7 +118,7 @@ export function ProjectSection({
 
       <div className="mt-5">
         {projects.length === 0 ? (
-          <div className="rounded-none border-2 border-dashed border-wood/50 p-6 text-center">
+          <div className="rounded-3xl border-2 border-dashed border-wood/50 p-6 text-center">
             <FolderKanban
               size={18}
               strokeWidth={1.8}
@@ -207,7 +207,7 @@ export function ProjectSection({
             {state.error ? (
               <p
                 role="alert"
-                className="rounded-none border-2 border-red-700 bg-red-100 px-3 py-2 text-xl text-red-700"
+                className="rounded-xl border-2 border-red-700 bg-red-100 px-3 py-2 text-xl text-red-700"
               >
                 {state.error}
               </p>
@@ -217,7 +217,7 @@ export function ProjectSection({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-none border-2 border-wood px-4 py-2 text-xl font-medium text-ink/90 transition-colors hover:bg-parchment"
+                className="rounded-xl border-2 border-wood px-4 py-2 text-xl font-medium text-ink/90 transition-colors hover:bg-parchment"
               >
                 Cancel
               </button>
@@ -225,7 +225,7 @@ export function ProjectSection({
                 type="submit"
                 disabled={pending}
                 onClick={triggerHaptic}
-                className="rounded-none bg-gold px-4 py-2 text-xl font-semibold text-parchment transition-colors hover:bg-gold disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-xl bg-gold px-4 py-2 text-xl font-semibold text-parchment transition-colors hover:bg-gold disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {pending ? "Saving..." : "Save"}
               </button>

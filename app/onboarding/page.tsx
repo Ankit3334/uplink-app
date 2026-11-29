@@ -42,7 +42,7 @@ export default function OnboardingPage() {
     <Suspense
       fallback={
         <div className="flex min-h-[100dvh] items-center justify-center px-4 animate-fade-in">
-          <p className="border-2 border-wood/50 bg-parchment px-5 py-4 text-xl uppercase tracking-[0.2em] text-ink/75 animate-pulse">
+          <p className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-5 py-4 text-xl uppercase tracking-[0.2em] text-ink/75 animate-pulse">
             Loading System Configuration...
           </p>
         </div>

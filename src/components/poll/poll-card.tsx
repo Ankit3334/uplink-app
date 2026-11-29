@@ -62,7 +62,7 @@ export function PollCard({ poll }: { poll: PollData }) {
               type="button"
               onClick={() => vote(option.id)}
               disabled={pending}
-              className="w-full text-left bg-parchment border-2 border-wood/50 rounded-none p-3 mb-2 hover:border-wood/50 transition-colors focus-visible:border-wood focus-visible:outline-none last:mb-0 disabled:cursor-not-allowed disabled:opacity-70"
+              className="w-full text-left border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] rounded-xl p-3 mb-2 hover:border-wood/50 transition-colors focus-visible:border-wood focus-visible:outline-none last:mb-0 disabled:cursor-not-allowed disabled:opacity-70"
             >
               <span className="text-xl text-ink">{option.option_text}</span>
             </button>
@@ -79,7 +79,7 @@ export function PollCard({ poll }: { poll: PollData }) {
             return (
               <div
                 key={option.id}
-                className={`rounded-none border p-3 ${
+                className={`rounded-xl border p-3 ${
                   isMine
                     ? "border-wood/50 bg-gold/10"
                     : "border-wood/50 bg-parchment"

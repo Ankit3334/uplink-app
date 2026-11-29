@@ -19,7 +19,7 @@ export function SectionCard({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-none border-2 border-wood/50 bg-parchment p-6 shadow-lg shadow-black/20">
+    <section className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-6 shadow-lg shadow-black/20">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="font-retro text-xl md:text-xl text-ink">
@@ -53,7 +53,7 @@ function IconAction({
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="rounded-none border-2 border-wood bg-parchment p-1.5 text-ink/75 transition-colors hover:text-ink"
+      className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-1.5 text-ink/75 transition-colors hover:text-ink"
     >
       {children}
     </button>
@@ -118,7 +118,7 @@ export function ExperienceList({
             <p className="mt-2 text-xl text-ink/60">
               {experiencePeriod(item)}
               {item.is_current ? (
-                <span className="ml-2 rounded-none bg-gold/10 px-2 py-0.5 font-medium text-ink">
+                <span className="ml-2 rounded-xl bg-gold/10 px-2 py-0.5 font-medium text-ink">
                   Current
                 </span>
               ) : null}
@@ -157,9 +157,9 @@ export function EducationList({
       {education.map((item) => (
         <li
           key={item.id}
-          className="flex items-start gap-3 rounded-none border-2 border-wood/50 bg-parchment p-3"
+          className="flex items-start gap-3 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-3"
         >
-          <div className="mt-0.5 rounded-none bg-parchment p-2 text-ink/75">
+          <div className="mt-0.5 rounded-xl bg-parchment p-2 text-ink/75">
             <GraduationCap size={16} strokeWidth={1.8} />
           </div>
           <div className="min-w-0 flex-1">
@@ -220,7 +220,7 @@ export function SkillsList({
       {skills.map((skill) => (
         <span
           key={skill.id}
-          className="inline-flex cursor-default items-center gap-1.5 rounded-none border-2 border-wood bg-parchment px-4 py-1.5 text-xl text-ink transition-colors hover:border-wood"
+          className="inline-flex cursor-default items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-4 py-1.5 text-xl text-ink transition-colors hover:border-wood"
         >
           {skill.name}
           {onRemove ? (
@@ -228,7 +228,7 @@ export function SkillsList({
               type="button"
               aria-label={`Remove ${skill.name}`}
               onClick={() => onRemove(skill.id)}
-              className="rounded-none text-ink/60 transition-colors hover:text-ink"
+              className="rounded-xl text-ink/60 transition-colors hover:text-ink"
             >
               <X size={12} strokeWidth={2} />
             </button>

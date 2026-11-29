@@ -34,17 +34,17 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
           onClick={triggerHaptic}
           aria-current={active ? "page" : undefined}
           className={cn(
-            "relative flex items-center border-2 border-transparent font-retro uppercase leading-none transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+            "relative flex items-center rounded-xl border border-transparent font-retro uppercase leading-none transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
             mobile ? "h-12 justify-center gap-1 px-1 text-sm" : "h-14 gap-3 px-4 text-lg",
             active
               ? "border-gold bg-gold text-[#2c1e12]"
-              : "text-parchment/80 hover:border-gold hover:bg-gold hover:text-[#2c1e12]",
+              : "text-ink/80 hover:border-gold hover:bg-gold hover:text-[#2c1e12] dark:text-parchment/80",
           )}
         >
           <Icon size={mobile ? 18 : 20} strokeWidth={2} />
           <span className="truncate tracking-[0.08em]">{item.label}</span>
           {showBadge ? (
-            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center border-2 border-[#2c1e12] bg-gold px-0.5 font-sans text-sm font-bold leading-none text-[#2c1e12]">
+            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border border-white/20 bg-gold px-0.5 font-sans text-sm font-bold leading-none text-[#2c1e12]">
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           ) : null}
@@ -55,14 +55,14 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
 
   return (
     <>
-      {/* Desktop medieval sidebar */}
-      <aside className="fixed left-0 top-0 z-50 hidden h-screen w-64 flex-col justify-between border-r-2 border-gold/50 bg-[#2c1e12] p-6 text-parchment md:flex">
+      {/* Desktop floating glass sidebar */}
+      <aside className="fixed left-4 top-4 z-50 hidden h-[calc(100vh-2rem)] w-64 flex-col justify-between rounded-3xl border border-white/20 bg-white/10 p-6 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] md:flex">
         <div className="flex flex-col gap-8">
-          <div className="border-b-2 border-gold/50 pb-4">
+          <div className="border-b border-white/20 pb-4">
             <p className="font-retro text-xl uppercase tracking-[0.12em] text-gold">
               UPLINK
             </p>
-            <p className="mt-2 font-sans text-lg italic text-parchment/75">
+            <p className="mt-2 font-sans text-lg italic text-ink/70 dark:text-parchment/75">
               {"// The Chronicle"}
             </p>
           </div>
@@ -72,17 +72,17 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
             </ul>
           </nav>
         </div>
-        <div className="border-t-2 border-gold/50 pt-4">
-          <p className="font-sans text-lg italic text-parchment/70">
+        <div className="border-t border-white/20 pt-4">
+          <p className="font-sans text-lg italic text-ink/70 dark:text-parchment/70">
             Status // Court in session
           </p>
         </div>
       </aside>
 
-      {/* Mobile bottom nav */}
+      {/* Mobile floating glass bottom bar */}
       <nav
         aria-label="Primary mobile"
-        className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-gold/50 bg-[#2c1e12] p-2 text-parchment md:hidden"
+        className="fixed inset-x-2 bottom-2 z-50 rounded-3xl border border-white/20 bg-white/10 p-2 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] md:hidden"
       >
         <ul className="mx-auto flex max-w-md items-stretch justify-around gap-1">
           {navItems.map((item) => renderItem(item, true))}

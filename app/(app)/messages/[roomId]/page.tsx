@@ -63,16 +63,16 @@ export default async function MessageRoomPage({
 
   return (
     <section className="mx-auto flex h-[calc(100vh-10rem)] min-h-[32rem] w-full max-w-6xl flex-col px-4 pt-4 animate-fade-in-up">
-      <header className="mb-3 border-2 border-wood/50 bg-parchment p-3">
+      <header className="rounded-3xl mb-3 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-3">
         <div className="flex items-center gap-3">
           <Link
             href="/messages"
-            className="inline-flex items-center gap-2 border-2 border-wood/50 bg-parchment px-2.5 py-2 font-retro text-xl uppercase tracking-[0.15em] text-ink/90 transition-colors hover:border-wood hover:text-ink"
+            className="rounded-xl inline-flex items-center gap-2 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-2.5 py-2 font-retro text-xl uppercase tracking-[0.15em] text-ink/90 transition-colors hover:border-wood hover:text-ink"
           >
             <ArrowLeft size={14} />
             Back
           </Link>
-          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center border-2 border-wood/50 bg-parchment text-ink/75">
+          <div className="rounded-full flex h-9 w-9 flex-shrink-0 items-center justify-center border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/75">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -98,7 +98,7 @@ export default async function MessageRoomPage({
         </div>
       </header>
 
-      <div className="relative min-h-0 flex-1 border-2 border-wood/50 bg-parchment">
+      <div className="rounded-3xl relative min-h-0 flex-1 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8]">
         <ChatRoom
           roomId={roomId}
           currentUserId={user.id}

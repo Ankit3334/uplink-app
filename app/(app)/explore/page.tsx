@@ -22,7 +22,7 @@ export default async function ExplorePage() {
 
   return (
     <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-4 px-4 pt-6 pb-8 animate-fade-in-up">
-      <header className="border-2 border-wood/50 bg-parchment p-4">
+      <header className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4">
         <p className="eyebrow">
           Channel // Explore
         </p>
@@ -35,7 +35,7 @@ export default async function ExplorePage() {
       </header>
 
       <div className="flex flex-col gap-4 border-t border-wood/50 pt-4">
-        <div className="border-2 border-wood/50 bg-parchment p-4">
+        <div className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4">
           <p className="mb-3 font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
             Node Search
           </p>

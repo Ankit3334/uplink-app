@@ -18,7 +18,7 @@ function EditButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1 rounded-none border-2 border-wood bg-parchment px-2.5 py-1 font-retro text-xl uppercase tracking-[0.12em] text-ink/90 transition-colors hover:text-ink"
+      className="inline-flex items-center gap-1 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-2.5 py-1 font-retro text-xl uppercase tracking-[0.12em] text-ink/90 transition-colors hover:text-ink"
     >
       <Pencil size={11} strokeWidth={2} />
       Edit
@@ -33,7 +33,7 @@ function SaveButton() {
       type="submit"
       onClick={triggerHaptic}
       disabled={pending}
-      className="flex w-full items-center justify-center gap-2 rounded-none border-2 border-wood bg-parchment px-4 py-3 text-xl font-semibold text-ink transition-colors hover:border-wood hover:bg-parchment disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-4 py-3 text-xl font-semibold text-ink transition-colors hover:border-wood hover:bg-parchment disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
@@ -75,7 +75,7 @@ export function DeveloperBento({
 
   return (
     <>
-      <div className="col-span-2 rounded-none border-2 border-wood/50 bg-parchment p-6">
+      <div className="col-span-2 rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-6">
         <div className="flex items-center justify-between gap-3">
           <p className="font-retro text-xl uppercase tracking-[0.16em] text-ink/60">
             Currently building
@@ -97,7 +97,7 @@ export function DeveloperBento({
         )}
       </div>
 
-      <div className="col-span-2 rounded-none border-2 border-wood/50 bg-parchment p-6">
+      <div className="col-span-2 rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-6">
         <div className="flex items-center justify-between gap-3">
           <p className="font-retro text-xl uppercase tracking-[0.16em] text-ink/60">
             Tech stack
@@ -129,7 +129,7 @@ export function DeveloperBento({
               defaultValue={currentlyBuilding ?? ""}
               maxLength={160}
               placeholder="Real-time collaboration engine in Rust"
-              className="w-full rounded-none border-2 border-wood/50 bg-parchment px-3 py-3 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
+              className="w-full rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-3 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
             />
           </label>
 
@@ -142,7 +142,7 @@ export function DeveloperBento({
               rows={3}
               defaultValue={stack.join(", ")}
               placeholder="Next.js, Rust, AI, PostgreSQL"
-              className="w-full resize-y rounded-none border-2 border-wood/50 bg-parchment px-3 py-3 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
+              className="w-full resize-y rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-3 text-xl text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-wood"
             />
             <span className="mt-2 block font-retro text-xl text-ink/60">
               Comma separated. Up to 12 technologies.
@@ -152,7 +152,7 @@ export function DeveloperBento({
           {state?.error ? (
             <div
               role="alert"
-              className="rounded-none border-2 border-wood/50 bg-parchment px-3 py-3 font-retro text-xl text-red-700"
+              className="rounded-xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] px-3 py-3 font-retro text-xl text-red-700"
             >
               {state.error}
             </div>

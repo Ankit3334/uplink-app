@@ -34,24 +34,24 @@ import { ConnectButton } from "./_components/connect-button";
 function ProfileContentSkeleton() {
   return (
     <>
-      <div className="overflow-hidden rounded-none border-2 border-wood/50 bg-parchment p-6">
-        <div className="h-24 animate-pulse rounded-none bg-parchment" />
+      <div className="overflow-hidden rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-6">
+        <div className="h-24 animate-pulse rounded-full bg-parchment" />
         <div className="-mt-10 h-24 w-24 animate-pulse rounded-full bg-parchment" />
         <div className="mt-4 space-y-3">
-          <div className="h-5 w-40 animate-pulse rounded-none bg-parchment" />
-          <div className="h-4 w-56 animate-pulse rounded-none bg-parchment" />
-          <div className="h-4 w-32 animate-pulse rounded-none bg-parchment" />
+          <div className="h-5 w-40 animate-pulse rounded-full bg-parchment" />
+          <div className="h-4 w-56 animate-pulse rounded-full bg-parchment" />
+          <div className="h-4 w-32 animate-pulse rounded-full bg-parchment" />
         </div>
       </div>
       {[0, 1, 2].map((item) => (
         <div
           key={item}
-          className="h-36 animate-pulse rounded-none border-2 border-wood/50 bg-parchment"
+          className="h-36 animate-pulse rounded-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8]"
         />
       ))}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-5">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="aspect-square animate-pulse border-2 border-wood/50 bg-parchment" />
+          <div key={i} className="rounded-3xl aspect-square animate-pulse border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8]" />
         ))}
       </div>
     </>
@@ -179,7 +179,7 @@ async function ProfileContent({ username }: { username: string }) {
             {techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-none bg-parchment px-4 py-1.5 text-xl text-ink"
+                className="rounded-xl bg-parchment px-4 py-1.5 text-xl text-ink"
               >
                 {tech}
               </span>
