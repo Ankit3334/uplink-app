@@ -39,10 +39,12 @@ async function AppGate({
   }
 
   return (
-    <div className="min-h-screen bg-[#2c1e12] text-parchment md:ml-64">
-      <main className="mx-auto min-h-screen w-full max-w-6xl bg-parchment p-4 pb-24 text-ink md:p-8 md:pb-8">
-        {children}
-      </main>
+    <div className="min-h-screen w-full bg-[#f4ecd8]/80 text-ink">
+      <div className="min-h-screen md:ml-64">
+        <main className="mx-auto min-h-screen w-full max-w-6xl p-4 pb-24 text-ink md:p-8 md:pb-8">
+          {children}
+        </main>
+      </div>
       <BottomNav unreadCount={unreadCount} />
       <AmbientPlayer />
     </div>

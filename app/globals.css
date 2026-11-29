@@ -58,7 +58,13 @@ body::after {
 }
 
 body {
-  background: var(--bg-parchment);
+  background-color: var(--bg-parchment);
+  background-image: url("/Background.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 100vh;
   color: var(--text-ink);
   font-family: var(--font-sans);
   font-size: 18px;
@@ -76,7 +82,8 @@ body {
 }
 
 html {
-  background: var(--bg-parchment);
+  min-height: 100%;
+  background-color: var(--bg-parchment);
   overscroll-behavior-y: contain;
   -webkit-text-size-adjust: 100%;
 }
