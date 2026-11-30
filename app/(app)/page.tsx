@@ -159,8 +159,8 @@ async function FeedContent({ activeTab }: { activeTab: FeedTabValue }) {
     <>
       {items.length === 0 ? (
         <div className="u-empty">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/75">
-            <Search size={20} strokeWidth={1.8} />
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/10 p-2 text-[#1a1a1a] backdrop-blur-md dark:text-[#f4ecd8]">
+            <Search size={20} strokeWidth={1.5} />
           </div>
           <p className="u-empty-title mt-4">Your feed is quiet</p>
           <p className="u-empty-copy">
@@ -212,15 +212,19 @@ export default async function FeedPage({
             </p>
           </div>
           <div className="flex flex-shrink-0 items-center gap-2">
-            <Link href="/messages" aria-label="Messages" className="u-icon-btn">
-              <MessageSquare size={18} strokeWidth={1.8} />
+            <Link
+              href="/messages"
+              aria-label="Messages"
+              className="flex items-center justify-center rounded-full border border-white/10 bg-white/10 p-2 text-[#1a1a1a] backdrop-blur-md transition-colors hover:bg-white/20 dark:text-[#f4ecd8]"
+            >
+              <MessageSquare size={18} strokeWidth={1.5} />
             </Link>
             <Link
               href="/explore"
               aria-label="Explore and search nodes"
-              className="u-icon-btn"
+              className="flex items-center justify-center rounded-full border border-white/10 bg-white/10 p-2 text-[#1a1a1a] backdrop-blur-md transition-colors hover:bg-white/20 dark:text-[#f4ecd8]"
             >
-              <Search size={16} strokeWidth={1.8} />
+              <Search size={16} strokeWidth={1.5} />
             </Link>
           </div>
         </div>

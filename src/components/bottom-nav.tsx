@@ -34,11 +34,11 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
           onClick={triggerHaptic}
           aria-current={active ? "page" : undefined}
           className={cn(
-            "relative flex items-center rounded-xl border border-transparent font-retro uppercase leading-none transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+            "relative flex items-center rounded-xl font-retro uppercase leading-none transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
             mobile ? "h-12 justify-center gap-1 px-1 text-sm" : "h-14 gap-3 px-4 text-lg",
             active
-              ? "border-gold bg-gold text-[#2c1e12]"
-              : "text-ink/80 hover:border-gold hover:bg-gold hover:text-[#2c1e12] dark:text-parchment/80",
+              ? "rounded-r-xl border-l-4 border-[#c5a059] bg-[#c5a059]/10 text-[#c5a059]"
+              : "border border-transparent text-ink/80 hover:border-[#c5a059]/40 hover:bg-[#c5a059]/5 hover:text-[#c5a059] dark:text-parchment/80",
           )}
         >
           <Icon size={mobile ? 18 : 20} strokeWidth={2} />
@@ -56,7 +56,7 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
   return (
     <>
       {/* Desktop floating glass sidebar */}
-      <aside className="fixed left-4 top-4 z-50 hidden h-[calc(100vh-2rem)] w-64 flex-col justify-between rounded-3xl border border-white/20 bg-white/10 p-6 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] md:flex">
+      <aside className="fixed left-4 top-4 z-50 hidden h-[calc(100vh-2rem)] w-64 flex-col justify-between rounded-3xl border border-white/10 bg-white/5 p-6 text-[#1a1a1a] shadow-2xl backdrop-blur-2xl dark:bg-black/20 dark:text-[#f4ecd8] md:flex">
         <div className="flex flex-col gap-8">
           <div className="border-b border-white/20 pb-4">
             <p className="font-retro text-xl uppercase tracking-[0.12em] text-gold">

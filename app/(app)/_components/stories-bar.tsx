@@ -375,7 +375,7 @@ export function StoriesBar({
 
   return (
     <>
-      <div className="rounded-3xl border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-3">
+      <div className="rounded-3xl border border-white/10 bg-white/5 p-3 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/20 dark:text-[#f4ecd8]">
         <div className="mb-2 flex items-center justify-between">
           <p className="font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
             Broadcasts // Stories
@@ -405,7 +405,7 @@ export function StoriesBar({
               ) : (
                 <Terminal size={20} strokeWidth={1.6} />
               )}
-              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center border-2 border-parchment bg-gold text-parchment">
+              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#c5a059] text-xs text-white">
                 <Plus size={12} strokeWidth={2.4} />
               </span>
             </div>
