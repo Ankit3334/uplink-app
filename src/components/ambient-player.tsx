@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Pause, Play, SlidersHorizontal, Volume2, VolumeX } from "lucide-react";
+import {
+  MAX_GLASS_OPACITY,
+  MIN_GLASS_OPACITY,
+  glassSurfaceStyle,
+  useGlassOpacity,
+} from "@/src/components/glass-opacity";
 
 const tracks = [
   { src: "/audio/track1.m4a", label: "Celtic Hearth" },
@@ -16,6 +22,8 @@ export function AmbientPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(0.5);
+  const [showGlassControls, setShowGlassControls] = useState(false);
+  const { opacity, setOpacity } = useGlassOpacity();
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -67,7 +75,7 @@ export function AmbientPlayer() {
   }
 
   return (
-    <div className="fixed bottom-8 right-8 z-50 flex items-center gap-4 rounded-full border border-white/10 bg-white/5 p-2 pl-5 shadow-2xl backdrop-blur-2xl transition-all duration-500 ease-out hover:bg-white/10 hover:shadow-[0_0_30px_rgba(197,160,89,0.18)] dark:bg-black/20 dark:hover:bg-black/30">
+    <div className="fixed bottom-8 right-8 z-50 flex items-center gap-4 rounded-full border border-white/10 bg-white/5 p-2 pl-5 shadow-2xl backdrop-blur-2xl transition-all duration-500 ease-out hover:bg-white/10 hover:shadow-[0_0_30px_rgba(197,160,89,0.18)] dark:bg-black/20 dark:hover:bg-black/30 relative">
       <audio
         ref={audioRef}
         src={tracks[trackIndex].src}
@@ -105,6 +113,45 @@ export function AmbientPlayer() {
         aria-label="Ambient volume"
         title="Ambient volume"
       />
+      <button
+        type="button"
+        onClick={() => setShowGlassControls((open) => !open)}
+        aria-label="Glass opacity settings"
+        aria-expanded={showGlassControls}
+        title="Glass opacity settings"
+        className="p-2 rounded-full hover:bg-white/10 transition-colors text-[#f4ecd8]"
+      >
+        <SlidersHorizontal size={16} />
+      </button>
+      {showGlassControls ? (
+        <div
+          style={glassSurfaceStyle(opacity)}
+          className="glass-surface absolute bottom-full right-0 mb-3 w-56 rounded-2xl border border-white/10 p-4 shadow-2xl backdrop-blur-2xl transition-all duration-300 ease-out"
+        >
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <label
+              htmlFor="glass-opacity"
+              className="font-retro text-xs uppercase tracking-[0.12em] text-[#f4ecd8] dark:text-[#c5a059]"
+            >
+              Glass Opacity
+            </label>
+            <span className="font-retro text-xs text-[#f4ecd8]/70 dark:text-[#c5a059]/80">
+              {Math.round(opacity * 100)}%
+            </span>
+          </div>
+          <input
+            id="glass-opacity"
+            type="range"
+            min={MIN_GLASS_OPACITY}
+            max={MAX_GLASS_OPACITY}
+            step="0.01"
+            value={opacity}
+            onChange={(event) => setOpacity(Number(event.target.value))}
+            aria-label="Glass opacity"
+            className="mx-auto block"
+          />
+        </div>
+      ) : null}
     </div>
   );
 }

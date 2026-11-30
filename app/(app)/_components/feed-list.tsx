@@ -6,6 +6,7 @@ import { Terminal } from "lucide-react";
 import { getFeedPosts } from "@/app/actions/posts";
 import { CodeBlock } from "@/src/components/code-block";
 import { FadeIn } from "@/src/components/fade-in";
+import { glassSurfaceStyle, useGlassOpacity } from "@/src/components/glass-opacity";
 import { InfiniteScrollTrigger } from "@/src/components/infinite-scroll-trigger";
 import { PollCard } from "@/src/components/poll/poll-card";
 import { TechStackBadges } from "@/src/components/tech-stack-badges";
@@ -41,6 +42,7 @@ export const FeedPostCard = memo(function FeedPostCard({
   animationDelay: number;
 }) {
   const { post, boosted, bookmarked, poll } = item;
+  const { opacity } = useGlassOpacity();
   if (!post?.id) return null;
 
   console.log('Post ID:', post.id);
@@ -56,7 +58,10 @@ export const FeedPostCard = memo(function FeedPostCard({
 
   return (
     <FadeIn delay={animationDelay}>
-      <article className="rounded-3xl flex h-full flex-col gap-4 border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] p-4">
+      <article
+        style={glassSurfaceStyle(opacity)}
+        className="glass-surface flex h-full flex-col gap-4 rounded-3xl border border-white/10 p-4 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:text-[#f4ecd8]"
+      >
         <header className="flex items-center gap-3">
           <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white/10 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] text-ink/75">
             {avatarUrl ? (

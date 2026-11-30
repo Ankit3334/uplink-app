@@ -5,6 +5,7 @@ import { useFormStatus } from "react-dom";
 import { Pause, Play, Plus, Terminal, X, Loader2 } from "lucide-react";
 import { uploadStory, type UploadStoryState } from "@/app/actions/stories";
 import { BottomSheet } from "@/src/components/bottom-sheet";
+import { glassSurfaceStyle, useGlassOpacity } from "@/src/components/glass-opacity";
 import { triggerHaptic } from "@/src/lib/utils";
 
 export type StoryItem = {
@@ -367,6 +368,7 @@ export function StoriesBar({
 }) {
   const [uploadOpen, setUploadOpen] = useState(false);
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+  const { opacity } = useGlassOpacity();
 
   const groupsWithStories = useMemo(
     () => groups.filter((g) => g.stories.length > 0),
@@ -375,7 +377,10 @@ export function StoriesBar({
 
   return (
     <>
-      <div className="rounded-3xl border border-white/10 bg-white/5 p-3 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/20 dark:text-[#f4ecd8]">
+      <div
+        style={glassSurfaceStyle(opacity)}
+        className="glass-surface rounded-3xl border border-white/10 p-3 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:text-[#f4ecd8]"
+      >
         <div className="mb-2 flex items-center justify-between">
           <p className="font-retro text-xl uppercase tracking-[0.2em] text-ink/60">
             Broadcasts // Stories

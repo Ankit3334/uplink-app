@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cinzel, Cormorant_Garamond } from "next/font/google";
+import { GlassOpacityProvider } from "@/src/components/glass-opacity";
 import "./globals.css";
 
 // Medieval typography: Cormorant Garamond for reading, Cinzel for headings/UI.
@@ -59,7 +60,7 @@ export default function RootLayout({
       className={`${cormorant.variable} ${cinzel.variable} h-full bg-parchment text-ink antialiased`}
     >
       <body className="safe-area-top min-h-full bg-parchment font-sans text-ink">
-        {children}
+        <GlassOpacityProvider>{children}</GlassOpacityProvider>
       </body>
     </html>
   );

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell, House, Plus, Search, User } from "lucide-react";
+import { glassSurfaceStyle, useGlassOpacity } from "@/src/components/glass-opacity";
 import { cn, triggerHaptic } from "@/src/lib/utils";
 
 const navItems = [
@@ -15,6 +16,7 @@ const navItems = [
 
 export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
   const pathname = usePathname();
+  const { opacity } = useGlassOpacity();
 
   function isActive(href: string) {
     return href === "/"
@@ -56,7 +58,10 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
   return (
     <>
       {/* Desktop floating glass sidebar */}
-      <aside className="fixed left-4 top-4 z-50 hidden h-[calc(100vh-2rem)] w-64 flex-col justify-between rounded-3xl border border-white/10 bg-white/5 p-6 text-[#1a1a1a] shadow-2xl backdrop-blur-2xl dark:bg-black/20 dark:text-[#f4ecd8] md:flex">
+      <aside
+        style={glassSurfaceStyle(opacity)}
+        className="glass-surface fixed left-4 top-4 z-50 hidden h-[calc(100vh-2rem)] w-64 flex-col justify-between rounded-3xl border border-white/10 p-6 text-[#1a1a1a] shadow-2xl backdrop-blur-2xl dark:text-[#f4ecd8] md:flex"
+      >
         <div className="flex flex-col gap-8">
           <div className="border-b border-white/20 pb-4">
             <p className="font-retro text-xl uppercase tracking-[0.12em] text-gold">
@@ -82,7 +87,8 @@ export function BottomNav({ unreadCount = 0 }: { unreadCount?: number }) {
       {/* Mobile floating glass bottom bar */}
       <nav
         aria-label="Primary mobile"
-        className="fixed inset-x-2 bottom-2 z-50 rounded-3xl border border-white/20 bg-white/10 p-2 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:bg-black/30 dark:text-[#f4ecd8] md:hidden"
+        style={glassSurfaceStyle(opacity)}
+        className="glass-surface fixed inset-x-2 bottom-2 z-50 rounded-3xl border border-white/10 p-2 text-[#1a1a1a] shadow-2xl backdrop-blur-xl dark:text-[#f4ecd8] md:hidden"
       >
         <ul className="mx-auto flex max-w-md items-stretch justify-around gap-1">
           {navItems.map((item) => renderItem(item, true))}

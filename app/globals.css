@@ -348,3 +348,15 @@ input[type=range]::-moz-range-track {
   background: rgba(255, 255, 255, 0.2);
   border-radius: 2px;
 }
+
+/* Dynamic glass surfaces: alpha is supplied as inline CSS variables. */
+.glass-surface {
+  background-color: var(--glass-bg-light, rgba(244, 236, 216, 0.1));
+  transition: background-color 300ms ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass-surface {
+    background-color: var(--glass-bg-dark, rgba(0, 0, 0, 0.2));
+  }
+}
