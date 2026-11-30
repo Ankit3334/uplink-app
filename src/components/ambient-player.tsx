@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { Music2, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
 const tracks = [
   { src: "/audio/track1.m4a", label: "Celtic Hearth" },
@@ -15,6 +15,7 @@ export function AmbientPlayer() {
   const [trackIndex, setTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [volume, setVolume] = useState(0.5);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -28,6 +29,11 @@ export function AmbientPlayer() {
       });
     }
   }, [trackIndex]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio) audio.volume = volume;
+  }, [volume]);
 
   async function togglePlayback() {
     const audio = audioRef.current;
@@ -50,28 +56,33 @@ export function AmbientPlayer() {
     }
   }
 
-  function changeTrack(event: ChangeEvent<HTMLSelectElement>) {
-    setTrackIndex(Number(event.target.value));
+  function changeVolume(event: ChangeEvent<HTMLInputElement>) {
+    const val = Number(event.target.value);
+    setVolume(val);
+    if (audioRef.current) audioRef.current.volume = val;
+  }
+
+  function handleTrackEnd() {
+    setTrackIndex((index) => (index + 1) % tracks.length);
   }
 
   return (
-    <div className="fixed bottom-20 right-4 z-[60] flex items-center gap-2 rounded-3xl border border-white/20 bg-white/10 px-2 py-2 font-retro text-gold shadow-2xl backdrop-blur-xl dark:bg-black/30 md:bottom-6 md:right-6">
+    <div className="fixed bottom-8 right-8 z-50 flex items-center gap-4 rounded-full border border-white/10 bg-white/5 p-2 pl-5 shadow-2xl backdrop-blur-2xl transition-all duration-500 ease-out hover:bg-white/10 hover:shadow-[0_0_30px_rgba(197,160,89,0.18)] dark:bg-black/20 dark:hover:bg-black/30">
       <audio
         ref={audioRef}
         src={tracks[trackIndex].src}
-        loop
-        muted={isMuted}
         preload="none"
+        muted={isMuted}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
+        onEnded={handleTrackEnd}
       />
-      <Music2 size={16} className="hidden flex-shrink-0 md:block" />
       <button
         type="button"
         onClick={togglePlayback}
         aria-label={isPlaying ? "Pause ambient music" : "Play ambient music"}
         title={isPlaying ? "Pause ambient music" : "Play ambient music"}
-        className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl border border-gold/70 text-gold transition-colors hover:bg-gold hover:text-[#2c1e12]"
+        className="p-2 rounded-full hover:bg-white/10 transition-colors text-[#f4ecd8]"
       >
         {isPlaying ? <Pause size={16} /> : <Play size={16} />}
       </button>
@@ -80,22 +91,20 @@ export function AmbientPlayer() {
         onClick={() => setIsMuted((muted) => !muted)}
         aria-label={isMuted ? "Unmute ambient music" : "Mute ambient music"}
         title={isMuted ? "Unmute ambient music" : "Mute ambient music"}
-        className="p-2 rounded-full backdrop-blur-md bg-white/10 border border-white/20 hover:bg-white/20 transition-all duration-300 text-[#f4ecd8] dark:text-[#c5a059]"
+        className="p-2 rounded-full hover:bg-white/10 transition-colors text-[#f4ecd8]"
       >
-        {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+        {isMuted || volume === 0 ? <VolumeX size={16} /> : <Volume2 size={16} />}
       </button>
-      <select
-        value={trackIndex}
-        onChange={changeTrack}
-        aria-label="Ambient track"
-        className="max-w-[132px] rounded-xl border border-white/20 bg-white/10 px-1 py-1 font-retro text-xs text-gold outline-none dark:bg-black/30"
-      >
-        {tracks.map((track, index) => (
-          <option key={track.src} value={index}>
-            {track.label}
-          </option>
-        ))}
-      </select>
+      <input
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value={volume}
+        onChange={changeVolume}
+        aria-label="Ambient volume"
+        title="Ambient volume"
+      />
     </div>
   );
 }
