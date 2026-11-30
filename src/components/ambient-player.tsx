@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { Music2, Pause, Play } from "lucide-react";
+import { Music2, Pause, Play, Volume2, VolumeX } from "lucide-react";
 
 const tracks = [
   { src: "/audio/track1.m4a", label: "Celtic Hearth" },
@@ -14,6 +14,7 @@ export function AmbientPlayer() {
   const shouldPlayRef = useRef(false);
   const [trackIndex, setTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -59,6 +60,7 @@ export function AmbientPlayer() {
         ref={audioRef}
         src={tracks[trackIndex].src}
         loop
+        muted={isMuted}
         preload="none"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
@@ -72,6 +74,15 @@ export function AmbientPlayer() {
         className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl border border-gold/70 text-gold transition-colors hover:bg-gold hover:text-[#2c1e12]"
       >
         {isPlaying ? <Pause size={16} /> : <Play size={16} />}
+      </button>
+      <button
+        type="button"
+        onClick={() => setIsMuted((muted) => !muted)}
+        aria-label={isMuted ? "Unmute ambient music" : "Mute ambient music"}
+        title={isMuted ? "Unmute ambient music" : "Mute ambient music"}
+        className="p-2 rounded-full backdrop-blur-md bg-white/10 border border-white/20 hover:bg-white/20 transition-all duration-300 text-[#f4ecd8] dark:text-[#c5a059]"
+      >
+        {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
       </button>
       <select
         value={trackIndex}
